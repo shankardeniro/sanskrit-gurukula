@@ -1,0 +1,130 @@
+// Client-side exact Devanagari -> Pronunciation converters
+// Supports two consistent styles across the entire app:
+// 1. 'easy' (Default): Plain, beginner-friendly English pronunciation (Shuklam, Vishnum, Chaturbhujam, Shrutva)
+// 2. 'iast': Scholarly IAST transliteration with exact diacritics (śuklām, viṣṇum, caturbhujam, śrutvā)
+
+const VOWELS_IAST = {
+  'अ': 'a', 'आ': 'ā', 'इ': 'i', 'ई': 'ī', 'उ': 'u', 'ऊ': 'ū',
+  'ऋ': 'ṛ', 'ॠ': 'ṝ', 'ऌ': 'ḷ', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au'
+};
+const MATRAS_IAST = {
+  'ा': 'ā', 'ि': 'i', 'ी': 'ī', 'ु': 'u', 'ू': 'ū', 'ृ': 'ṛ',
+  'ॄ': 'ṝ', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au'
+};
+const CONSONANTS_IAST = {
+  'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'ṅ',
+  'च': 'c', 'छ': 'ch', 'ज': 'j', 'झ': 'jh', 'ञ': 'ñ',
+  'ट': 'ṭ', 'ठ': 'ṭh', 'ड': 'ḍ', 'ढ': 'ḍh', 'ण': 'ṇ',
+  'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
+  'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm',
+  'य': 'y', 'र': 'r', 'ल': 'l', 'ळ': 'ḷ', 'व': 'v',
+  'श': 'ś', 'ष': 'ṣ', 'स': 's', 'ह': 'h'
+};
+
+const VOWELS_EASY = {
+  'अ': 'a', 'आ': 'a', 'इ': 'i', 'ई': 'ee', 'उ': 'u', 'ऊ': 'oo',
+  'ऋ': 'ri', 'ॠ': 'ree', 'ऌ': 'li', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au'
+};
+const MATRAS_EASY = {
+  'ा': 'a', 'ि': 'i', 'ी': 'ee', 'ु': 'u', 'ू': 'oo', 'ृ': 'ri',
+  'ॄ': 'ree', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au'
+};
+const CONSONANTS_EASY = {
+  'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'ng',
+  'च': 'ch', 'छ': 'chh', 'ज': 'j', 'झ': 'jh', 'ञ': 'ny',
+  'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh', 'ण': 'n',
+  'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
+  'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm',
+  'य': 'y', 'र': 'r', 'ल': 'l', 'ळ': 'l', 'व': 'v',
+  'श': 'sh', 'ष': 'sh', 'स': 's', 'ह': 'h'
+};
+
+export function devToIast(text) {
+  if (!text) return '';
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (CONSONANTS_IAST[ch]) {
+      out += CONSONANTS_IAST[ch];
+      const nxt = text[i + 1];
+      if (nxt === '्') {
+        i += 1;
+      } else if (MATRAS_IAST[nxt]) {
+        out += MATRAS_IAST[nxt];
+        i += 1;
+      } else {
+        out += 'a';
+      }
+    } else if (VOWELS_IAST[ch]) {
+      out += VOWELS_IAST[ch];
+    } else if (ch === 'ं') {
+      out += 'ṃ';
+    } else if (ch === 'ः') {
+      out += 'ḥ';
+    } else if (ch === 'ँ') {
+      out += 'ṁ';
+    } else if (ch === 'ऽ') {
+      out += '’';
+    } else if (ch === 'ॐ') {
+      out += 'om';
+    } else if (ch === '।') {
+      out += '|';
+    } else if (ch === '॥') {
+      out += '||';
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+export function devToEasyEnglish(text) {
+  if (!text) return '';
+  let out = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (CONSONANTS_EASY[ch]) {
+      out += CONSONANTS_EASY[ch];
+      const nxt = text[i + 1];
+      if (nxt === '्') {
+        i += 1;
+      } else if (MATRAS_EASY[nxt]) {
+        out += MATRAS_EASY[nxt];
+        i += 1;
+      } else {
+        out += 'a';
+      }
+    } else if (VOWELS_EASY[ch]) {
+      out += VOWELS_EASY[ch];
+    } else if (ch === 'ं') {
+      out += 'm';
+    } else if (ch === 'ः') {
+      out += 'h';
+    } else if (ch === 'ँ') {
+      out += 'n';
+    } else if (ch === 'ऽ') {
+      out += "'";
+    } else if (ch === 'ॐ') {
+      out += 'Om';
+    } else if (ch === '।') {
+      out += ',';
+    } else if (ch === '॥') {
+      out += '.';
+    } else {
+      out += ch;
+    }
+  }
+  // Clean Title Case for every Sanskrit word for effortless English reading (like classic stotra lyrics)
+  return out
+    .replace(/\s+,/g, ',')
+    .replace(/\s+\./g, '.')
+    .replace(/(^|[\s(+\/·-])([a-z])/g, (_, sep, letter) => sep + letter.toUpperCase());
+}
+
+// Unified formatter that respects user's chosen pronunciation style ('easy' | 'iast')
+export function formatPronunciation(devText, style = 'easy', iastFallback = '') {
+  if (style === 'iast') {
+    return iastFallback || devToIast(devText);
+  }
+  return devToEasyEnglish(devText);
+}

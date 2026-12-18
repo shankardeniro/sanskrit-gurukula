@@ -1,0 +1,167 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "meta": {
+    "system": "Ākāśa & Yantra",
+    "version": "2.0.0",
+    "runtimeStylesheet": "css/tokens.css",
+    "componentStylesheet": "css/components.css",
+    "iconography": "js/ui/vedicIcons.js"
+  },
+  "color": {
+    "light": {
+      "bg": { "$value": "#F6F7F8", "$type": "color", "$description": "Alabaster main canvas (--bg)" },
+      "bg-elev": { "$value": "#FFFFFF", "$type": "color", "$description": "Elevated card surface (--bg-elev)" },
+      "bg-soft": { "$value": "#ECEEF1", "$type": "color", "$description": "Muted track & subtle wells (--bg-soft)" },
+      "bg-hover": { "$value": "#E2E5EA", "$type": "color", "$description": "Hover surface (--bg-hover)" },
+      "border": { "$value": "#DFE2E7", "$type": "color", "$description": "Hairline divider & card border (--border)" },
+      "border-strong": { "$value": "#C3C8D1", "$type": "color", "$description": "Interactive control border (--border-strong)" },
+      "text": { "$value": "#111317", "$type": "color", "$description": "Obsidian primary ink (--text)" },
+      "text-muted": { "$value": "#515661", "$type": "color", "$description": "Secondary body ink (--text-muted)" },
+      "text-faint": { "$value": "#7A808D", "$type": "color", "$description": "Metadata & eyebrow ink (--text-faint)" },
+      "accent": { "$value": "#C9522B", "$type": "color", "$description": "Burnt copper primary brand (--accent)" },
+      "accent-hover": { "$value": "#B1431E", "$type": "color", "$description": "Copper hover state (--accent-hover)" },
+      "accent-soft": { "$value": "#FCECE7", "$type": "color", "$description": "Subtle copper wash (--accent-soft)" },
+      "secondary": { "$value": "#1E2430", "$type": "color", "$description": "Obsidian slate accent surface (--secondary)" },
+      "secondary-fg": { "$value": "#FFFFFF", "$type": "color", "$description": "Text on secondary fill (--secondary-fg)" },
+      "seg-track": { "$value": "#F6F7F8", "$type": "color", "$description": "Segmented control alabaster track surface (--seg-track)" },
+      "seg-pill": { "$value": "#FFFFFF", "$type": "color", "$description": "Crisp pure white active pill fill (--seg-pill)" },
+      "seg-pill-border": { "$value": "#D4D9E2", "$type": "color", "$description": "Subtle active pill hairline border (--seg-pill-border)" },
+      "seg-pill-fg": { "$value": "#111317", "$type": "color", "$description": "High-contrast ink inside active pill (--seg-pill-fg)" },
+      "gold": { "$value": "#B8861B", "$type": "color", "$description": "Temple gold spotlight & word sync (--gold)" },
+      "gold-soft": { "$value": "#FCF4DF", "$type": "color", "$description": "Soft temple gold wash (--gold-soft)" },
+      "sage": { "$value": "#1F6E56", "$type": "color", "$description": "Emerald sage reciting & mastery (--sage)" },
+      "sage-hover": { "$value": "#175743", "$type": "color", "$description": "Emerald sage hover (--sage-hover)" },
+      "sage-soft": { "$value": "#E4F3ED", "$type": "color", "$description": "Emerald sage soft fill (--sage-soft)" },
+      "flame": { "$value": "#C95B16", "$type": "color", "$description": "Agni daily streak accent (--flame)" },
+      "on-accent": { "$value": "#FFFFFF", "$type": "color", "$description": "Contrast ink on solid accent/sage (--on-accent)" },
+      "err": { "$value": "#B83232", "$type": "color", "$description": "Error & active stop ink (--err)" },
+      "err-soft": { "$value": "#FDEAEA", "$type": "color", "$description": "Error & active stop wash (--err-soft)" }
+    },
+    "dark": {
+      "bg": { "$value": "#0E121B", "$type": "color" },
+      "bg-elev": { "$value": "#161C29", "$type": "color" },
+      "bg-soft": { "$value": "#1F2738", "$type": "color" },
+      "bg-hover": { "$value": "#283247", "$type": "color" },
+      "border": { "$value": "#2C364D", "$type": "color" },
+      "border-strong": { "$value": "#414F6E", "$type": "color" },
+      "text": { "$value": "#F2F4F7", "$type": "color" },
+      "text-muted": { "$value": "#B2B9C7", "$type": "color" },
+      "text-faint": { "$value": "#818A9D", "$type": "color" },
+      "accent": { "$value": "#EE7A52", "$type": "color" },
+      "accent-hover": { "$value": "#F58F6B", "$type": "color" },
+      "accent-soft": { "$value": "rgba(238, 122, 82, 0.18)", "$type": "color" },
+      "secondary": { "$value": "#F2F4F7", "$type": "color" },
+      "secondary-fg": { "$value": "#0E121B", "$type": "color" },
+      "seg-track": { "$value": "#0E131E", "$type": "color" },
+      "seg-pill": { "$value": "#1E2738", "$type": "color" },
+      "seg-pill-border": { "$value": "#3B4966", "$type": "color" },
+      "seg-pill-fg": { "$value": "#F2F4F7", "$type": "color" },
+      "gold": { "$value": "#EBB848", "$type": "color" },
+      "gold-soft": { "$value": "rgba(235, 184, 72, 0.16)", "$type": "color" },
+      "sage": { "$value": "#45BA98", "$type": "color" },
+      "sage-hover": { "$value": "#58CBA9", "$type": "color" },
+      "sage-soft": { "$value": "rgba(69, 186, 152, 0.16)", "$type": "color" },
+      "flame": { "$value": "#F0874B", "$type": "color" },
+      "on-accent": { "$value": "#FFFFFF", "$type": "color" },
+      "err": { "$value": "#E66464", "$type": "color" },
+      "err-soft": { "$value": "rgba(230, 100, 100, 0.16)", "$type": "color" }
+    }
+  },
+  "spacing": {
+    "1": { "$value": "4px", "$type": "dimension" },
+    "2": { "$value": "8px", "$type": "dimension" },
+    "3": { "$value": "12px", "$type": "dimension" },
+    "4": { "$value": "16px", "$type": "dimension" },
+    "5": { "$value": "20px", "$type": "dimension" },
+    "6": { "$value": "24px", "$type": "dimension" },
+    "8": { "$value": "32px", "$type": "dimension" }
+  },
+  "radius": {
+    "xs": { "$value": "6px", "$type": "dimension" },
+    "sm": { "$value": "8px", "$type": "dimension" },
+    "md": { "$value": "10px", "$type": "dimension" },
+    "lg": { "$value": "14px", "$type": "dimension" },
+    "pill": { "$value": "999px", "$type": "dimension" }
+  },
+  "shadow": {
+    "light": {
+      "sm": { "$value": "0 1px 3px rgba(17, 19, 23, 0.04)", "$type": "shadow" },
+      "md": { "$value": "0 6px 20px rgba(17, 19, 23, 0.08)", "$type": "shadow" },
+      "pop": { "$value": "0 12px 32px rgba(17, 19, 23, 0.12)", "$type": "shadow" }
+    },
+    "dark": {
+      "sm": { "$value": "0 2px 10px rgba(0, 0, 0, 0.28)", "$type": "shadow" },
+      "md": { "$value": "0 10px 28px rgba(0, 0, 0, 0.38)", "$type": "shadow" },
+      "pop": { "$value": "0 14px 36px rgba(0, 0, 0, 0.52)", "$type": "shadow" }
+    }
+  },
+  "motion": {
+    "default": { "$value": "slide", "$type": "string" },
+    "ease-yantra": { "$value": "cubic-bezier(0.22, 1, 0.36, 1)", "$type": "cubicBezier" },
+    "presets": {
+      "yantra": {
+        "ease": { "$value": "cubic-bezier(0.22, 1, 0.36, 1)", "$type": "cubicBezier" },
+        "tabDuration": { "$value": "280ms", "$type": "duration" },
+        "panelDuration": { "$value": "260ms", "$type": "duration" },
+        "exitDuration": { "$value": "115ms", "$type": "duration" },
+        "panelEnter": { "$value": "0px 7px scale(1)", "$type": "string" }
+      },
+      "spring": {
+        "ease": { "$value": "cubic-bezier(0.34, 1.56, 0.64, 1)", "$type": "cubicBezier" },
+        "tabDuration": { "$value": "380ms", "$type": "duration" },
+        "panelDuration": { "$value": "320ms", "$type": "duration" },
+        "exitDuration": { "$value": "110ms", "$type": "duration" },
+        "panelEnter": { "$value": "0px 6px scale(0.982)", "$type": "string" }
+      },
+      "slide": {
+        "ease": { "$value": "cubic-bezier(0.4, 0, 0.2, 1)", "$type": "cubicBezier" },
+        "tabDuration": { "$value": "150ms", "$type": "duration" },
+        "panelDuration": { "$value": "150ms", "$type": "duration" },
+        "exitDuration": { "$value": "65ms", "$type": "duration" },
+        "panelEnter": { "$value": "±18px 0px scale(1)", "$type": "string" }
+      },
+      "fade": {
+        "ease": { "$value": "cubic-bezier(0.4, 0, 0.2, 1)", "$type": "cubicBezier" },
+        "tabDuration": { "$value": "220ms", "$type": "duration" },
+        "panelDuration": { "$value": "240ms", "$type": "duration" },
+        "exitDuration": { "$value": "110ms", "$type": "duration" },
+        "panelEnter": { "$value": "0px 0px scale(1)", "$type": "string" }
+      },
+      "snappy": {
+        "ease": { "$value": "cubic-bezier(0.2, 0, 0, 1)", "$type": "cubicBezier" },
+        "tabDuration": { "$value": "120ms", "$type": "duration" },
+        "panelDuration": { "$value": "120ms", "$type": "duration" },
+        "exitDuration": { "$value": "50ms", "$type": "duration" },
+        "panelEnter": { "$value": "0px 2px scale(1)", "$type": "string" }
+      }
+    }
+  },
+  "typography": {
+    "presets": {
+      "humanist": {
+        "sans": { "$value": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif", "$type": "fontFamily" },
+        "serif": { "$value": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif", "$type": "fontFamily" },
+        "devanagari": { "$value": "'Noto Sans Devanagari', 'Kohinoor Devanagari', sans-serif", "$type": "fontFamily" },
+        "iast": { "$value": "'Plus Jakarta Sans', sans-serif", "$type": "fontFamily" }
+      },
+      "editorial": {
+        "sans": { "$value": "'Newsreader', Georgia, serif", "$type": "fontFamily" },
+        "serif": { "$value": "'Newsreader', Georgia, serif", "$type": "fontFamily" },
+        "devanagari": { "$value": "'Tiro Devanagari Sanskrit', 'Kohinoor Devanagari', serif", "$type": "fontFamily" },
+        "iast": { "$value": "'Newsreader', Georgia, serif", "$type": "fontFamily" }
+      },
+      "contrast": {
+        "sans": { "$value": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", "$type": "fontFamily" },
+        "serif": { "$value": "'Playfair Display', Georgia, serif", "$type": "fontFamily" },
+        "devanagari": { "$value": "'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif", "$type": "fontFamily" },
+        "iast": { "$value": "'JetBrains Mono', ui-monospace, monospace", "$type": "fontFamily" }
+      },
+      "swiss": {
+        "sans": { "$value": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", "$type": "fontFamily" },
+        "serif": { "$value": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif", "$type": "fontFamily" },
+        "devanagari": { "$value": "'Noto Sans Devanagari', 'Kohinoor Devanagari', sans-serif", "$type": "fontFamily" },
+        "iast": { "$value": "'JetBrains Mono', ui-monospace, monospace", "$type": "fontFamily" }
+      }
+    }
+  }
+}

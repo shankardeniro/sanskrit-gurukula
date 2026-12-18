@@ -1,0 +1,2882 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="akasa" data-logo-motion="draw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ākāśa &amp; Yantra — Design System Catalog | संस्कृत गुरुकुलम्</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css?v=41" />
+  <link rel="stylesheet" href="css/components.css?v=41" />
+  <style>
+    .ds-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg-elev) 90%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .ds-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ds-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ds-crest {
+      width: 38px;
+      height: 38px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--accent);
+    }
+    .ds-title {
+      font-family: var(--font-serif);
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .ds-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .ds-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ds-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .ds-section {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ds-sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .ds-sec-title {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin: 4px 0 0;
+    }
+    .ds-sec-note {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .ds-swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+    }
+    .ds-swatch-card {
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ds-swatch-color {
+      height: 44px;
+      border-radius: var(--radius-xs);
+      border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+    }
+    .ds-mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .ds-scale-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .ds-scale-box {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ds-space-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+    .ds-space-bar {
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+    }
+    .ds-radii-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .ds-radius-chip {
+      width: 78px;
+      height: 54px;
+      border: 1.5px solid var(--secondary);
+      background: var(--bg-elev);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .ds-type-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .ds-type-card {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .ds-icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .ds-icon-tile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .ds-icon-tile:hover {
+      border-color: var(--secondary);
+      background: var(--bg-elev);
+    }
+    .ds-icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .ds-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .ds-comp-block {
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ds-block-label {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+    .ds-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .ds-toast.show { opacity: 1; transform: translateY(0); }
+    .ds-tweaker {
+      padding: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .ds-tweaker-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ds-tweaker-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ds-tweaker-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .ds-tweak-field {
+      padding: 10px 12px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ds-tweak-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ds-color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ds-color-input {
+      width: 34px;
+      height: 26px;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .ds-select-sm {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    @media (max-width: 860px) {
+      .ds-scale-row, .ds-two-col { grid-template-columns: 1fr; }
+    }
+    /* Motion & Animation Playground */
+    .mp-preset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 10px;
+    }
+    .mp-preset-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .mp-preset-card:hover {
+      border-color: var(--secondary);
+      background: var(--bg-elev);
+    }
+    .mp-preset-card.active {
+      border-color: var(--accent);
+      background: var(--bg-elev);
+      box-shadow: inset 0 0 0 0.5px var(--accent), var(--shadow-sm);
+    }
+    .mp-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mp-card-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .mp-card-skt {
+      font-size: 0.78rem;
+      color: var(--accent);
+    }
+    .mp-card-desc {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+    }
+    .mp-stage-box {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow: hidden;
+    }
+    .mp-stage-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mp-panel-preview {
+      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+    }
+    .mp-finetune-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .mp-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    /* Live Om Logo Motion Preview Strip */
+    .lp-strip {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .lp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .lp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+    }
+    .lp-card {
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color var(--motion-tab-duration) var(--motion-ease), background-color var(--motion-tab-duration) var(--motion-ease), box-shadow var(--motion-tab-duration) var(--motion-ease);
+    }
+    .lp-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elev);
+    }
+    .lp-card.active {
+      border-color: var(--accent);
+      background: var(--bg-elev);
+      box-shadow: inset 0 0 0 0.5px var(--accent), var(--shadow-sm);
+    }
+    .lp-glyph-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lp-glyph-box {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .om-glyph {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--accent);
+      transition: transform 0.25s var(--motion-ease), filter 0.25s var(--motion-ease);
+    }
+
+    /* ======================================================================
+       NEXT-GEN UI DIRECTION LAB (.ng-*) — Scoped 3-Concept Interactive Showcase
+       ====================================================================== */
+    .ng-lab-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .ng-stage-frame {
+      --ng-bg: #FAFAF9;
+      --ng-surface: #FFFFFF;
+      --ng-surface-2: #F3F3F1;
+      --ng-surface-glass: rgba(255, 255, 255, 0.84);
+      --ng-border: rgba(17, 19, 23, 0.08);
+      --ng-border-strong: rgba(17, 19, 23, 0.14);
+      --ng-ink: #111317;
+      --ng-ink-muted: #5A606D;
+      --ng-ink-faint: #848B99;
+      --ng-accent: #C9522B;
+      --ng-accent-soft: rgba(201, 82, 43, 0.11);
+      --ng-gold: #B8861B;
+      --ng-gold-soft: rgba(184, 134, 27, 0.17);
+      --ng-sage: #1F6E56;
+      --ng-radius: 14px;
+      --ng-shadow: 0 18px 50px rgba(17, 19, 23, 0.10), 0 1px 2px rgba(17, 19, 23, 0.05);
+      --ng-blur: blur(18px);
+
+      position: relative;
+      display: grid;
+      grid-template-columns: 196px 1fr;
+      min-height: 610px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--ng-bg);
+      color: var(--ng-ink);
+      border: 1px solid var(--ng-border-strong);
+      box-shadow: var(--ng-shadow);
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+      transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
+    }
+
+    /* Concept 1 · Editorial Spatial (Apple Books × Linear) */
+    .ng-stage-frame[data-ng-concept="editorial"][data-ng-mode="light"] {
+      --ng-bg: #FAFAF8;
+      --ng-surface: #FFFFFF;
+      --ng-surface-2: #F2F1EE;
+      --ng-surface-glass: rgba(255, 255, 255, 0.86);
+      --ng-border: rgba(20, 22, 26, 0.07);
+      --ng-border-strong: rgba(20, 22, 26, 0.13);
+      --ng-ink: #14161A;
+      --ng-ink-muted: #5C616B;
+      --ng-ink-faint: #8A8F99;
+      --ng-radius: 12px;
+    }
+    .ng-stage-frame[data-ng-concept="editorial"][data-ng-mode="dark"] {
+      --ng-bg: #0B0C0F;
+      --ng-surface: #13151B;
+      --ng-surface-2: #1A1D25;
+      --ng-surface-glass: rgba(19, 21, 27, 0.84);
+      --ng-border: rgba(255, 255, 255, 0.08);
+      --ng-border-strong: rgba(255, 255, 255, 0.14);
+      --ng-ink: #F3F1EC;
+      --ng-ink-muted: #A1A6B3;
+      --ng-ink-faint: #6D7382;
+      --ng-accent: #E27752;
+      --ng-accent-soft: rgba(226, 119, 82, 0.16);
+      --ng-gold: #E0B24D;
+      --ng-gold-soft: rgba(224, 178, 77, 0.22);
+      --ng-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      --ng-radius: 12px;
+    }
+
+    /* Concept 2 · Warm Studio Glass (Endel × Arc) */
+    .ng-stage-frame[data-ng-concept="glass"][data-ng-mode="light"] {
+      --ng-bg:
+        radial-gradient(620px 360px at 82% 14%, rgba(201, 82, 43, 0.13), transparent 70%),
+        radial-gradient(520px 340px at 18% 82%, rgba(184, 134, 27, 0.12), transparent 68%),
+        linear-gradient(155deg, #FBF8F3 0%, #F4EFE8 100%);
+      --ng-surface: rgba(255, 255, 255, 0.66);
+      --ng-surface-2: rgba(255, 255, 255, 0.46);
+      --ng-surface-glass: rgba(255, 255, 255, 0.72);
+      --ng-border: rgba(255, 255, 255, 0.82);
+      --ng-border-strong: rgba(164, 136, 108, 0.26);
+      --ng-ink: #181412;
+      --ng-ink-muted: #5F5750;
+      --ng-ink-faint: #8D837A;
+      --ng-radius: 18px;
+      --ng-blur: blur(22px) saturate(145%);
+    }
+    .ng-stage-frame[data-ng-concept="glass"][data-ng-mode="dark"] {
+      --ng-bg:
+        radial-gradient(620px 380px at 84% 12%, rgba(217, 107, 67, 0.16), transparent 68%),
+        radial-gradient(520px 360px at 18% 85%, rgba(92, 118, 210, 0.14), transparent 70%),
+        linear-gradient(155deg, #0A0D16 0%, #15121D 100%);
+      --ng-surface: rgba(24, 27, 40, 0.60);
+      --ng-surface-2: rgba(255, 255, 255, 0.05);
+      --ng-surface-glass: rgba(20, 23, 34, 0.74);
+      --ng-border: rgba(255, 255, 255, 0.11);
+      --ng-border-strong: rgba(255, 255, 255, 0.18);
+      --ng-ink: #F5F2EB;
+      --ng-ink-muted: #B0AAB6;
+      --ng-ink-faint: #7A7585;
+      --ng-accent: #E8835C;
+      --ng-accent-soft: rgba(232, 131, 92, 0.18);
+      --ng-gold: #E8B84E;
+      --ng-gold-soft: rgba(232, 184, 78, 0.24);
+      --ng-radius: 18px;
+      --ng-blur: blur(24px) saturate(150%);
+      --ng-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Concept 3 · Bento Minimal (Raycast × Duolingo Max) */
+    .ng-stage-frame[data-ng-concept="bento"][data-ng-mode="light"] {
+      --ng-bg: #EFF2F6;
+      --ng-surface: #FFFFFF;
+      --ng-surface-2: #F7F8FA;
+      --ng-surface-glass: rgba(255, 255, 255, 0.94);
+      --ng-border: #DFE4EC;
+      --ng-border-strong: #CDD5E1;
+      --ng-ink: #0F172A;
+      --ng-ink-muted: #526075;
+      --ng-ink-faint: #8492A6;
+      --ng-radius: 16px;
+    }
+    .ng-stage-frame[data-ng-concept="bento"][data-ng-mode="dark"] {
+      --ng-bg: #080A0F;
+      --ng-surface: #121620;
+      --ng-surface-2: #181D2A;
+      --ng-surface-glass: rgba(18, 22, 32, 0.92);
+      --ng-border: rgba(255, 255, 255, 0.08);
+      --ng-border-strong: rgba(255, 255, 255, 0.15);
+      --ng-ink: #F1F5F9;
+      --ng-ink-muted: #94A3B8;
+      --ng-ink-faint: #64748B;
+      --ng-accent: #E57A54;
+      --ng-accent-soft: rgba(229, 122, 84, 0.16);
+      --ng-gold: #E6B74E;
+      --ng-gold-soft: rgba(230, 183, 78, 0.22);
+      --ng-radius: 16px;
+      --ng-shadow: 0 24px 60px rgba(0, 0, 0, 0.50);
+    }
+
+    /* Slim Left Rail */
+    .ng-rail {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 16px 12px;
+      border-right: 1px solid var(--ng-border);
+      background: var(--ng-surface-2);
+      backdrop-filter: var(--ng-blur);
+      -webkit-backdrop-filter: var(--ng-blur);
+      z-index: 4;
+    }
+    .ng-stage-frame[data-ng-concept="editorial"] .ng-rail {
+      background: transparent;
+    }
+    .ng-rail-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 4px 6px;
+    }
+    .ng-rail-om {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--ng-accent-soft);
+      color: var(--ng-accent);
+      font-family: var(--font-dev);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .ng-rail-title {
+      font-weight: 700;
+      font-size: 0.82rem;
+      letter-spacing: -0.01em;
+      color: var(--ng-ink);
+      line-height: 1.15;
+    }
+    .ng-rail-sub {
+      font-size: 0.68rem;
+      color: var(--ng-ink-faint);
+      font-family: var(--font-dev);
+    }
+    .ng-rail-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .ng-rail-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ng-ink-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+    .ng-rail-item:hover {
+      background: var(--ng-surface);
+      color: var(--ng-ink);
+    }
+    .ng-rail-item.active {
+      background: var(--ng-surface);
+      color: var(--ng-ink);
+      border-color: var(--ng-border-strong);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .ng-rail-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .ng-rail-badge {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--ng-ink-faint);
+      font-family: var(--font-mono);
+    }
+    .ng-rail-group {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--ng-border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ng-rail-label {
+      padding: 0 8px 2px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ng-ink-faint);
+    }
+    .ng-rail-track {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: var(--ng-ink-muted);
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 130ms ease, color 130ms ease;
+    }
+    .ng-rail-track:hover,
+    .ng-rail-track.active {
+      background: var(--ng-surface);
+      color: var(--ng-accent);
+      font-weight: 600;
+    }
+
+    /* Main Workspace Column */
+    .ng-workspace {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .ng-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--ng-border);
+      background: var(--ng-surface-2);
+      backdrop-filter: var(--ng-blur);
+      -webkit-backdrop-filter: var(--ng-blur);
+      flex-wrap: wrap;
+    }
+    .ng-stage-frame[data-ng-concept="editorial"] .ng-topbar {
+      background: transparent;
+    }
+    .ng-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.76rem;
+      color: var(--ng-ink-muted);
+      font-weight: 500;
+    }
+    .ng-breadcrumb strong {
+      color: var(--ng-ink);
+      font-weight: 700;
+    }
+    .ng-crumb-sep {
+      color: var(--ng-ink-faint);
+    }
+    .ng-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ng-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--ng-border-strong);
+      background: var(--ng-surface);
+      color: var(--ng-ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: var(--ng-blur);
+      transition: transform 120ms ease, border-color 140ms ease, background 140ms ease;
+    }
+    .ng-pill-btn:hover {
+      border-color: var(--ng-accent);
+    }
+    .ng-pill-btn.active {
+      background: var(--ng-accent-soft);
+      border-color: var(--ng-accent);
+      color: var(--ng-accent);
+    }
+    .ng-kbd {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--ng-surface-2);
+      border: 1px solid var(--ng-border-strong);
+      color: var(--ng-ink-muted);
+    }
+
+    /* Reading Canvas */
+    .ng-canvas {
+      flex: 1;
+      padding: 24px 30px 108px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ng-bento-meta {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ng-stage-frame[data-ng-concept="bento"] .ng-bento-meta {
+      display: flex;
+    }
+    .ng-chip-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ng-telemetry-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--ng-border);
+      background: var(--ng-surface);
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--ng-ink-muted);
+    }
+    .ng-telemetry-chip .ng-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ng-sage);
+    }
+
+    /* Verse Centerpiece */
+    .ng-verse-stage {
+      padding: 6px 0;
+      text-align: center;
+      transition: all 200ms ease;
+    }
+    .ng-stage-frame[data-ng-concept="glass"] .ng-verse-stage {
+      padding: 24px 26px;
+      border-radius: var(--ng-radius);
+      background: var(--ng-surface);
+      border: 1px solid var(--ng-border);
+      backdrop-filter: var(--ng-blur);
+      -webkit-backdrop-filter: var(--ng-blur);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+    .ng-stage-frame[data-ng-concept="bento"] .ng-verse-stage {
+      padding: 22px 24px;
+      border-radius: var(--ng-radius);
+      background: var(--ng-surface);
+      border: 1px solid var(--ng-border);
+      text-align: left;
+    }
+    .ng-verse-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ng-accent);
+      margin-bottom: 10px;
+    }
+    .ng-stage-frame[data-ng-concept="bento"] .ng-verse-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ng-verse-pron {
+      font-family: 'Newsreader', 'Noto Serif', Georgia, serif;
+      font-size: 1.56rem;
+      font-weight: 500;
+      line-height: 1.48;
+      letter-spacing: -0.01em;
+      color: var(--ng-ink);
+      margin-bottom: 10px;
+    }
+    .ng-stage-frame[data-ng-concept="bento"] .ng-verse-pron {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+    }
+    .ng-verse-dev {
+      font-family: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
+      font-size: 1.24rem;
+      line-height: 1.65;
+      color: var(--ng-ink-muted);
+    }
+    .ng-word {
+      display: inline;
+      padding: 1px 4px;
+      margin: 0 -2px;
+      border-radius: 6px;
+      transition: background 90ms ease-out, color 90ms ease-out, box-shadow 90ms ease-out;
+    }
+    .ng-word.word-speaking {
+      background: var(--ng-gold-soft);
+      color: var(--ng-ink);
+      box-shadow: inset 0 -2px 0 var(--ng-gold);
+    }
+    .ng-word.word-spoken {
+      color: var(--ng-ink-faint);
+    }
+
+    /* Details Area (Inline Editorial vs Bento 2-Col vs Glass Frosted Cards) */
+    .ng-details-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .ng-stage-frame[data-ng-concept="bento"] .ng-details-grid {
+      grid-template-columns: 1.05fr 1fr;
+      align-items: stretch;
+    }
+    .ng-detail-block {
+      padding: 14px 0 0;
+      border-top: 1px solid var(--ng-border);
+    }
+    .ng-stage-frame[data-ng-concept="glass"] .ng-detail-block,
+    .ng-stage-frame[data-ng-concept="bento"] .ng-detail-block {
+      padding: 16px 18px;
+      border-radius: var(--ng-radius);
+      background: var(--ng-surface);
+      border: 1px solid var(--ng-border);
+      backdrop-filter: var(--ng-blur);
+      -webkit-backdrop-filter: var(--ng-blur);
+    }
+    .ng-detail-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ng-ink-faint);
+      margin-bottom: 6px;
+    }
+    .ng-meaning-text {
+      margin: 0;
+      font-size: 0.90rem;
+      line-height: 1.62;
+      color: var(--ng-ink);
+    }
+    .ng-words-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .ng-word-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--ng-border);
+      background: var(--ng-surface-2);
+      color: var(--ng-ink);
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+    }
+    .ng-word-chip:hover,
+    .ng-word-chip.active {
+      border-color: var(--ng-accent);
+      background: var(--ng-accent-soft);
+      transform: translateY(-1px);
+    }
+    .ng-word-chip-dev {
+      font-family: var(--font-dev);
+      font-weight: 700;
+      color: var(--ng-ink);
+    }
+    .ng-word-chip-gloss {
+      color: var(--ng-ink-muted);
+    }
+
+    /* Floating Bottom Persistent Player Bar */
+    .ng-player-wrap {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .ng-player-bar {
+      pointer-events: auto;
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: var(--ng-surface-glass);
+      border: 1px solid var(--ng-border-strong);
+      backdrop-filter: var(--ng-blur);
+      -webkit-backdrop-filter: var(--ng-blur);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+    }
+    .ng-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ng-accent);
+      color: #FFFFFF;
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+    .ng-play-btn.is-playing {
+      background: var(--ng-sage);
+    }
+    .ng-play-btn:hover {
+      filter: brightness(1.06);
+      transform: scale(1.04);
+    }
+    .ng-track-info {
+      min-width: 155px;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .ng-track-title {
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--ng-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ng-track-meta {
+      font-size: 0.68rem;
+      color: var(--ng-ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ng-scrubber {
+      flex: 1;
+      min-width: 90px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ng-bar-track {
+      flex: 1;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--ng-border-strong);
+      overflow: hidden;
+    }
+    .ng-bar-fill {
+      width: 24%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--ng-accent);
+      transition: width 140ms linear;
+    }
+    .ng-mini-btn {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--ng-border-strong);
+      background: var(--ng-surface);
+      color: var(--ng-ink-muted);
+      font-size: 0.69rem;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
+    }
+    .ng-mini-btn:hover,
+    .ng-mini-btn.active {
+      border-color: var(--ng-accent);
+      color: var(--ng-accent);
+      background: var(--ng-accent-soft);
+    }
+
+    /* Video PiP Popover above Player Bar */
+    .ng-pip-popover {
+      pointer-events: auto;
+      align-self: flex-end;
+      width: 268px;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--ng-surface-glass);
+      border: 1px solid var(--ng-border-strong);
+      backdrop-filter: var(--ng-blur);
+      -webkit-backdrop-filter: var(--ng-blur);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+    }
+    .ng-pip-popover[hidden] {
+      display: none;
+    }
+    .ng-pip-thumb {
+      height: 112px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #1E2430 0%, #3A2520 55%, #8D4127 100%);
+      color: #F7F5F0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .ng-pip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+    .ng-pip-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--ng-ink-muted);
+    }
+
+    /* Slide-Over Live Gurukula Desk Drawer */
+    .ng-desk-drawer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 264px;
+      padding: 16px;
+      background: var(--ng-surface-glass);
+      border-left: 1px solid var(--ng-border-strong);
+      backdrop-filter: var(--ng-blur);
+      -webkit-backdrop-filter: var(--ng-blur);
+      box-shadow: -16px 0 40px rgba(0, 0, 0, 0.16);
+      z-index: 12;
+      transform: translateX(102%);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+    .ng-desk-drawer.open {
+      transform: translateX(0);
+    }
+    .ng-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--ng-border);
+    }
+    .ng-vowel-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .ng-vowel-btn {
+      padding: 7px 4px;
+      border-radius: 9px;
+      border: 1px solid var(--ng-border);
+      background: var(--ng-surface);
+      color: var(--ng-ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+    .ng-vowel-btn:hover {
+      border-color: var(--ng-accent);
+    }
+    .ng-vowel-dev {
+      font-family: var(--font-dev);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .ng-vowel-tr {
+      font-size: 0.64rem;
+      color: var(--ng-ink-faint);
+      font-family: var(--font-mono);
+    }
+
+    /* ⌘K Quick-Jump Command Palette Overlay */
+    .ng-cmd-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(12, 14, 18, 0.42);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: start center;
+      padding-top: 64px;
+      z-index: 16;
+    }
+    .ng-cmd-overlay[hidden] {
+      display: none;
+    }
+    .ng-cmd-box {
+      width: min(440px, 90%);
+      border-radius: 16px;
+      background: var(--ng-surface);
+      border: 1px solid var(--ng-border-strong);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+      overflow: hidden;
+    }
+    .ng-cmd-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--ng-border);
+    }
+    .ng-cmd-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--ng-ink);
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .ng-cmd-list {
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .ng-cmd-item {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--ng-ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .ng-cmd-item:hover,
+    .ng-cmd-item.active {
+      background: var(--ng-accent-soft);
+      color: var(--ng-accent);
+    }
+    .ng-cmd-item-sub {
+      font-size: 0.72rem;
+      color: var(--ng-ink-muted);
+    }
+
+    /* 3-Card Concept Comparison Strip */
+    .ng-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .ng-compare-card {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 140ms ease, background 140ms ease, box-shadow 140ms ease;
+    }
+    .ng-compare-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-elev);
+    }
+    .ng-compare-card.active {
+      border-color: var(--accent);
+      background: var(--bg-elev);
+      box-shadow: 0 6px 18px rgba(17, 19, 23, 0.06);
+    }
+    .ng-cc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ng-cc-title {
+      font-weight: 700;
+      font-size: 0.90rem;
+      color: var(--text);
+    }
+    .ng-cc-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+    .ng-compare-card.active .ng-cc-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .ng-cc-rows {
+      font-size: 0.77rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 900px) {
+      .ng-stage-frame {
+        grid-template-columns: 1fr;
+      }
+      .ng-rail {
+        display: none;
+      }
+      .ng-stage-frame[data-ng-concept="bento"] .ng-details-grid {
+        grid-template-columns: 1fr;
+      }
+      .ng-compare-grid {
+        grid-template-columns: 1fr;
+      }
+      .ng-player-bar {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body class="vg-surface">
+  <header class="ds-header">
+    <div class="ds-header-inner">
+      <div class="ds-brand">
+        <span class="ds-crest"><svg class="om-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><defs><linearGradient id="om-grad-ds" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0%" style="stop-color: var(--accent);" /><stop offset="100%" style="stop-color: var(--accent-2, var(--gold));" /></linearGradient><mask id="om-mask-ds" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80"><rect class="om-mask-full" x="-8" y="-8" width="80" height="80" fill="white" /><path class="om-mask-stroke om-m1" pathLength="1" d="M 13 24 C 17 16, 31 16, 31 24.5 C 31 30.5, 25 34.5, 19.5 34.5 C 28.5 34, 34.5 39.5, 33 47 C 31.5 54, 17 56.5, 10.5 48.5 C 8.5 45.5, 8 42, 9.5 39" stroke="white" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path class="om-mask-stroke om-m2" pathLength="1" d="M 29 36 C 35 36, 39 29, 46.5 29 C 53.5 29, 57 35.5, 54.5 43 C 52.5 49.5, 44.5 51.5, 40 47.5" stroke="white" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path class="om-mask-stroke om-m3" pathLength="1" d="M 32 16.5 C 36.5 21.5, 47.5 21.5, 52 16.5" stroke="white" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle class="om-mask-bindu om-m4" cx="42" cy="10.5" r="7.5" fill="white" /></mask></defs><text class="om-text" x="32" y="50" text-anchor="middle" fill="url(#om-grad-ds)" mask="url(#om-mask-ds)">ॐ</text></svg></span>
+        <div>
+          <h1 class="ds-title">Ākāśa &amp; Yantra · Design System</h1>
+          <div class="ds-sub">Canonical tokens, Yantra Geometric iconography &amp; extracted primitives (<span class="ds-mono">css/tokens.css + css/components.css</span>)</div>
+        </div>
+      </div>
+
+      <div class="ds-header-actions">
+        <button class="btn btn-ghost btn-sm" id="ds-mode-btn" type="button"></button>
+        <a class="btn btn-primary btn-sm" href="/">← Back to App</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="ds-main">
+    <!-- 0. NEXT-GEN UI DIRECTION LAB -->
+    <section class="card ds-section" id="nextgen-ui-lab">
+      <div class="ds-sec-head">
+        <div>
+          <div class="view-eyebrow"><span class="devanagari-inline">नव-शैली</span><span class="eyebrow-sep">◇</span><span>Next-Gen UI Direction Lab</span></div>
+          <h2 class="ds-sec-title">Compare 3 Modern Visual Languages (Live Prototype)</h2>
+        </div>
+        <div class="ng-lab-controls">
+          <div class="segmented-tabs segmented-sm" id="ng-concept-bar" role="tablist" aria-label="Choose visual concept">
+            <span class="subtab-slider" aria-hidden="true"></span>
+            <button type="button" class="subtab-btn active" role="tab" aria-selected="true" data-ng-concept-btn="editorial">1 · Editorial Spatial</button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-ng-concept-btn="glass">2 · Warm Studio Glass</button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-ng-concept-btn="bento">3 · Bento Minimal</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="ng-mode-toggle">Night Preview: Off</button>
+        </div>
+      </div>
+
+      <!-- Interactive Mini-App Stage -->
+      <div class="ng-stage-frame" id="ng-stage-frame" data-ng-concept="editorial" data-ng-mode="light">
+        <aside class="ng-rail" id="ng-rail" aria-label="Prototype Navigation">
+          <div class="ng-rail-brand">
+            <span class="ng-rail-om" aria-hidden="true">ॐ</span>
+            <div>
+              <div class="ng-rail-title">Sanskrit Gurukula</div>
+              <div class="ng-rail-sub">संस्कृत गुरुकुलम्</div>
+            </div>
+          </div>
+
+          <nav class="ng-rail-nav">
+            <button type="button" class="ng-rail-item"><span class="ng-rail-left">Journey</span><span class="ng-rail-badge">11d</span></button>
+            <button type="button" class="ng-rail-item"><span class="ng-rail-left">Script Lab</span><span class="ng-rail-badge">अ</span></button>
+            <button type="button" class="ng-rail-item"><span class="ng-rail-left">Words</span><span class="ng-rail-badge">140</span></button>
+            <button type="button" class="ng-rail-item active"><span class="ng-rail-left">Shlokas</span><span class="ng-rail-badge">700v</span></button>
+            <button type="button" class="ng-rail-item"><span class="ng-rail-left">Abhyāsa</span><span class="ng-rail-badge">12</span></button>
+          </nav>
+
+          <div class="ng-rail-group">
+            <div class="ng-rail-label">Quick Switch</div>
+            <button type="button" class="ng-rail-track active" data-ng-verse-pick="gita-2-47"><span>Bhagavad Gītā</span><span class="ng-rail-badge">2.47</span></button>
+            <button type="button" class="ng-rail-track" data-ng-verse-pick="vishnu-1"><span>Viṣṇu Sahasra</span><span class="ng-rail-badge">V1</span></button>
+            <button type="button" class="ng-rail-track" data-ng-verse-pick="shiva-1"><span>Śiva Sahasra</span><span class="ng-rail-badge">V1</span></button>
+            <button type="button" class="ng-rail-track" data-ng-verse-pick="gita-18-78"><span>Bhagavad Gītā</span><span class="ng-rail-badge">18.78</span></button>
+          </div>
+        </aside>
+
+        <div class="ng-workspace">
+          <div class="ng-topbar">
+            <div class="ng-breadcrumb" id="ng-breadcrumb">
+              <span>Shlokas &amp; Purāṇas</span>
+              <span class="ng-crumb-sep">/</span>
+              <strong>Bhagavad Gītā · Ch. 2 · Verse 2.47</strong>
+            </div>
+            <div class="ng-top-actions">
+              <button type="button" class="ng-pill-btn" id="ng-cmd-btn">Quick Jump <span class="ng-kbd">⌘K</span></button>
+              <button type="button" class="ng-pill-btn" id="ng-pron-btn">Scholarly IAST</button>
+              <button type="button" class="ng-pill-btn" id="ng-desk-btn">Gurukula Desk <span class="ng-kbd">⌘J</span></button>
+            </div>
+          </div>
+
+          <div class="ng-canvas" id="ng-canvas">
+            <div class="ng-bento-meta">
+              <div class="ng-chip-row">
+                <span class="ng-telemetry-chip"><span class="ng-dot"></span> Synced Master Chant</span>
+                <span class="ng-telemetry-chip">11d Agni Streak</span>
+              </div>
+              <div class="ng-chip-row">
+                <span class="ng-telemetry-chip" id="ng-bento-chapter">Ch. 2 · Sāṅkhya Yoga (47/72)</span>
+              </div>
+            </div>
+
+            <div class="ng-verse-stage">
+              <div class="ng-verse-kicker">
+                <span id="ng-verse-kicker">Ch. 2 · Sāṅkhya Yoga · Verse 2.47</span>
+                <span id="ng-speaker-pill" style="opacity:0.78;"></span>
+              </div>
+              <div class="ng-verse-pron" id="ng-verse-pron"></div>
+              <div class="ng-verse-dev" id="ng-verse-dev"></div>
+            </div>
+
+            <div class="ng-details-grid">
+              <div class="ng-detail-block">
+                <div class="ng-detail-label">Meaning</div>
+                <p class="ng-meaning-text" id="ng-meaning-text"></p>
+              </div>
+              <div class="ng-detail-block">
+                <div class="ng-detail-label">Word Breakdown (Tap to Inspect)</div>
+                <div class="ng-words-row" id="ng-words-row"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Bottom Persistent Player Bar -->
+          <div class="ng-player-wrap">
+            <div class="ng-pip-popover" id="ng-pip-popover" hidden>
+              <div class="ng-pip-thumb">
+                <span class="ng-pip-badge">MASTER VOICE · LIVE</span>
+                <div>
+                  <div style="font-size:0.82rem;font-weight:700;" id="ng-pip-title">Complete Bhagavad Gītā</div>
+                  <div style="font-size:0.70rem;opacity:0.78;" id="ng-pip-sub">Shrirang Bhave · Rajshri Soul</div>
+                </div>
+              </div>
+              <div class="ng-pip-foot">
+                <span>Mini Video PiP Preview</span>
+                <button type="button" class="ng-mini-btn" id="ng-pip-close">Hide</button>
+              </div>
+            </div>
+
+            <div class="ng-player-bar" id="ng-player-bar">
+              <button type="button" class="ng-play-btn" id="ng-play-btn" title="Play / Pause simulated recitation" aria-label="Play / Pause recitation"></button>
+              <div class="ng-track-info">
+                <div class="ng-track-title" id="ng-track-title">Bhagavad Gītā · 2.47</div>
+                <div class="ng-track-meta" id="ng-track-meta">Shrirang Bhave · 27:33 / 3:11:59</div>
+              </div>
+              <div class="ng-scrubber">
+                <div class="ng-bar-track"><div class="ng-bar-fill" id="ng-progress-fill"></div></div>
+                <span class="ng-track-meta" id="ng-time-cur">27:33</span>
+              </div>
+              <button type="button" class="ng-mini-btn" id="ng-slow-btn" title="Toggle 0.7× pacing">1.0×</button>
+              <button type="button" class="ng-mini-btn" id="ng-nudge-back">−0.5s</button>
+              <button type="button" class="ng-mini-btn" id="ng-nudge-fwd">+0.5s</button>
+              <button type="button" class="ng-mini-btn" id="ng-pip-btn">Video PiP</button>
+            </div>
+          </div>
+
+          <!-- Slide-Over Gurukula Desk Drawer -->
+          <aside class="ng-desk-drawer" id="ng-desk-drawer" aria-label="Live Gurukula Reference Drawer">
+            <div class="ng-drawer-head">
+              <div>
+                <div class="ng-detail-label" style="margin-bottom:1px;">Live Gurukula Desk</div>
+                <div style="font-size:0.86rem;font-weight:700;">On-Demand Reference</div>
+              </div>
+              <button type="button" class="ng-mini-btn" id="ng-desk-close">Close</button>
+            </div>
+            <div>
+              <div class="ng-detail-label">Svara (Vowels)</div>
+              <div class="ng-vowel-grid" id="ng-desk-vowels"></div>
+            </div>
+            <div>
+              <div class="ng-detail-label">Quick Cases (Vibhakti)</div>
+              <div style="display:flex;flex-direction:column;gap:6px;font-size:0.75rem;color:var(--ng-ink-muted);" id="ng-desk-cases">
+                <div><strong style="color:var(--ng-ink);">1 · Prathamā</strong> — Subject (<span class="devanagari-inline">रामः</span>)</div>
+                <div><strong style="color:var(--ng-ink);">4 · Caturthī</strong> — “To / For” (<span class="devanagari-inline">नमः तस्मै</span>)</div>
+                <div><strong style="color:var(--ng-ink);">6 · Ṣaṣṭhī</strong> — “Of” (<span class="devanagari-inline">धर्मस्य</span>)</div>
+                <div><strong style="color:var(--ng-ink);">7 · Saptamī</strong> — “In / On” (<span class="devanagari-inline">कर्मणि · फलेषु</span>)</div>
+              </div>
+            </div>
+          </aside>
+
+          <!-- ⌘K Quick-Jump Command Palette Overlay -->
+          <div class="ng-cmd-overlay" id="ng-cmd-overlay" hidden>
+            <div class="ng-cmd-box" role="dialog" aria-label="Quick Jump Palette">
+              <div class="ng-cmd-input-row">
+                <span style="font-size:0.85rem;color:var(--ng-ink-faint);">⌘</span>
+                <input type="text" class="ng-cmd-input" id="ng-cmd-input" placeholder="Jump to Bhagavad Gītā, Viṣṇu, or Śiva..." />
+                <button type="button" class="ng-mini-btn" id="ng-cmd-close">Esc</button>
+              </div>
+              <div class="ng-cmd-list" id="ng-cmd-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Card Comparison Strip -->
+      <div class="ng-compare-grid" id="ng-compare-grid">
+        <button type="button" class="ng-compare-card active" data-concept="editorial">
+          <div class="ng-cc-top">
+            <span class="ng-cc-title">1 · Editorial Spatial</span>
+            <span class="ng-cc-tag">Apple Books × Linear</span>
+          </div>
+          <div class="ng-cc-rows">Hairline dividers, zero box clutter around verses, serif centerpiece, frosted floating player bar.</div>
+        </button>
+        <button type="button" class="ng-compare-card" data-concept="glass">
+          <div class="ng-cc-top">
+            <span class="ng-cc-title">2 · Warm Studio Glass</span>
+            <span class="ng-cc-tag">Endel × Arc</span>
+          </div>
+          <div class="ng-cc-rows">Subtle warm radial mesh, frosted blurred cards, calm meditative atmosphere in Day &amp; Night.</div>
+        </button>
+        <button type="button" class="ng-compare-card" data-concept="bento">
+          <div class="ng-cc-top">
+            <span class="ng-cc-title">3 · Bento Minimal</span>
+            <span class="ng-cc-tag">Raycast × Duolingo Max</span>
+          </div>
+          <div class="ng-cc-rows">Modular crisp tiles, 2-column Meaning + Word grid, structured telemetry pills &amp; high-contrast focus.</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 1. TOKENS -->
+    <section class="card ds-section">
+      <div class="ds-sec-head">
+        <div>
+          <div class="view-eyebrow"><span class="devanagari-inline">तत्त्वानि</span><span class="eyebrow-sep">◇</span><span>Design Tokens</span></div>
+          <h2 class="ds-sec-title">Color Palette, Spatial Rhythm &amp; Type Scale</h2>
+        </div>
+        <span class="ds-sec-note">Default: <span class="ds-mono">[data-theme="akasa"]</span> · Night: <span class="ds-mono">[data-theme="akasa-dark"]</span></span>
+      </div>
+
+      <div class="ds-swatch-grid" id="ds-swatches"></div>
+
+      <!-- Live Token Customizer & Exporter -->
+      <div class="ds-tweaker" aria-label="Live Token Customizer">
+        <div class="ds-tweaker-head">
+          <div>
+            <div class="ds-block-label">Live Token Customizer &amp; Exporter</div>
+            <div class="ds-sec-note" style="margin-top:2px;">Tweak any token below to preview across the entire catalog, then copy CSS or download <span class="ds-mono">design-tokens.json</span>.</div>
+          </div>
+          <div class="ds-tweaker-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="ds-copy-css-btn">Copy :root CSS</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="ds-download-json-btn">Download JSON</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="ds-reset-tokens-btn">Reset Defaults</button>
+          </div>
+        </div>
+
+        <div class="ds-tweaker-controls">
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-accent"><span>Accent</span><span class="ds-mono" id="tw-accent-val"></span></label>
+            <div class="ds-color-row">
+              <input class="ds-color-input" type="color" id="tw-accent" data-token="--accent" />
+              <span class="ds-mono">--accent</span>
+            </div>
+          </div>
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-gold"><span>Gold</span><span class="ds-mono" id="tw-gold-val"></span></label>
+            <div class="ds-color-row">
+              <input class="ds-color-input" type="color" id="tw-gold" data-token="--gold" />
+              <span class="ds-mono">--gold</span>
+            </div>
+          </div>
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-sage"><span>Sage</span><span class="ds-mono" id="tw-sage-val"></span></label>
+            <div class="ds-color-row">
+              <input class="ds-color-input" type="color" id="tw-sage" data-token="--sage" />
+              <span class="ds-mono">--sage</span>
+            </div>
+          </div>
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-secondary"><span>Secondary</span><span class="ds-mono" id="tw-secondary-val"></span></label>
+            <div class="ds-color-row">
+              <input class="ds-color-input" type="color" id="tw-secondary" data-token="--secondary" />
+              <span class="ds-mono">--secondary</span>
+            </div>
+          </div>
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-seg-track"><span>Segmented Track</span><span class="ds-mono" id="tw-seg-track-val"></span></label>
+            <div class="ds-color-row">
+              <input class="ds-color-input" type="color" id="tw-seg-track" data-token="--seg-track" />
+              <span class="ds-mono">--seg-track</span>
+            </div>
+          </div>
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-seg-pill"><span>Segmented Pill</span><span class="ds-mono" id="tw-seg-pill-val"></span></label>
+            <div class="ds-color-row">
+              <input class="ds-color-input" type="color" id="tw-seg-pill" data-token="--seg-pill" />
+              <span class="ds-mono">--seg-pill</span>
+            </div>
+          </div>
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-flame"><span>Flame</span><span class="ds-mono" id="tw-flame-val"></span></label>
+            <div class="ds-color-row">
+              <input class="ds-color-input" type="color" id="tw-flame" data-token="--flame" />
+              <span class="ds-mono">--flame</span>
+            </div>
+          </div>
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-bg"><span>Canvas</span><span class="ds-mono" id="tw-bg-val"></span></label>
+            <div class="ds-color-row">
+              <input class="ds-color-input" type="color" id="tw-bg" data-token="--bg" />
+              <span class="ds-mono">--bg</span>
+            </div>
+          </div>
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-radius"><span>Radius Md</span><span class="ds-mono" id="tw-radius-val">10px</span></label>
+            <input type="range" id="tw-radius" min="4" max="18" step="1" value="10" style="accent-color:var(--accent);width:100%;" />
+          </div>
+          <div class="ds-tweak-field">
+            <label class="ds-tweak-label" for="tw-type"><span>Typography</span><span class="ds-mono">preset</span></label>
+            <select id="tw-type" class="ds-select-sm">
+              <option value="humanist">Humanist (Plus Jakarta)</option>
+              <option value="editorial">Editorial (Newsreader + Tiro)</option>
+              <option value="contrast">Contrast (Playfair + Mono)</option>
+              <option value="swiss">Swiss (Inter + Mono)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-scale-row">
+        <div class="ds-scale-box">
+          <div class="ds-block-label">Spacing Scale (4px Base)</div>
+          <div class="ds-space-item"><span class="ds-mono" style="width:82px">--space-1 (4px)</span><span class="ds-space-bar" style="width:12px"></span></div>
+          <div class="ds-space-item"><span class="ds-mono" style="width:82px">--space-2 (8px)</span><span class="ds-space-bar" style="width:24px"></span></div>
+          <div class="ds-space-item"><span class="ds-mono" style="width:82px">--space-3 (12px)</span><span class="ds-space-bar" style="width:36px"></span></div>
+          <div class="ds-space-item"><span class="ds-mono" style="width:82px">--space-4 (16px)</span><span class="ds-space-bar" style="width:48px"></span></div>
+          <div class="ds-space-item"><span class="ds-mono" style="width:82px">--space-5 (20px)</span><span class="ds-space-bar" style="width:60px"></span></div>
+          <div class="ds-space-item"><span class="ds-mono" style="width:82px">--space-6 (24px)</span><span class="ds-space-bar" style="width:72px"></span></div>
+          <div class="ds-space-item"><span class="ds-mono" style="width:82px">--space-8 (32px)</span><span class="ds-space-bar" style="width:96px"></span></div>
+        </div>
+
+        <div class="ds-scale-box">
+          <div class="ds-block-label">Geometric Corner Radii</div>
+          <div class="ds-radii-list">
+            <div class="ds-radius-chip" style="border-radius:var(--radius-xs)">xs · 6px</div>
+            <div class="ds-radius-chip" style="border-radius:var(--radius-sm)">sm · 8px</div>
+            <div class="ds-radius-chip" style="border-radius:var(--radius-md)">md · 10px</div>
+            <div class="ds-radius-chip" style="border-radius:var(--radius-lg)">lg · 14px</div>
+            <div class="ds-radius-chip" style="border-radius:var(--radius-pill)">pill</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-type-grid">
+        <div class="ds-type-card">
+          <div class="ds-block-label">Display &amp; Pronunciation Serif</div>
+          <div style="font-family:var(--font-serif);font-size:1.35rem;font-weight:700;margin-top:6px;">Satyameva Jayate</div>
+          <div class="ds-mono" style="margin-top:4px;">--font-serif · Noto Serif / Georgia</div>
+        </div>
+        <div class="ds-type-card">
+          <div class="ds-block-label">Devanāgarī Classical Script</div>
+          <div style="font-family:var(--font-dev);font-size:1.35rem;font-weight:600;margin-top:6px;">सत्यमेव जयते नानृतम्</div>
+          <div class="ds-mono" style="margin-top:4px;">--font-dev · Noto Sans Devanagari</div>
+        </div>
+        <div class="ds-type-card">
+          <div class="ds-block-label">UI Interface Sans</div>
+          <div style="font-family:var(--font-sans);font-size:1.2rem;font-weight:600;margin-top:6px;">Verse-by-Verse Study (1 · 29/136)</div>
+          <div class="ds-mono" style="margin-top:4px;">--font-sans · Plus Jakarta Sans</div>
+        </div>
+        <div class="ds-type-card">
+          <div class="ds-block-label">Technical / Token Mono</div>
+          <div style="font-family:var(--font-mono);font-size:1.05rem;font-weight:600;margin-top:6px;">data-theme="akasa"</div>
+          <div class="ds-mono" style="margin-top:4px;">--font-mono · JetBrains Mono</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE MOTION & ANIMATION PLAYGROUND -->
+    <section class="card ds-section" id="motion-playground">
+      <div class="ds-sec-head">
+        <div>
+          <div class="view-eyebrow"><span class="devanagari-inline">गति-परीक्षणम्</span><span class="eyebrow-sep">◇</span><span>Motion &amp; Animation Playground</span></div>
+          <h2 class="ds-sec-title">Compare, Fine-Tune &amp; Apply Tab Animations</h2>
+        </div>
+        <span class="ds-sec-note" id="mp-active-badge">Active: <span class="ds-mono">data-motion="slide"</span></span>
+      </div>
+
+      <div class="mp-preset-grid" id="mp-preset-grid" role="radiogroup" aria-label="Motion presets"></div>
+
+      <div class="mp-stage-box">
+        <div class="mp-stage-bar">
+          <div class="subtab-bar segmented-tabs" id="mp-seg-bar" role="tablist" style="margin-bottom:0;">
+            <span class="subtab-slider" aria-hidden="true"></span>
+            <button type="button" class="subtab-btn active" role="tab" aria-selected="true" data-mp-tab="0">Verse-by-Verse Study (P1 · 1/183)</button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-mp-tab="1">Word Breakdown</button>
+            <button type="button" class="subtab-btn" role="tab" aria-selected="false" data-mp-tab="2">All 183 Verses &amp; Meanings</button>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="mp-autoplay-btn">▶ Auto-Play Cycle</button>
+        </div>
+
+        <div class="mode-panel mp-panel-preview" id="mp-panel"></div>
+      </div>
+
+      <div class="mp-finetune-grid">
+        <div class="ds-tweak-field">
+          <label class="ds-tweak-label" for="mp-speed"><span>Transition Speed</span><span class="ds-mono" id="mp-speed-val">150ms</span></label>
+          <input type="range" id="mp-speed" min="80" max="550" step="10" value="150" style="accent-color:var(--accent);width:100%;" />
+        </div>
+        <div class="ds-tweak-field">
+          <label class="ds-tweak-label" for="mp-ease"><span>Easing Curve</span><span class="ds-mono" id="mp-ease-badge">cubic-bezier</span></label>
+          <select id="mp-ease" class="ds-select-sm">
+            <option value="cubic-bezier(0.22, 1, 0.36, 1)">Yantra Smooth (0.22, 1, 0.36, 1)</option>
+            <option value="cubic-bezier(0.34, 1.56, 0.64, 1)">Spring Overshoot (0.34, 1.56, 0.64, 1)</option>
+            <option value="cubic-bezier(0.16, 1, 0.3, 1)">Expo Glide (0.16, 1, 0.3, 1)</option>
+            <option value="cubic-bezier(0.4, 0, 0.2, 1)">Classic Ease (0.4, 0, 0.2, 1)</option>
+            <option value="cubic-bezier(0.2, 0, 0, 1)">Crisp Snappy (0.2, 0, 0, 1)</option>
+          </select>
+        </div>
+        <div class="ds-tweak-field">
+          <label class="ds-tweak-label" for="mp-panel-style"><span>Panel Content Transition</span><span class="ds-mono">mode-panel</span></label>
+          <select id="mp-panel-style" class="ds-select-sm">
+            <option value="lift">Vertical Lift (Calm upward settle)</option>
+            <option value="slide">Directional Slide (Follows clicked tab)</option>
+            <option value="fade">Ink Crossfade (Zero movement)</option>
+            <option value="scale">Soft Scale (Subtle elastic bloom)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="lp-strip" aria-label="Om Logo Motion Preview">
+        <div class="lp-head">
+          <div>
+            <div class="ds-block-label">ॐ · Logo Motion Preview Strip</div>
+            <div class="ds-sec-note" style="margin-top:2px;">Compare all 5 soft animations live (previews immediately on header <strong>ॐ</strong> too) — click <strong>↻ Replay Draw</strong>, hover any card, or toggle <strong>Simulate Reciting</strong>.</div>
+          </div>
+          <div class="ds-tweaker-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="lp-replay-draw">↻ Replay Draw</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="lp-recite-toggle">▶ Simulate Reciting</button>
+          </div>
+        </div>
+        <div class="lp-grid" id="lp-preset-grid" role="radiogroup" aria-label="Om Logo Animation Presets"></div>
+      </div>
+
+      <div class="mp-actions-row">
+        <div class="ds-sec-note">Saves directly to Sanskrit Gurukula preferences (<span class="ds-mono">localStorage</span>), or copy tokens to paste into <span class="ds-mono">css/tokens.css</span>.</div>
+        <div class="ds-tweaker-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="mp-apply-btn">Apply to Main App</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="mp-copy-css-btn">Copy Motion CSS</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="mp-reset-btn">Reset to Directional Slide</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. YANTRA GEOMETRIC ICONOGRAPHY -->
+    <section class="card ds-section">
+      <div class="ds-sec-head">
+        <div>
+          <div class="view-eyebrow"><span class="devanagari-inline">यन्त्र-प्रतीकानि</span><span class="eyebrow-sep">◇</span><span>Yantra Geometric Icons</span></div>
+          <h2 class="ds-sec-title">23 Stylized Monochrome SVG Primitives</h2>
+        </div>
+        <span class="ds-sec-note">Click any tile to copy <span class="ds-mono">ICONS.&lt;key&gt;</span> · Source: <span class="ds-mono">js/ui/vedicIcons.js</span></span>
+      </div>
+      <div class="ds-icon-grid" id="ds-icon-grid"></div>
+    </section>
+
+    <!-- 3. EXTRACTED COMPONENT GALLERY -->
+    <section class="card ds-section">
+      <div class="ds-sec-head">
+        <div>
+          <div class="view-eyebrow"><span class="devanagari-inline">घटकाः</span><span class="eyebrow-sep">◇</span><span>Interactive Component Primitives</span></div>
+          <h2 class="ds-sec-title">Reusable Gurukula Controls &amp; Readers</h2>
+        </div>
+        <span class="ds-sec-note">Powered by <span class="ds-mono">js/ui/components.js</span></span>
+      </div>
+
+      <div class="ds-two-col">
+        <div class="ds-comp-block">
+          <div class="ds-block-label">Buttons, Outlined Chips &amp; Live Reciting State</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="btn btn-primary btn-sm">Primary Action</button>
+            <button type="button" class="vg-btn vg-btn-secondary btn-sm">Secondary Active</button>
+            <button type="button" class="vg-btn vg-btn-outlined btn-sm">Outlined State</button>
+            <button type="button" class="btn btn-sage btn-sm">Mastered</button>
+            <button type="button" class="btn btn-ghost btn-sm">Ghost</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" class="chip-btn active">Active Filter</button>
+            <button type="button" class="chip-btn">Philosophy &amp; Yoga</button>
+            <button type="button" class="btn btn-ghost btn-sm is-speaking" id="ds-recite-toggle"></button>
+          </div>
+
+          <div class="ds-block-label" style="margin-top:6px;">Smooth Sliding Segmented Control</div>
+          <div class="subtab-bar segmented-tabs" id="ds-seg-bar" role="tablist" style="margin-bottom:0;">
+            <span class="subtab-slider" aria-hidden="true"></span>
+            <button type="button" class="subtab-btn active" role="tab" data-ds-tab="study">Verse-by-Verse Study</button>
+            <button type="button" class="subtab-btn" role="tab" data-ds-tab="all">All 136 Verses &amp; Meanings</button>
+          </div>
+
+          <div class="ds-block-label" style="margin-top:6px;">Single-Line Chapter Picker + Active Verse Strip</div>
+          <div id="ds-picker-mount"></div>
+          <div class="verse-num-strip" id="ds-vnum-strip" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">
+            <button type="button" class="vnum-btn active chanted-today" data-ds-v="N1">N1</button>
+            <button type="button" class="vnum-btn chanted-today" data-ds-v="D1">D1</button>
+            <button type="button" class="vnum-btn" data-ds-v="D2">D2</button>
+            <button type="button" class="vnum-btn" data-ds-v="D3">D3</button>
+            <button type="button" class="vnum-btn" data-ds-v="D4">D4</button>
+            <button type="button" class="vnum-btn" data-ds-v="D5">D5</button>
+          </div>
+        </div>
+
+        <div class="ds-comp-block">
+          <div class="ds-block-label">Sacred Verse Stage &amp; In-Box Icon Dock</div>
+
+          <div class="verse-display has-stage-dock" style="margin-bottom:0;background:var(--bg-elev);">
+            <div class="verse-pron-lines">
+              Tato <span id="ds-sync-p" class="recite-word word-speaking">Yuddhaparishrantam</span> Samare Chintaya Sthitam,
+              <br />
+              Ravanam Chagrato Drishtva Yuddhaya Samupasthitam.
+            </div>
+            <div class="verse-dev-support">
+              ततो <span id="ds-sync-d" class="recite-word word-speaking">युद्धपरिश्रान्तं</span> समरे चिन्तया स्थितम् ।
+              <br />
+              रावणं चाग्रतो दृष्ट्वा युद्धाय समुपस्थितम् ॥
+            </div>
+            <div class="verse-stage-dock" id="ds-dock-mount"></div>
+          </div>
+
+          <div class="translation-box meaning-prominent" style="margin-bottom:0;border-bottom:none;padding-bottom:0;">
+            <div class="tb-heading">Meaning of Verse 1</div>
+            <p class="tb-text">Then, seeing Rāma exhausted from battle, standing absorbed in deep thought while Rāvaṇa stood right before him arrayed for combat—</p>
+            <div class="puranic-insight"><strong>Sanskrit Note:</strong> Verses 1 and 2 form one continuous Sanskrit sentence: Sage Agastya approaches Rāma.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-two-col">
+        <div class="card word-entry-card">
+          <div class="wec-head">
+            <div>
+              <div class="wec-pron">Dharmah</div>
+              <div class="wec-dev-row">
+                <span class="wec-dev">धर्मः</span>
+                <span class="wec-pos">Noun (m.) · √dhṛ (to uphold)</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="ds-word-hear"></button>
+          </div>
+          <div class="wec-meaning">Righteousness, cosmic order, ethical duty, intrinsic nature.</div>
+          <div class="word-usage-box">
+            <div class="wub-head"><span class="wub-label">Usage in Sanskrit</span></div>
+            <div class="wub-pron">Dharmo Rakshati Rakshitah.</div>
+            <div class="wub-dev">धर्मो रक्षति रक्षितः ।</div>
+            <div class="wub-trans">“Dharma protects the one who protects dharma.”</div>
+          </div>
+        </div>
+
+        <div class="ds-comp-block" style="justify-content:space-between;">
+          <div class="ds-block-label">HUD Pills &amp; Progress Telemetry Ring</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;" id="ds-hud-pills"></div>
+          <div style="display:flex;align-items:center;gap:16px;padding-top:8px;">
+            <div id="ds-ring-mount"></div>
+            <div>
+              <div style="font-family:var(--font-serif);font-size:1.05rem;font-weight:700;">Module 8 · Purāṇa Reader</div>
+              <div style="font-size:0.84rem;color:var(--text-muted);">Extracted SVG progress dial from <span class="ds-mono">progressRingSvg(3, 4)</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="ds-toast" id="ds-toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { ICONS, ICON_CATALOG, progressRingSvg } from './js/ui/vedicIcons.js';
+    import {
+      MOTION_PRESETS,
+      LOGO_MOTION_PRESETS,
+      applyMotionPreference,
+      applyLogoMotionPreference,
+      renderOmLogoSvg,
+      replayLogoDraw,
+      initSegmentedBar,
+      positionSubtabSlider,
+      renderReciteDock,
+      renderSectionPicker,
+      swapPanelSmoothly
+    } from './js/ui/components.js';
+
+    const SWATCH_META = [
+      { varName: '--bg', name: 'Canvas' },
+      { varName: '--bg-elev', name: 'Elevated Surface' },
+      { varName: '--bg-soft', name: 'Soft Track' },
+      { varName: '--text', name: 'Obsidian Ink' },
+      { varName: '--accent', name: 'Burnt Copper' },
+      { varName: '--gold', name: 'Temple Gold' },
+      { varName: '--sage', name: 'Emerald Sage' },
+      { varName: '--flame', name: 'Agni Flame' },
+      { varName: '--secondary', name: 'Secondary Slate' },
+      { varName: '--seg-track', name: 'Segmented Track' },
+      { varName: '--seg-pill', name: 'Segmented Pill' }
+    ];
+
+    const TWEAK_VARS = ['--accent', '--gold', '--sage', '--secondary', '--seg-track', '--seg-pill', '--flame', '--bg', '--radius-xs', '--radius-sm', '--radius-md', '--radius-lg'];
+
+    let isDark = false;
+    let baseTokensJson = null;
+
+    fetch('design-tokens.json')
+      .then(r => r.ok ? r.json() : null)
+      .then(data => { baseTokensJson = data; })
+      .catch(() => {});
+
+    function showDsToast(msg) {
+      const t = document.getElementById('ds-toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function normalizeHex(val) {
+      if (!val) return '#000000';
+      const v = val.trim();
+      if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+      if (/^#[0-9a-f]{3}$/i.test(v)) return '#' + v[1]+v[1]+v[2]+v[2]+v[3]+v[3];
+      return '#000000';
+    }
+
+    function refreshSwatchesAndInputs() {
+      const cs = getComputedStyle(document.documentElement);
+      document.getElementById('ds-swatches').innerHTML = SWATCH_META.map(s => {
+        const val = cs.getPropertyValue(s.varName).trim();
+        return `
+          <div class="ds-swatch-card">
+            <div class="ds-swatch-color" style="background:var(${s.varName})"></div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:700;">${s.name}</div>
+              <div class="ds-mono">${s.varName} · ${val}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.ds-color-input[data-token]').forEach(inp => {
+        const token = inp.dataset.token;
+        const val = normalizeHex(cs.getPropertyValue(token));
+        inp.value = val;
+        const readout = document.getElementById(`${inp.id}-val`);
+        if (readout) readout.textContent = val.toUpperCase();
+      });
+
+      const radVal = parseInt(cs.getPropertyValue('--radius-md'), 10) || 10;
+      const radSlider = document.getElementById('tw-radius');
+      const radReadout = document.getElementById('tw-radius-val');
+      if (radSlider) radSlider.value = String(radVal);
+      if (radReadout) radReadout.textContent = `${radVal}px`;
+    }
+
+    function renderModeUi() {
+      document.documentElement.setAttribute('data-theme', isDark ? 'akasa-dark' : 'akasa');
+      const btn = document.getElementById('ds-mode-btn');
+      btn.innerHTML = `${isDark ? ICONS.sun : ICONS.moon} <span>${isDark ? 'Switch to Day Light' : 'Night Sādhanā'}</span>`;
+      refreshSwatchesAndInputs();
+    }
+
+    document.getElementById('ds-mode-btn').addEventListener('click', () => {
+      isDark = !isDark;
+      renderModeUi();
+    });
+
+    // Bind live customizer inputs
+    document.querySelectorAll('.ds-color-input[data-token]').forEach(inp => {
+      inp.addEventListener('input', () => {
+        document.documentElement.style.setProperty(inp.dataset.token, inp.value);
+        refreshSwatchesAndInputs();
+      });
+    });
+
+    document.getElementById('tw-radius').addEventListener('input', (e) => {
+      const md = Number(e.target.value);
+      document.documentElement.style.setProperty('--radius-xs', `${Math.max(2, md - 4)}px`);
+      document.documentElement.style.setProperty('--radius-sm', `${Math.max(4, md - 2)}px`);
+      document.documentElement.style.setProperty('--radius-md', `${md}px`);
+      document.documentElement.style.setProperty('--radius-lg', `${md + 4}px`);
+      refreshSwatchesAndInputs();
+    });
+
+    document.getElementById('tw-type').addEventListener('change', (e) => {
+      document.documentElement.setAttribute('data-typography', e.target.value);
+      showDsToast(`Typography: ${e.target.value}`);
+    });
+
+    document.getElementById('ds-copy-css-btn').addEventListener('click', async () => {
+      const cs = getComputedStyle(document.documentElement);
+      const keys = ['--bg', '--bg-elev', '--bg-soft', '--seg-track', '--seg-pill', '--seg-pill-border', '--seg-pill-fg', '--text', '--accent', '--gold', '--sage', '--flame', '--secondary', '--radius-xs', '--radius-sm', '--radius-md', '--radius-lg', '--motion-ease', '--motion-tab-duration', '--motion-panel-duration', '--motion-exit-duration'];
+      const lines = keys.map(k => `  ${k}: ${cs.getPropertyValue(k).trim()};`);
+      const cssBlock = `:root {\n${lines.join('\n')}\n}`;
+      try { await navigator.clipboard.writeText(cssBlock); } catch {}
+      showDsToast('Copied :root CSS tokens');
+    });
+
+    document.getElementById('ds-download-json-btn').addEventListener('click', () => {
+      const cs = getComputedStyle(document.documentElement);
+      const modeKey = isDark ? 'dark' : 'light';
+      const payload = baseTokensJson ? JSON.parse(JSON.stringify(baseTokensJson)) : { color: { [modeKey]: {} }, radius: {}, motion: {} };
+      ['bg', 'bg-elev', 'bg-soft', 'seg-track', 'seg-pill', 'seg-pill-border', 'seg-pill-fg', 'text', 'accent', 'gold', 'sage', 'flame', 'secondary'].forEach(k => {
+        payload.color[modeKey][k] = { ...(payload.color[modeKey][k] || {}), $value: cs.getPropertyValue(`--${k}`).trim(), $type: 'color' };
+      });
+      ['xs', 'sm', 'md', 'lg'].forEach(r => {
+        payload.radius[r] = { $value: cs.getPropertyValue(`--radius-${r}`).trim(), $type: 'dimension' };
+      });
+      payload.motion = {
+        ...(payload.motion || {}),
+        active: { $value: document.documentElement.getAttribute('data-motion') || 'slide', $type: 'string' },
+        ease: { $value: cs.getPropertyValue('--motion-ease').trim(), $type: 'cubicBezier' },
+        tabDuration: { $value: cs.getPropertyValue('--motion-tab-duration').trim(), $type: 'duration' },
+        panelDuration: { $value: cs.getPropertyValue('--motion-panel-duration').trim(), $type: 'duration' }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'design-tokens.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showDsToast('Downloaded design-tokens.json');
+    });
+
+    document.getElementById('ds-reset-tokens-btn').addEventListener('click', () => {
+      TWEAK_VARS.forEach(k => document.documentElement.style.removeProperty(k));
+      document.documentElement.removeAttribute('data-typography');
+      document.getElementById('tw-type').value = 'humanist';
+      if (typeof window.__resetMotionPlayground === 'function') window.__resetMotionPlayground(false);
+      refreshSwatchesAndInputs();
+      showDsToast('Reset tokens to Ākāśa & Yantra defaults');
+    });
+
+    renderModeUi();
+
+    // =========================================================================
+    // INTERACTIVE MOTION & ANIMATION PLAYGROUND
+    // =========================================================================
+    const APP_STORAGE_KEY = 'sanskrit_gurukula_state_v1';
+    const MP_PANEL_SAMPLES = [
+      {
+        eyebrow: 'STUDY VIEW · PŪRVAPĪṬHIKĀ (P1)',
+        pron: 'Tatah Sa Prayato Bhootva Mama Tata Yudhishthira.',
+        dev: 'ततः स प्रयतो भूत्वा मम तात युधिष्ठिर ।',
+        note: 'Verse-by-Verse Study: focuses one shloka at a time inside the golden Yantra frame with recitation sync.'
+      },
+      {
+        eyebrow: 'SANDHI & GLOSSARY · WORD BREAKDOWN',
+        pron: 'Viprarshih + Namasangraham + Aditah',
+        dev: 'विप्रर्षिर्नामसङ्ग्रहमादितः → विप्रर्षिः + नामसङ्ग्रहम् + आदितः',
+        note: 'Visarga-ra Sandhi transforms -र्षिः + न- cleanly into -र्षिर्ना-.'
+      },
+      {
+        eyebrow: 'CONTINUOUS CHANT · ALL 183 VERSES',
+        pron: 'Om Sthirah Sthanuh Prabhurbhimah Pravaro Varado Varah.',
+        dev: 'ॐ स्थिरः स्थाणुः प्रभुर्भीमः प्रवरो वरदो वरः ॥',
+        note: 'Full Pārāyaṇa scroll view with inline translations and quick audio controls for every single verse.'
+      }
+    ];
+
+    let curMotionId = 'slide';
+    let curMotionCustom = null;
+    let curLogoMotionId = 'draw';
+    let lpSimReciting = false;
+    let mpTabIdx = 0;
+    let mpAutoTimer = null;
+
+    function loadAppMotionFromStorage() {
+      try {
+        const raw = localStorage.getItem(APP_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed?.settings?.motion) curMotionId = parsed.settings.motion;
+        if (parsed?.settings?.motionCustom) curMotionCustom = parsed.settings.motionCustom;
+        if ((parsed?.designSystemVersion || 0) >= 5 && parsed?.settings?.logoMotion) {
+          curLogoMotionId = parsed.settings.logoMotion;
+        }
+      } catch {}
+    }
+    loadAppMotionFromStorage();
+
+    const mpSegBar = document.getElementById('mp-seg-bar');
+    const mpPanelEl = document.getElementById('mp-panel');
+    const mpSpeedEl = document.getElementById('mp-speed');
+    const mpSpeedValEl = document.getElementById('mp-speed-val');
+    const mpEaseEl = document.getElementById('mp-ease');
+    const mpPanelStyleEl = document.getElementById('mp-panel-style');
+    const mpBadgeEl = document.getElementById('mp-active-badge');
+    const mpAutoBtn = document.getElementById('mp-autoplay-btn');
+
+    function buildMpPanelHtml(idx) {
+      const sample = MP_PANEL_SAMPLES[idx] || MP_PANEL_SAMPLES[0];
+      return `
+        <div class="ds-block-label">${sample.eyebrow}</div>
+        <div style="font-family:var(--font-serif);font-size:1.12rem;font-weight:700;color:var(--text);margin-top:6px;">${sample.pron}</div>
+        <div class="devanagari-inline" style="font-size:1.06rem;color:var(--text-muted);margin-top:4px;">${sample.dev}</div>
+        <div style="font-size:0.84rem;color:var(--text-muted);margin-top:8px;">${sample.note}</div>
+      `;
+    }
+
+    function syncMotionControlsUi() {
+      const preset = MOTION_PRESETS.find(m => m.id === curMotionId) || MOTION_PRESETS[0];
+      const activeSpeed = curMotionCustom?.tabMs ?? preset.tabMs;
+      const activeEase = curMotionCustom?.ease ?? preset.ease;
+      const activeStyle = curMotionCustom?.panelStyle ?? preset.panelStyle;
+
+      mpSpeedEl.value = String(activeSpeed);
+      mpSpeedValEl.textContent = `${activeSpeed}ms`;
+      if ([...mpEaseEl.options].some(o => o.value === activeEase)) {
+        mpEaseEl.value = activeEase;
+      }
+      mpPanelStyleEl.value = activeStyle;
+      mpBadgeEl.innerHTML = curMotionCustom
+        ? `Active: <span class="ds-mono">data-motion="${curMotionId}" + custom (${activeSpeed}ms)</span>`
+        : `Active: <span class="ds-mono">data-motion="${curMotionId}" (${preset.label})</span>`;
+
+      document.querySelectorAll('.mp-preset-card').forEach(card => {
+        const isOn = card.dataset.motionPreset === curMotionId;
+        card.classList.toggle('active', isOn);
+        card.setAttribute('aria-checked', String(isOn));
+      });
+    }
+
+    function switchMpTab(nextIdx, animate = true) {
+      const prevIdx = mpTabIdx;
+      const dir = nextIdx >= prevIdx ? 1 : -1;
+      mpTabIdx = nextIdx;
+      mpSegBar.querySelectorAll('[data-mp-tab]').forEach(b => {
+        const isAct = Number(b.dataset.mpTab) === mpTabIdx;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', String(isAct));
+      });
+      positionSubtabSlider(mpSegBar, animate);
+      if (animate) {
+        swapPanelSmoothly(mpPanelEl, () => buildMpPanelHtml(mpTabIdx), null, dir);
+      } else {
+        mpPanelEl.innerHTML = buildMpPanelHtml(mpTabIdx);
+      }
+    }
+
+    function renderMotionPresetCards() {
+      const grid = document.getElementById('mp-preset-grid');
+      grid.innerHTML = MOTION_PRESETS.map(m => `
+        <button type="button" class="mp-preset-card ${m.id === curMotionId ? 'active' : ''}" data-motion-preset="${m.id}" role="radio" aria-checked="${m.id === curMotionId}">
+          <div class="mp-card-head">
+            <span class="mp-card-title">${m.label}</span>
+            <span class="devanagari-inline mp-card-skt">${m.sanskrit}</span>
+          </div>
+          <div class="ds-mono">${m.tabMs}ms · ${m.panelStyle}</div>
+          <div class="mp-card-desc">${m.tagline}</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.mp-preset-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          curMotionId = btn.dataset.motionPreset;
+          curMotionCustom = null;
+          applyMotionPreference(curMotionId, null);
+          syncMotionControlsUi();
+          switchMpTab((mpTabIdx + 1) % MP_PANEL_SAMPLES.length, true);
+        });
+      });
+    }
+
+    function applyCustomMotionFromInputs() {
+      const speed = Number(mpSpeedEl.value);
+      const exitMs = Math.max(40, Math.round(speed * 0.42));
+      curMotionCustom = {
+        tabMs: speed,
+        panelMs: Math.max(80, speed - 20),
+        exitMs,
+        ease: mpEaseEl.value,
+        panelStyle: mpPanelStyleEl.value
+      };
+      applyMotionPreference(curMotionId, curMotionCustom);
+      syncMotionControlsUi();
+    }
+
+    mpSpeedEl.addEventListener('input', applyCustomMotionFromInputs);
+    mpSpeedEl.addEventListener('change', () => switchMpTab((mpTabIdx + 1) % MP_PANEL_SAMPLES.length, true));
+    mpEaseEl.addEventListener('change', () => {
+      applyCustomMotionFromInputs();
+      switchMpTab((mpTabIdx + 1) % MP_PANEL_SAMPLES.length, true);
+    });
+    mpPanelStyleEl.addEventListener('change', () => {
+      applyCustomMotionFromInputs();
+      switchMpTab((mpTabIdx + 1) % MP_PANEL_SAMPLES.length, true);
+    });
+
+    mpSegBar.querySelectorAll('[data-mp-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextIdx = Number(btn.dataset.mpTab);
+        if (nextIdx !== mpTabIdx) switchMpTab(nextIdx, true);
+      });
+    });
+
+    mpAutoBtn.addEventListener('click', () => {
+      if (mpAutoTimer) {
+        clearInterval(mpAutoTimer);
+        mpAutoTimer = null;
+        mpAutoBtn.textContent = '▶ Auto-Play Cycle';
+        mpAutoBtn.classList.remove('btn-sage');
+        mpAutoBtn.classList.add('btn-ghost');
+      } else {
+        switchMpTab((mpTabIdx + 1) % MP_PANEL_SAMPLES.length, true);
+        mpAutoTimer = setInterval(() => {
+          switchMpTab((mpTabIdx + 1) % MP_PANEL_SAMPLES.length, true);
+        }, 1250);
+        mpAutoBtn.textContent = '■ Stop Cycle';
+        mpAutoBtn.classList.remove('btn-ghost');
+        mpAutoBtn.classList.add('btn-sage');
+      }
+    });
+
+    document.getElementById('mp-apply-btn').addEventListener('click', () => {
+      try {
+        const raw = localStorage.getItem(APP_STORAGE_KEY);
+        const st = raw ? JSON.parse(raw) : { settings: {} };
+        st.settings = st.settings || {};
+        st.settings.motion = curMotionId;
+        st.settings.motionCustom = curMotionCustom ? { ...curMotionCustom } : null;
+        st.settings.logoMotion = curLogoMotionId;
+        st.designSystemVersion = Math.max(st.designSystemVersion || 0, 5);
+        localStorage.setItem(APP_STORAGE_KEY, JSON.stringify(st));
+        const preset = MOTION_PRESETS.find(m => m.id === curMotionId);
+        const logoPreset = LOGO_MOTION_PRESETS.find(l => l.id === curLogoMotionId);
+        const name = curMotionCustom ? `${preset?.label || curMotionId} (Custom ${curMotionCustom.tabMs}ms)` : (preset?.label || curMotionId);
+        const logoLabel = curLogoMotionId && curLogoMotionId !== 'none' ? ` + ${logoPreset?.label || curLogoMotionId} ॐ` : '';
+        showDsToast(`Applied "${name}${logoLabel}" to Sanskrit Gurukula!`);
+      } catch {
+        showDsToast('Could not write to localStorage');
+      }
+    });
+
+    document.getElementById('mp-copy-css-btn').addEventListener('click', async () => {
+      const cs = getComputedStyle(document.documentElement);
+      const motionKeys = [
+        '--motion-ease',
+        '--motion-tab-duration',
+        '--motion-panel-duration',
+        '--motion-exit-duration',
+        '--motion-panel-enter-x',
+        '--motion-panel-enter-y',
+        '--motion-panel-exit-x',
+        '--motion-panel-exit-y',
+        '--motion-panel-scale'
+      ];
+      const cssBlock = `:root {\n${motionKeys.map(k => `  ${k}: ${cs.getPropertyValue(k).trim()};`).join('\n')}\n}`;
+      try { await navigator.clipboard.writeText(cssBlock); } catch {}
+      showDsToast('Copied active motion tokens CSS');
+    });
+
+    window.__resetMotionPlayground = (announce = true) => {
+      curMotionId = 'slide';
+      curMotionCustom = null;
+      curLogoMotionId = 'draw';
+      applyMotionPreference('slide', null);
+      applyLogoMotionPreference('draw');
+      replayLogoDraw('.ds-crest .om-svg');
+      syncMotionControlsUi();
+      if (typeof syncLogoMotionCardsUi === 'function') syncLogoMotionCardsUi();
+      switchMpTab(0, true);
+      if (announce) showDsToast('Reset motion to Directional Slide (default)');
+    };
+    document.getElementById('mp-reset-btn').addEventListener('click', () => window.__resetMotionPlayground(true));
+
+    function syncLogoMotionCardsUi() {
+      document.querySelectorAll('.lp-card').forEach(card => {
+        const isOn = card.dataset.logoPreset === curLogoMotionId;
+        card.classList.toggle('active', isOn);
+        card.setAttribute('aria-checked', String(isOn));
+      });
+    }
+
+    function renderLogoPreviewCards() {
+      const grid = document.getElementById('lp-preset-grid');
+      if (!grid) return;
+      grid.innerHTML = LOGO_MOTION_PRESETS.map(l => `
+        <button type="button" class="lp-card ${l.id === curLogoMotionId ? 'active' : ''}" data-logo-preset="${l.id}" data-logo-preview="${l.id}" role="radio" aria-checked="${l.id === curLogoMotionId}">
+          <div class="lp-glyph-row">
+            <div class="lp-glyph-box"><span class="om-glyph ${lpSimReciting ? 'logo-reciting' : ''}">${renderOmLogoSvg(`card-${l.id}`)}</span></div>
+            <div style="min-width:0;">
+              <div class="mp-card-title">${l.label}</div>
+              <div class="devanagari-inline mp-card-skt">${l.sanskrit}</div>
+            </div>
+          </div>
+          <div class="mp-card-desc">${l.tagline}</div>
+        </button>
+      `).join('');
+
+      grid.querySelectorAll('.lp-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          curLogoMotionId = btn.dataset.logoPreset;
+          applyLogoMotionPreference(curLogoMotionId);
+          syncLogoMotionCardsUi();
+          if (curLogoMotionId === 'draw') {
+            replayLogoDraw('.ds-crest .om-svg');
+          }
+        });
+      });
+    }
+
+    document.getElementById('lp-replay-draw')?.addEventListener('click', () => {
+      curLogoMotionId = 'draw';
+      applyLogoMotionPreference('draw');
+      syncLogoMotionCardsUi();
+      replayLogoDraw('.ds-crest .om-svg, [data-logo-preview="draw"] .om-svg');
+    });
+
+    const lpToggleBtn = document.getElementById('lp-recite-toggle');
+    lpToggleBtn?.addEventListener('click', () => {
+      lpSimReciting = !lpSimReciting;
+      lpToggleBtn.textContent = lpSimReciting ? '■ Stop Reciting Preview' : '▶ Simulate Reciting';
+      lpToggleBtn.classList.toggle('btn-sage', lpSimReciting);
+      lpToggleBtn.classList.toggle('btn-ghost', !lpSimReciting);
+      document.querySelectorAll('#lp-preset-grid .om-glyph, .ds-crest').forEach(el => {
+        el.classList.toggle('logo-reciting', lpSimReciting);
+      });
+    });
+
+    // Initial mount of motion playground
+    applyMotionPreference(curMotionId, curMotionCustom);
+    applyLogoMotionPreference(curLogoMotionId);
+    renderMotionPresetCards();
+    renderLogoPreviewCards();
+    syncMotionControlsUi();
+    syncLogoMotionCardsUi();
+    mpPanelEl.innerHTML = buildMpPanelHtml(0);
+    initSegmentedBar(mpSegBar);
+
+    // Render 22 Yantra Geometric Icons
+    document.getElementById('ds-icon-grid').innerHTML = ICON_CATALOG.map(item => `
+      <button type="button" class="ds-icon-tile" data-copy-icon="${item.key}">
+        <div class="ds-icon-box">${ICONS[item.key]}</div>
+        <div style="min-width:0;">
+          <div style="font-size:0.86rem;font-weight:700;">${item.label}</div>
+          <div class="devanagari-inline" style="font-size:0.78rem;color:var(--accent);">${item.sanskrit}</div>
+          <div class="ds-mono" style="margin-top:2px;">ICONS.${item.key}</div>
+        </div>
+      </button>
+    `).join('');
+
+    document.querySelectorAll('[data-copy-icon]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const snippet = `ICONS.${btn.dataset.copyIcon}`;
+        try { await navigator.clipboard.writeText(snippet); } catch {}
+        showDsToast(`Copied ${snippet}`);
+      });
+    });
+
+    // Render live interactive primitives
+    const reciteToggle = document.getElementById('ds-recite-toggle');
+    reciteToggle.innerHTML = `${ICONS.volume} <span>Reciting (Click to toggle)</span><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>`;
+    reciteToggle.addEventListener('click', () => reciteToggle.classList.toggle('is-speaking'));
+
+    const segBar = document.getElementById('ds-seg-bar');
+    initSegmentedBar(segBar);
+    segBar.querySelectorAll('.subtab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        segBar.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        positionSubtabSlider(segBar, true);
+      });
+    });
+
+    // Section picker demo
+    const demoSections = [
+      { id: 's1', title: 'Pūrva · Invocations & Yudhiṣṭhira', range: [1, 9], displayRange: 'P1–P9' },
+      { id: 's2', title: 'Nyāsa & Dhyānam', range: [23, 28], displayRange: 'N1, D1–D5' },
+      { id: 's3', title: 'I. Primal Glory', range: [29, 40], displayRange: '1–12' }
+    ];
+    let curSecIdx = 1;
+    function mountPicker() {
+      const mount = document.getElementById('ds-picker-mount');
+      mount.innerHTML = renderSectionPicker({
+        sections: demoSections,
+        activeSecIdx: curSecIdx,
+        chantedCountBySec: { s2: 2 }
+      });
+      const pBtn = mount.querySelector('#section-picker-btn');
+      const pop = mount.querySelector('#section-popover');
+      pBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (pop.hidden) {
+          pop.hidden = false;
+          requestAnimationFrame(() => pop.classList.add('open'));
+          pBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          pop.classList.remove('open');
+          pop.hidden = true;
+          pBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      mount.querySelectorAll('.sp-option').forEach((opt, i) => {
+        opt.addEventListener('click', () => {
+          curSecIdx = i;
+          mountPicker();
+        });
+      });
+      mount.querySelector('#prev-section-btn')?.addEventListener('click', () => {
+        if (curSecIdx > 0) { curSecIdx -= 1; mountPicker(); }
+      });
+      mount.querySelector('#next-section-btn')?.addEventListener('click', () => {
+        if (curSecIdx < demoSections.length - 1) { curSecIdx += 1; mountPicker(); }
+      });
+    }
+    mountPicker();
+
+    document.getElementById('ds-vnum-strip').querySelectorAll('.vnum-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#ds-vnum-strip .vnum-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Dock & Verse Stage demo
+    const dockMount = document.getElementById('ds-dock-mount');
+    dockMount.innerHTML = renderReciteDock({
+      reciteId: 'ds-dock-recite',
+      reciteLabel: 'Recite Verse 1',
+      slowId: 'ds-dock-slow',
+      stopId: 'ds-dock-stop',
+      isPlaying: true,
+      isPaused: false,
+      iconOnly: true
+    });
+    const dRec = dockMount.querySelector('#ds-dock-recite');
+    const dStp = dockMount.querySelector('#ds-dock-stop');
+    const syncP = document.getElementById('ds-sync-p');
+    const syncD = document.getElementById('ds-sync-d');
+    dRec.addEventListener('click', () => {
+      if (dRec.classList.contains('is-speaking')) {
+        dRec.classList.remove('is-speaking');
+        dRec.classList.add('is-paused');
+        dRec.innerHTML = ICONS.play;
+        dRec.title = 'Resume recitation';
+        dRec.setAttribute('aria-label', 'Resume recitation');
+        dRec.setAttribute('aria-pressed', 'false');
+      } else {
+        dRec.classList.add('is-speaking');
+        dRec.classList.remove('is-paused');
+        dRec.innerHTML = ICONS.pause;
+        dRec.title = 'Pause recitation';
+        dRec.setAttribute('aria-label', 'Pause recitation');
+        dRec.setAttribute('aria-pressed', 'true');
+        dStp.classList.add('audio-active');
+        syncP.classList.add('word-speaking');
+        syncD.classList.add('word-speaking');
+      }
+    });
+    dStp.addEventListener('click', () => {
+      dRec.classList.remove('is-speaking', 'is-paused');
+      dRec.innerHTML = ICONS.volume;
+      dRec.title = 'Recite Verse 1';
+      dRec.setAttribute('aria-label', 'Recite Verse 1');
+      dRec.setAttribute('aria-pressed', 'false');
+      dStp.classList.remove('audio-active');
+      syncP.classList.remove('word-speaking');
+      syncD.classList.remove('word-speaking');
+    });
+
+    document.getElementById('ds-word-hear').innerHTML = `${ICONS.volume} <span>Hear</span>`;
+    document.getElementById('ds-hud-pills').innerHTML = `
+      <span class="hud-pill hud-streak">${ICONS.flame} 2</span>
+      <span class="hud-pill hud-time is-counting">${ICONS.clock} 49m</span>
+      <span class="hud-pill hud-xp">${ICONS.spark} 275 XP</span>
+    `;
+    document.getElementById('ds-ring-mount').innerHTML = progressRingSvg(3, 4);
+
+    // =========================================================================
+    // NEXT-GEN UI DIRECTION LAB — Interactive Prototype Controller
+    // =========================================================================
+    const NG_VERSES = [
+      {
+        id: 'gita-2-47',
+        title: 'Bhagavad Gītā · 2.47',
+        crumb: 'Bhagavad Gītā · Ch. 2 · Verse 2.47',
+        kicker: 'Ch. 2 · Sāṅkhya Yoga · Verse 2.47',
+        bentoChap: 'Ch. 2 · Sāṅkhya Yoga (47/72)',
+        speaker: 'Śrī Bhagavān Uvāca',
+        artist: 'Shrirang Bhave · Rajshri Soul',
+        pipTitle: 'Complete Bhagavad Gītā · Ch. 2',
+        timeStart: '27:33',
+        duration: '3:11:59',
+        easyLines: [
+          ['karmanye-vaadhikaaras', 'te', 'maa', 'phaleshu', 'kadaachana,'],
+          ['maa', 'karmaphala-hetur-bhuur', 'maa', 'te', 'sango-stvakarmaṇi.']
+        ],
+        iastLines: [
+          ['karmaṇy evādhikāras', 'te', 'mā', 'phaleṣu', 'kadācana |'],
+          ['mā', 'karmaphala-hetur bhūr', 'mā', 'te', 'saṅgo ’stv akarmaṇi ||']
+        ],
+        devLines: [
+          ['कर्मण्येवाधिकारस्', 'ते', 'मा', 'फलेषु', 'कदाचन ।'],
+          ['मा', 'कर्मफलहेतुर्भूर्', 'मा', 'ते', 'सङ्गोऽस्त्वकर्मणि ॥']
+        ],
+        meaning: 'Your right is to action alone, never to its fruits. Let not the fruit of action be your motive, nor let your attachment be to inaction.',
+        words: [
+          { dev: 'कर्मणि', gloss: 'in action (7th)' },
+          { dev: 'अधिकारः', gloss: 'right / duty' },
+          { dev: 'फलेषु', gloss: 'in the fruits' },
+          { dev: 'मा', gloss: 'never' },
+          { dev: 'अकर्मणि', gloss: 'in inaction' }
+        ]
+      },
+      {
+        id: 'vishnu-1',
+        title: 'Viṣṇu Sahasranāmam · V1',
+        crumb: 'Viṣṇu Sahasranāmam · Verse 1',
+        kicker: 'I. Primal Glory · Verse 1 (29/136)',
+        bentoChap: 'I. Primal Glory (1/12)',
+        speaker: '',
+        artist: 'Rajalakshmee Sanjay · Rajshri Soul',
+        pipTitle: 'Śrī Viṣṇu Sahasranāmam · V1',
+        timeStart: '07:44',
+        duration: '33:42',
+        easyLines: [
+          ['vishvam', 'vishnur', 'vashatkaaro', 'bhootabhavyabhavatprabhuh,'],
+          ['bhootakrid', 'bhootabhrid', 'bhaavo', 'bhootaatmaa', 'bhootabhaavanah.']
+        ],
+        iastLines: [
+          ['viśvaṃ', 'viṣṇur', 'vaṣaṭkāro', 'bhūtabhavyabhavatprabhuḥ |'],
+          ['bhūtakṛd', 'bhūtabhṛd', 'bhāvo', 'bhūtātmā', 'bhūtabhāvanaḥ ||']
+        ],
+        devLines: [
+          ['विश्वं', 'विष्णुर्', 'वषट्कारो', 'भूतभव्यभवत्प्रभुः ।'],
+          ['भूतकृद्', 'भूतभृद्', 'भावो', 'भूतात्मा', 'भूतभावनः ॥']
+        ],
+        meaning: 'He is the Universe itself (Viśvam), the All-Pervading (Viṣṇu), the sacred Vedic invocation Vaṣaṭkāra, Sovereign of past, present, and future; Creator, Sustainer, Pure Being, and Inner Self of all beings.',
+        words: [
+          { dev: 'विश्वम्', gloss: 'the universe' },
+          { dev: 'विष्णुः', gloss: 'all-pervading' },
+          { dev: 'भूतकृत्', gloss: 'creator of beings' },
+          { dev: 'भूतात्मा', gloss: 'Self of all beings' }
+        ]
+      },
+      {
+        id: 'shiva-1',
+        title: 'Śiva Sahasranāmam · V1',
+        crumb: 'Śiva Sahasranāmam · Verse 1',
+        kicker: 'Stotram · Verse 1 (32/183)',
+        bentoChap: 'Main Stotram · Verse 1',
+        speaker: '',
+        artist: 'Rajalakshmee Sanjay · Rajshri Soul',
+        pipTitle: 'Śrī Śiva Sahasranāmam · V1',
+        timeStart: '04:52',
+        duration: '27:30',
+        easyLines: [
+          ['sthirah', 'sthaanuh', 'prabhurbheemah', 'pravaro', 'varado', 'varah,'],
+          ['sarvaatmaa', 'sarvavikhyaatah', 'sarvah', 'sarvakaro', 'bhavah.']
+        ],
+        iastLines: [
+          ['sthiraḥ', 'sthāṇuḥ', 'prabhurbhīmaḥ', 'pravaro', 'varado', 'varaḥ |'],
+          ['sarvātmā', 'sarvavikhyātaḥ', 'sarvaḥ', 'sarvakaro', 'bhavaḥ ||']
+        ],
+        devLines: [
+          ['स्थिरः', 'स्थाणुः', 'प्रभुर्भीमः', 'प्रवरो', 'वरदो', 'वरः ।'],
+          ['सर्वात्मा', 'सर्वविख्यातः', 'सर्वः', 'सर्वकरो', 'भवः ॥']
+        ],
+        meaning: 'The Unchanging Eternal One (Sthiraḥ), Firm Pillar of Existence (Sthāṇuḥ), Almighty Lord (Prabhuḥ), Awe-Inspiring (Bhīmaḥ), Supreme Foremost, Grantor of Boons, Soul of All, Known Throughout All Worlds.',
+        words: [
+          { dev: 'स्थिरः', gloss: 'unchanging' },
+          { dev: 'स्थाणुः', gloss: 'firm pillar' },
+          { dev: 'प्रवरः', gloss: 'foremost' },
+          { dev: 'भवः', gloss: 'source of being' }
+        ]
+      },
+      {
+        id: 'gita-18-78',
+        title: 'Bhagavad Gītā · 18.78',
+        crumb: 'Bhagavad Gītā · Ch. 18 · Verse 18.78',
+        kicker: 'Ch. 18 · Mokṣa Sannyāsa Yoga · Verse 18.78',
+        bentoChap: 'Ch. 18 · Finale (78/78)',
+        speaker: 'Sañjaya Uvāca',
+        artist: 'Shrirang Bhave · Rajshri Soul',
+        pipTitle: 'Complete Bhagavad Gītā · Ch. 18',
+        timeStart: '3:11:00',
+        duration: '3:11:59',
+        easyLines: [
+          ['yatra', 'yogeshvarah', 'krishno', 'yatra', 'paartho', 'dhanurdharah,'],
+          ['tatra', 'shreervijayo', 'bhootir', 'dhruvaa', 'neetirmatirmama.']
+        ],
+        iastLines: [
+          ['yatra', 'yogeśvaraḥ', 'kṛṣṇo', 'yatra', 'pārtho', 'dhanurdharaḥ |'],
+          ['tatra', 'śrīrvijayo', 'bhūtir', 'dhruvā', 'nītirmatirmama ||']
+        ],
+        devLines: [
+          ['यत्र', 'योगेश्वरः', 'कृष्णो', 'यत्र', 'पार्थो', 'धनुर्धरः ।'],
+          ['तत्र', 'श्रीर्विजयो', 'भूतिर्', 'ध्रुवा', 'नीतिर्मतिर्मम ॥']
+        ],
+        meaning: 'Wherever there is Kṛṣṇa, the Lord of Yoga, and wherever there is Arjuna, the wielder of the bow—there certainly abide prosperity, victory, glory, and unfailing righteousness.',
+        words: [
+          { dev: 'योगेश्वरः', gloss: 'Lord of Yoga' },
+          { dev: 'धनुर्धरः', gloss: 'archer (Arjuna)' },
+          { dev: 'विजयः', gloss: 'victory' },
+          { dev: 'ध्रुवा नीतिः', gloss: 'firm righteousness' }
+        ]
+      }
+    ];
+
+    const ngFrame = document.getElementById('ng-stage-frame');
+    const ngConceptBar = document.getElementById('ng-concept-bar');
+    const ngModeBtn = document.getElementById('ng-mode-toggle');
+    const ngPronBtn = document.getElementById('ng-pron-btn');
+    const ngPlayBtn = document.getElementById('ng-play-btn');
+    const ngSlowBtn = document.getElementById('ng-slow-btn');
+    const ngDeskDrawer = document.getElementById('ng-desk-drawer');
+    const ngCmdOverlay = document.getElementById('ng-cmd-overlay');
+    const ngCmdInput = document.getElementById('ng-cmd-input');
+    const ngPipPopover = document.getElementById('ng-pip-popover');
+
+    let ngVerse = NG_VERSES[0];
+    let ngUseIast = true;
+    let ngDarkMode = false;
+    let ngSlow = false;
+    let ngPlaying = false;
+    let ngPlayTimer = null;
+    let ngActiveWord = -1;
+    let ngNudgeSec = 0;
+
+    initSegmentedBar(ngConceptBar);
+
+    function setNgConcept(conceptId) {
+      ngFrame.setAttribute('data-ng-concept', conceptId);
+      ngConceptBar.querySelectorAll('[data-ng-concept-btn]').forEach(btn => {
+        const isAct = btn.dataset.ngConceptBtn === conceptId;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', String(isAct));
+      });
+      positionSubtabSlider(ngConceptBar, true);
+      document.querySelectorAll('#ng-compare-grid .ng-compare-card').forEach(card => {
+        card.classList.toggle('active', card.dataset.concept === conceptId);
+      });
+    }
+
+    ngConceptBar.querySelectorAll('[data-ng-concept-btn]').forEach(btn => {
+      btn.addEventListener('click', () => setNgConcept(btn.dataset.ngConceptBtn));
+    });
+    document.querySelectorAll('#ng-compare-grid .ng-compare-card').forEach(card => {
+      card.addEventListener('click', () => setNgConcept(card.dataset.concept));
+    });
+
+    ngModeBtn.addEventListener('click', () => {
+      ngDarkMode = !ngDarkMode;
+      ngFrame.setAttribute('data-ng-mode', ngDarkMode ? 'dark' : 'light');
+      ngModeBtn.textContent = `Night Preview: ${ngDarkMode ? 'On' : 'Off'}`;
+    });
+
+    function stopNgPlay() {
+      if (ngPlayTimer) {
+        clearInterval(ngPlayTimer);
+        ngPlayTimer = null;
+      }
+      ngPlaying = false;
+      ngActiveWord = -1;
+      ngPlayBtn.classList.remove('is-playing');
+      ngPlayBtn.innerHTML = ICONS.play;
+      document.getElementById('ng-progress-fill').style.width = '24%';
+      syncNgHighlights();
+    }
+
+    function syncNgHighlights() {
+      ngFrame.querySelectorAll('.ng-word[data-ng-widx]').forEach(el => {
+        const idx = Number(el.dataset.ngWidx);
+        el.classList.toggle('word-speaking', ngPlaying && idx === ngActiveWord);
+        el.classList.toggle('word-spoken', ngPlaying && idx < ngActiveWord);
+      });
+    }
+
+    function advanceNgWord() {
+      const pronWords = ngVerse[ngUseIast ? 'iastLines' : 'easyLines'].flat().length;
+      ngActiveWord += 1;
+      if (ngActiveWord >= pronWords) {
+        stopNgPlay();
+        return;
+      }
+      const pct = Math.round(((ngActiveWord + 1) / pronWords) * 100);
+      document.getElementById('ng-progress-fill').style.width = `${pct}%`;
+      syncNgHighlights();
+    }
+
+    function startNgPlay() {
+      if (ngPlayTimer) clearInterval(ngPlayTimer);
+      ngPlaying = true;
+      ngPlayBtn.classList.add('is-playing');
+      ngPlayBtn.innerHTML = ICONS.pause;
+      ngActiveWord = -1;
+      advanceNgWord();
+      ngPlayTimer = setInterval(advanceNgWord, ngSlow ? 900 : 620);
+    }
+
+    ngPlayBtn.addEventListener('click', () => {
+      if (ngPlaying) stopNgPlay();
+      else startNgPlay();
+    });
+
+    ngSlowBtn.addEventListener('click', () => {
+      ngSlow = !ngSlow;
+      ngSlowBtn.textContent = ngSlow ? '0.7×' : '1.0×';
+      ngSlowBtn.classList.toggle('active', ngSlow);
+      if (ngPlaying) {
+        clearInterval(ngPlayTimer);
+        ngPlayTimer = setInterval(advanceNgWord, ngSlow ? 900 : 620);
+      }
+    });
+
+    function renderNgVerse(verseObj) {
+      ngVerse = verseObj;
+      ngNudgeSec = 0;
+      document.getElementById('ng-breadcrumb').innerHTML = `<span>Shlokas &amp; Purāṇas</span><span class="ng-crumb-sep">/</span><strong>${verseObj.crumb}</strong>`;
+      document.getElementById('ng-verse-kicker').textContent = verseObj.kicker;
+      document.getElementById('ng-speaker-pill').textContent = verseObj.speaker || '';
+      document.getElementById('ng-bento-chapter').textContent = verseObj.bentoChap;
+      document.getElementById('ng-track-title').textContent = verseObj.title;
+      document.getElementById('ng-track-meta').textContent = `${verseObj.artist.split('·')[0].trim()} · ${verseObj.timeStart} / ${verseObj.duration}`;
+      document.getElementById('ng-time-cur').textContent = verseObj.timeStart;
+      document.getElementById('ng-pip-title').textContent = verseObj.title;
+      document.getElementById('ng-pip-sub').textContent = verseObj.artist;
+
+      const linesA = verseObj[ngUseIast ? 'iastLines' : 'easyLines'];
+      let wIdx = 0;
+      document.getElementById('ng-verse-pron').innerHTML = linesA
+        .map(row => row.map(w => `<span class="ng-word" data-ng-widx="${wIdx++}">${w}</span>`).join(' '))
+        .join('<br />');
+
+      let dIdx = 0;
+      document.getElementById('ng-verse-dev').innerHTML = verseObj.devLines
+        .map(row => row.map(w => `<span class="ng-word" data-ng-widx="${dIdx++}">${w}</span>`).join(' '))
+        .join('<br />');
+
+      document.getElementById('ng-meaning-text').textContent = verseObj.meaning;
+
+      const wordsEl = document.getElementById('ng-words-row');
+      wordsEl.innerHTML = verseObj.words.map((w, i) => `
+        <button type="button" class="ng-word-chip" data-ng-chip="${i}">
+          <span class="ng-word-chip-dev">${w.dev}</span>
+          <span class="ng-word-chip-gloss">${w.gloss}</span>
+        </button>
+      `).join('');
+      wordsEl.querySelectorAll('.ng-word-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          wordsEl.querySelectorAll('.ng-word-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          const w = verseObj.words[Number(chip.dataset.ngChip)];
+          if (w) showDsToast(`${w.dev} — ${w.gloss}`);
+        });
+      });
+
+      document.querySelectorAll('[data-ng-verse-pick]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.ngVersePick === verseObj.id);
+      });
+      syncNgHighlights();
+    }
+
+    document.querySelectorAll('[data-ng-verse-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const found = NG_VERSES.find(v => v.id === btn.dataset.ngVersePick);
+        if (!found) return;
+        stopNgPlay();
+        renderNgVerse(found);
+      });
+    });
+
+    ngPronBtn.addEventListener('click', () => {
+      ngUseIast = !ngUseIast;
+      ngPronBtn.textContent = ngUseIast ? 'Scholarly IAST' : 'Easy English';
+      ngPronBtn.classList.toggle('active', !ngUseIast);
+      renderNgVerse(ngVerse);
+    });
+
+    document.getElementById('ng-nudge-back').addEventListener('click', () => {
+      ngNudgeSec = Math.round((ngNudgeSec - 0.5) * 2) / 2;
+      showDsToast(`Timestamp offset: ${ngNudgeSec > 0 ? '+' : ''}${ngNudgeSec}s`);
+    });
+    document.getElementById('ng-nudge-fwd').addEventListener('click', () => {
+      ngNudgeSec = Math.round((ngNudgeSec + 0.5) * 2) / 2;
+      showDsToast(`Timestamp offset: ${ngNudgeSec > 0 ? '+' : ''}${ngNudgeSec}s`);
+    });
+
+    document.getElementById('ng-pip-btn').addEventListener('click', () => {
+      ngPipPopover.hidden = !ngPipPopover.hidden;
+    });
+    document.getElementById('ng-pip-close').addEventListener('click', () => {
+      ngPipPopover.hidden = true;
+    });
+
+    document.getElementById('ng-desk-btn').addEventListener('click', () => {
+      ngDeskDrawer.classList.toggle('open');
+    });
+    document.getElementById('ng-desk-close').addEventListener('click', () => {
+      ngDeskDrawer.classList.remove('open');
+    });
+    document.getElementById('ng-desk-vowels').innerHTML = [
+      ['अ', 'a'], ['आ', 'ā'], ['इ', 'i'], ['ई', 'ī'],
+      ['उ', 'u'], ['ऊ', 'ū'], ['ऋ', 'ṛ'], ['ए', 'e'],
+      ['ऐ', 'ai'], ['ओ', 'o'], ['औ', 'au'], ['अः', 'aḥ']
+    ].map(([d, tr]) => `<button type="button" class="ng-vowel-btn"><span class="ng-vowel-dev">${d}</span><span class="ng-vowel-tr">${tr}</span></button>`).join('');
+
+    function renderNgCmdList(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = NG_VERSES.filter(v =>
+        !q || v.title.toLowerCase().includes(q) || v.kicker.toLowerCase().includes(q) || v.artist.toLowerCase().includes(q)
+      );
+      const listEl = document.getElementById('ng-cmd-list');
+      listEl.innerHTML = filtered.map((v, idx) => `
+        <button type="button" class="ng-cmd-item ${idx === 0 ? 'active' : ''}" data-cmd-id="${v.id}">
+          <div>
+            <div style="font-size:0.82rem;font-weight:700;">${v.title}</div>
+            <div class="ng-cmd-item-sub">${v.kicker}</div>
+          </div>
+          <span class="ng-kbd">${v.timeStart}</span>
+        </button>
+      `).join('');
+      listEl.querySelectorAll('[data-cmd-id]').forEach(item => {
+        item.addEventListener('click', () => {
+          const found = NG_VERSES.find(v => v.id === item.dataset.cmdId);
+          if (found) {
+            stopNgPlay();
+            renderNgVerse(found);
+          }
+          ngCmdOverlay.hidden = true;
+        });
+      });
+    }
+
+    document.getElementById('ng-cmd-btn').addEventListener('click', () => {
+      ngCmdOverlay.hidden = false;
+      ngCmdInput.value = '';
+      renderNgCmdList('');
+      ngCmdInput.focus();
+    });
+    document.getElementById('ng-cmd-close').addEventListener('click', () => {
+      ngCmdOverlay.hidden = true;
+    });
+    ngCmdOverlay.addEventListener('click', (e) => {
+      if (e.target === ngCmdOverlay) ngCmdOverlay.hidden = true;
+    });
+    ngCmdInput.addEventListener('input', () => renderNgCmdList(ngCmdInput.value));
+
+    ngPlayBtn.innerHTML = ICONS.play;
+    renderNgVerse(NG_VERSES[0]);
+  </script>
+</body>
+</html>

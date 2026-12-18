@@ -1,0 +1,423 @@
+/* ==========================================================================
+   Sanskrit Gurukula — Canonical Design Tokens (css/tokens.css)
+   Default System: Ākāśa & Yantra (Luminous Minimal & Sacred Linework)
+   ========================================================================== */
+
+:root,
+[data-theme="akasa"] {
+  /* Surfaces & Borders */
+  --bg: #F6F7F8;
+  --bg-elev: #FFFFFF;
+  --bg-soft: #ECEEF1;
+  --bg-hover: #E2E5EA;
+  --border: #DFE2E7;
+  --border-strong: #C3C8D1;
+
+  /* Ink & Hierarchy */
+  --text: #111317;
+  --text-muted: #515661;
+  --text-faint: #7A808D;
+
+  /* Brand, Semantic & Accent Tokens */
+  --accent: #C9522B;        /* Burnt Copper */
+  --accent-hover: #B1431E;
+  --accent-soft: #FCECE7;
+  --accent-2: #1E2430;
+  --secondary: #1E2430;     /* Obsidian Slate */
+  --secondary-fg: #FFFFFF;
+
+  /* Segmented Tabs & Soft Active Pill Surfaces */
+  --seg-track: #F6F7F8;
+  --seg-pill: #FFFFFF;
+  --seg-pill-border: #D4D9E2;
+  --seg-pill-fg: #111317;
+
+  --gold: #B8861B;          /* Temple Gold */
+  --gold-soft: #FCF4DF;
+
+  --sage: #1F6E56;          /* Emerald Sage */
+  --sage-hover: #175743;
+  --sage-soft: #E4F3ED;
+
+  --flame: #C95B16;         /* Ritual Agni Streak */
+  --on-accent: #FFFFFF;
+
+  --err: #B83232;
+  --err-soft: #FDEAEA;
+
+  /* Spatial Rhythm, Radii, Elevation & Motion */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 3px rgba(17, 19, 23, 0.04);
+  --shadow-md: 0 6px 20px rgba(17, 19, 23, 0.08);
+  --shadow-pop: 0 12px 32px rgba(17, 19, 23, 0.12);
+
+  --ease-yantra: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Motion & Animation Tokens (Default: Directional Slide · 150ms Classic Ease) */
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-tab-duration: 150ms;
+  --motion-panel-duration: 150ms;
+  --motion-exit-duration: 65ms;
+  --motion-panel-enter-x: 18px;
+  --motion-panel-enter-y: 0px;
+  --motion-panel-exit-x: -14px;
+  --motion-panel-exit-y: 0px;
+  --motion-panel-scale: 1;
+
+  /* Typography Stacks */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif', Georgia, serif;
+  --font-dev: 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Devanagari Sangam MN', sans-serif;
+  --font-iast: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Night Sādhanā — Ākāśa & Yantra Dark Mode */
+[data-theme="dark"],
+[data-theme="indigo"],
+[data-theme="akasa-dark"] {
+  --bg: #0E121B;
+  --bg-elev: #161C29;
+  --bg-soft: #1F2738;
+  --bg-hover: #283247;
+  --border: #2C364D;
+  --border-strong: #414F6E;
+
+  --text: #F2F4F7;
+  --text-muted: #B2B9C7;
+  --text-faint: #818A9D;
+
+  --accent: #EE7A52;
+  --accent-hover: #F58F6B;
+  --accent-soft: rgba(238, 122, 82, 0.18);
+  --accent-2: #EBB848;
+  --secondary: #F2F4F7;
+  --secondary-fg: #0E121B;
+
+  --seg-track: #0E131E;
+  --seg-pill: #1E2738;
+  --seg-pill-border: #3B4966;
+  --seg-pill-fg: #F2F4F7;
+
+  --gold: #EBB848;
+  --gold-soft: rgba(235, 184, 72, 0.16);
+
+  --sage: #45BA98;
+  --sage-hover: #58CBA9;
+  --sage-soft: rgba(69, 186, 152, 0.16);
+
+  --flame: #F0874B;
+  --on-accent: #FFFFFF;
+
+  --err: #E66464;
+  --err-soft: rgba(230, 100, 100, 0.16);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.52);
+}
+
+/* ==========================================================================
+   Companion Vedic Palettes (Optional Switchers in Profile Preferences)
+   ========================================================================== */
+
+[data-theme="kashi"] {
+  --bg: #F6EDE2;
+  --bg-elev: #FFFBF5;
+  --bg-soft: #ECE0D1;
+  --bg-hover: #E4D5C2;
+  --border: #DCC9B4;
+  --border-strong: #C9B197;
+
+  --text: #261C15;
+  --text-muted: #635244;
+  --text-faint: #8D7B6C;
+
+  --accent: #1B5E7A;        /* Royal Peacock Blue */
+  --accent-hover: #144A61;
+  --accent-soft: #E2F0F5;
+  --accent-2: #B83B2A;      /* Terracotta Crimson */
+  --secondary: #141414;     /* Crisp Ink Black */
+  --secondary-fg: #FFFBF5;
+
+  --seg-track: #F6EDE2;
+  --seg-pill: #FFFBF5;
+  --seg-pill-border: var(--border-strong);
+  --seg-pill-fg: #261C15;
+
+  --gold: #C4831D;          /* Temple Brass */
+  --gold-soft: #FBF1DC;
+
+  --sage: #246A56;          /* Heritage Emerald */
+  --sage-hover: #1C5444;
+  --sage-soft: #E3F2EC;
+
+  --err: #B83B2A;
+  --err-soft: #FCEBE8;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-sm: 0 2px 8px rgba(48, 30, 14, 0.06);
+  --shadow-md: 0 8px 26px rgba(48, 30, 14, 0.10);
+}
+
+[data-theme="parchment"] {
+  --bg: #FAF6EE;
+  --bg-elev: #FFFDF9;
+  --bg-soft: #F3ECE0;
+  --bg-hover: #EFE5D5;
+  --border: #E6DAC6;
+  --border-strong: #D4C3A8;
+  --text: #1F2430;
+  --text-muted: #5F5A52;
+  --text-faint: #8C857B;
+  --accent: #C84B31;
+  --accent-hover: #AE3B23;
+  --accent-soft: #FCECE7;
+  --accent-2: #D4931E;
+  --secondary: #141414;
+  --secondary-fg: #FFFDF9;
+  --seg-track: #FAF6EE;
+  --seg-pill: #FFFDF9;
+  --seg-pill-border: var(--border-strong);
+  --seg-pill-fg: #1F2430;
+  --gold: #D4931E;
+  --gold-soft: #FDF4DF;
+  --sage: #2D7A5E;
+  --sage-hover: #23624B;
+  --sage-soft: #E5F4EE;
+  --err: #B83232;
+  --err-soft: #FDEAEA;
+}
+
+/* ==========================================================================
+   Typography Systems (data-typography)
+   ========================================================================== */
+
+[data-typography="humanist"] {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-dev: 'Noto Sans Devanagari', 'Kohinoor Devanagari', sans-serif;
+  --font-iast: 'Plus Jakarta Sans', sans-serif;
+}
+
+[data-typography="editorial"] {
+  --font-sans: 'Newsreader', Georgia, serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-dev: 'Tiro Devanagari Sanskrit', 'Kohinoor Devanagari', serif;
+  --font-iast: 'Newsreader', Georgia, serif;
+}
+
+[data-typography="contrast"] {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-dev: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
+  --font-iast: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-typography="swiss"] {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-dev: 'Noto Sans Devanagari', 'Kohinoor Devanagari', sans-serif;
+  --font-iast: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="ashrama"] {
+  --bg: #F3F7F2;
+  --bg-elev: #FCFDFB;
+  --bg-soft: #E7EFE5;
+  --bg-hover: #DCE8D9;
+  --border: #D4E1D2;
+  --border-strong: #B8CEB5;
+  --text: #1A2B22;
+  --text-muted: #4E6357;
+  --text-faint: #7A8F83;
+  --accent: #1E5F46;
+  --accent-hover: #174B37;
+  --accent-soft: #E2F1EA;
+  --accent-2: #B87333;
+  --secondary: #141414;
+  --secondary-fg: #FCFDFB;
+  --seg-track: #F3F7F2;
+  --seg-pill: #FCFDFB;
+  --seg-pill-border: var(--border-strong);
+  --seg-pill-fg: #1A2B22;
+  --gold: #B87333;
+  --gold-soft: #F8EFE4;
+  --sage: #2E7D5B;
+  --sage-hover: #236347;
+  --sage-soft: #DFF2E9;
+  --err: #B83232;
+  --err-soft: #FDEAEA;
+}
+
+/* ==========================================================================
+   Typography Systems (data-typography)
+   ========================================================================== */
+
+[data-typography="humanist"] {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-dev: 'Noto Sans Devanagari', 'Kohinoor Devanagari', sans-serif;
+  --font-iast: 'Plus Jakarta Sans', sans-serif;
+}
+
+[data-typography="editorial"] {
+  --font-sans: 'Newsreader', Georgia, serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-dev: 'Tiro Devanagari Sanskrit', 'Kohinoor Devanagari', serif;
+  --font-iast: 'Newsreader', Georgia, serif;
+}
+
+[data-typography="contrast"] {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-dev: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
+  --font-iast: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-typography="swiss"] {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-dev: 'Noto Sans Devanagari', 'Kohinoor Devanagari', sans-serif;
+  --font-iast: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="sharada"] {
+  --bg: #F8F8F8;
+  --bg-elev: #FFFFFF;
+  --bg-soft: #F1F1F3;
+  --bg-hover: #E7E7EB;
+  --border: #E4E4E7;
+  --border-strong: #D1D1D6;
+  --text: #141417;
+  --text-muted: #52525B;
+  --text-faint: #8E8E98;
+  --accent: #D94E28;
+  --accent-hover: #BC3F1D;
+  --accent-soft: #FEECE7;
+  --accent-2: #141417;
+  --secondary: #111113;
+  --secondary-fg: #FFFFFF;
+  --seg-track: #F8F8F8;
+  --seg-pill: #FFFFFF;
+  --seg-pill-border: var(--border-strong);
+  --seg-pill-fg: #141417;
+  --gold: #A16207;
+  --gold-soft: #FEF9C3;
+  --sage: #1F6F54;
+  --sage-hover: #175741;
+  --sage-soft: #E6F4EF;
+  --err: #B83232;
+  --err-soft: #FDEAEA;
+}
+
+/* ==========================================================================
+   Typography Systems (data-typography)
+   ========================================================================== */
+
+[data-typography="humanist"] {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-dev: 'Noto Sans Devanagari', 'Kohinoor Devanagari', sans-serif;
+  --font-iast: 'Plus Jakarta Sans', sans-serif;
+}
+
+[data-typography="editorial"] {
+  --font-sans: 'Newsreader', Georgia, serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-dev: 'Tiro Devanagari Sanskrit', 'Kohinoor Devanagari', serif;
+  --font-iast: 'Newsreader', Georgia, serif;
+}
+
+[data-typography="contrast"] {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-dev: 'Tiro Devanagari Sanskrit', 'Noto Sans Devanagari', serif;
+  --font-iast: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-typography="swiss"] {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-dev: 'Noto Sans Devanagari', 'Kohinoor Devanagari', sans-serif;
+  --font-iast: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ==========================================================================
+   Motion Systems (data-motion)
+   ========================================================================== */
+
+[data-motion="yantra"] {
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-tab-duration: 280ms;
+  --motion-panel-duration: 260ms;
+  --motion-exit-duration: 115ms;
+  --motion-panel-enter-x: 0px;
+  --motion-panel-enter-y: 7px;
+  --motion-panel-exit-x: 0px;
+  --motion-panel-exit-y: 4px;
+  --motion-panel-scale: 1;
+}
+
+[data-motion="spring"] {
+  --motion-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-tab-duration: 380ms;
+  --motion-panel-duration: 320ms;
+  --motion-exit-duration: 110ms;
+  --motion-panel-enter-x: 0px;
+  --motion-panel-enter-y: 6px;
+  --motion-panel-exit-x: 0px;
+  --motion-panel-exit-y: 3px;
+  --motion-panel-scale: 0.982;
+}
+
+[data-motion="slide"] {
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-tab-duration: 150ms;
+  --motion-panel-duration: 150ms;
+  --motion-exit-duration: 65ms;
+  --motion-panel-enter-x: 18px;
+  --motion-panel-enter-y: 0px;
+  --motion-panel-exit-x: -14px;
+  --motion-panel-exit-y: 0px;
+  --motion-panel-scale: 1;
+}
+
+[data-motion="fade"] {
+  --motion-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-tab-duration: 220ms;
+  --motion-panel-duration: 240ms;
+  --motion-exit-duration: 110ms;
+  --motion-panel-enter-x: 0px;
+  --motion-panel-enter-y: 0px;
+  --motion-panel-exit-x: 0px;
+  --motion-panel-exit-y: 0px;
+  --motion-panel-scale: 1;
+}
+
+[data-motion="snappy"] {
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --motion-tab-duration: 120ms;
+  --motion-panel-duration: 120ms;
+  --motion-exit-duration: 50ms;
+  --motion-panel-enter-x: 0px;
+  --motion-panel-enter-y: 2px;
+  --motion-panel-exit-x: 0px;
+  --motion-panel-exit-y: 0px;
+  --motion-panel-scale: 1;
+}

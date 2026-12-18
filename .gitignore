@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+wrappers/ios/SanskritGurukula/WebApp/
+wrappers/android/app/src/main/assets/www/
+wrappers/android/.gradle/
+wrappers/android/build/
+wrappers/android/app/build/
+wrappers/android/local.properties
+wrappers/ios/SanskritGurukula.xcodeproj/xcuserdata/

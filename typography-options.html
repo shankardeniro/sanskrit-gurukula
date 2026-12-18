@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="akasa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typeface Revamp Options — संस्कृत गुरुकुलम्</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root,
+    html[data-theme="akasa"] {
+      --bg: #F3EEE6;
+      --bg-backdrop:
+        radial-gradient(1200px 620px at 82% -8%, rgba(236, 206, 174, 0.55), transparent 62%),
+        radial-gradient(920px 540px at 14% 108%, rgba(226, 200, 168, 0.45), transparent 58%),
+        linear-gradient(160deg, #F6F1E9 0%, #ECE3D5 52%, #E8DDD0 100%);
+      --card: rgba(255, 253, 249, 0.72);
+      --card-inner: rgba(249, 244, 236, 0.78);
+      --border: rgba(48, 36, 22, 0.12);
+      --border-strong: rgba(48, 36, 22, 0.22);
+      --text: #1A1612;
+      --text-muted: #595046;
+      --text-faint: #84796D;
+      --accent: #C9522B;
+      --accent-soft: rgba(201, 82, 43, 0.10);
+      --chip-bg: rgba(255, 252, 247, 0.68);
+      --chip-border: rgba(90, 62, 36, 0.14);
+      --chip-text: #3F3124;
+      --chip-active-bg: #FFFFFF;
+      --chip-active-border: rgba(200, 82, 40, 0.36);
+      --chip-active-text: #1E1812;
+      --shadow: 0 6px 24px rgba(42, 30, 16, 0.06), 0 1px 3px rgba(42, 30, 16, 0.04);
+    }
+
+    html[data-theme="akasa-dark"] {
+      --bg: #110F0D;
+      --bg-backdrop:
+        radial-gradient(1100px 600px at 82% -10%, rgba(120, 74, 44, 0.16), transparent 62%),
+        linear-gradient(160deg, #15120F 0%, #100E0C 100%);
+      --card: rgba(28, 24, 20, 0.78);
+      --card-inner: rgba(38, 32, 27, 0.75);
+      --border: rgba(245, 236, 222, 0.11);
+      --border-strong: rgba(245, 236, 222, 0.22);
+      --text: #F4EFE7;
+      --text-muted: #B6ACA0;
+      --text-faint: #857B70;
+      --accent: #E27752;
+      --accent-soft: rgba(226, 119, 82, 0.14);
+      --chip-bg: rgba(40, 33, 28, 0.72);
+      --chip-border: rgba(245, 226, 204, 0.13);
+      --chip-text: #D9CBBD;
+      --chip-active-bg: rgba(58, 47, 39, 0.96);
+      --chip-active-border: rgba(229, 122, 80, 0.45);
+      --chip-active-text: #FFF6ED;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.34);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      background-image: var(--bg-backdrop);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .studio-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 24px 14px;
+    }
+
+    .studio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .studio-title-group h1 {
+      margin: 0 0 2px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .studio-title-group p {
+      margin: 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .studio-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .squircle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+    }
+    .squircle-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+    }
+    .squircle-btn.active {
+      background: var(--chip-active-bg);
+      border-color: var(--chip-active-border);
+      color: var(--chip-active-text);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(17, 19, 23, 0.08);
+    }
+    .squircle-btn.active::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Current baseline banner */
+    .baseline-banner {
+      display: grid;
+      grid-template-columns: minmax(220px, 340px) 1fr;
+      gap: 14px;
+      align-items: center;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 12px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .baseline-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .baseline-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+    }
+    .baseline-name {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .baseline-desc {
+      display: none;
+    }
+    .baseline-sample {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 18px;
+      padding-left: 14px;
+      border-left: 1px solid var(--border);
+      font-family: 'Newsreader', Georgia, serif;
+    }
+    .baseline-sample .bs-heading {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+    .baseline-sample .bs-dev {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .baseline-sample .bs-ui {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* 2x2 Specimen Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .specimen-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 150ms ease, transform 150ms ease;
+    }
+    .specimen-card:hover {
+      border-color: var(--border-strong);
+    }
+    .specimen-card.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent), var(--shadow);
+    }
+
+    .sc-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .sc-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .sc-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .sc-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sc-vibe {
+      font-size: 0.70rem;
+      color: var(--text-muted);
+    }
+
+    .sc-preview {
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-family: var(--opt-ui);
+    }
+
+    .sc-mini-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sc-eyebrow {
+      font-family: var(--opt-ui);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .sc-eyebrow-dev {
+      font-family: var(--opt-dev);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .sc-mini-chips {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 23px;
+      padding: 0 8px;
+      border-radius: 7px;
+      border: 1px solid var(--chip-border);
+      background: var(--chip-bg);
+      color: var(--chip-text);
+      font-family: var(--opt-ui);
+      font-size: 0.69rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .mini-chip.is-act {
+      background: var(--chip-active-bg);
+      border-color: var(--chip-active-border);
+      color: var(--chip-active-text);
+      font-weight: 600;
+    }
+    .mini-chip.is-act::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .mini-chip .mc-num {
+      font-family: var(--opt-mono);
+      font-size: 0.66rem;
+      opacity: 0.72;
+    }
+
+    .sc-hero-h {
+      margin: 0;
+      font-family: var(--opt-display);
+      font-size: 1.38rem;
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: var(--opt-display-track, -0.02em);
+      color: var(--text);
+    }
+
+    .sc-shloka-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .sc-iast-verse {
+      font-family: var(--opt-iast);
+      font-size: 0.87rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text);
+      letter-spacing: -0.005em;
+    }
+    .sc-dev-verse {
+      font-family: var(--opt-dev);
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .sc-body-copy {
+      margin: 0;
+      font-family: var(--opt-ui);
+      font-size: 0.79rem;
+      line-height: 1.42;
+      color: var(--text-muted);
+    }
+
+    .sc-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .sc-kpi {
+      font-family: var(--opt-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .sc-diacritics {
+      font-family: var(--opt-ui);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-faint);
+      letter-spacing: 0.015em;
+    }
+
+    .sc-foot {
+      margin-top: auto;
+      padding: 7px 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      background: rgba(128, 110, 90, 0.04);
+    }
+    .stack-pill {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .sp-role {
+      font-size: 0.59rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-faint);
+    }
+    .sp-font {
+      font-size: 0.70rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Per-option CSS font variables */
+    .opt-1 {
+      --opt-display: 'Source Serif 4', Georgia, serif;
+      --opt-display-track: -0.022em;
+      --opt-ui: 'Inter', -apple-system, sans-serif;
+      --opt-iast: 'Inter', -apple-system, sans-serif;
+      --opt-dev: 'Noto Serif Devanagari', serif;
+      --opt-mono: 'JetBrains Mono', monospace;
+    }
+    .opt-2 {
+      --opt-display: 'Inter', -apple-system, sans-serif;
+      --opt-display-track: -0.03em;
+      --opt-ui: 'Inter', -apple-system, sans-serif;
+      --opt-iast: 'Inter', -apple-system, sans-serif;
+      --opt-dev: 'Noto Sans Devanagari', sans-serif;
+      --opt-mono: 'JetBrains Mono', monospace;
+    }
+    .opt-3 {
+      --opt-display: 'EB Garamond', Georgia, serif;
+      --opt-display-track: -0.015em;
+      --opt-ui: 'IBM Plex Sans', -apple-system, sans-serif;
+      --opt-iast: 'IBM Plex Sans', -apple-system, sans-serif;
+      --opt-dev: 'Tiro Devanagari Sanskrit', serif;
+      --opt-mono: 'IBM Plex Mono', monospace;
+    }
+    .opt-4 {
+      --opt-display: 'Noto Serif', Georgia, serif;
+      --opt-display-track: -0.02em;
+      --opt-ui: 'Source Sans 3', -apple-system, sans-serif;
+      --opt-iast: 'Source Sans 3', -apple-system, sans-serif;
+      --opt-dev: 'Noto Sans Devanagari', sans-serif;
+      --opt-mono: 'JetBrains Mono', monospace;
+    }
+
+    @media (max-width: 960px) {
+      .options-grid { grid-template-columns: 1fr; }
+      .baseline-banner { grid-template-columns: 1fr; }
+      .baseline-sample { padding-left: 0; border-left: none; border-top: 1px solid var(--border); padding-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="studio-header">
+      <div class="studio-title-group">
+        <h1>Typeface Revamp Options · Sanskrit Gurukula</h1>
+        <p>Live Google Fonts specimen comparing Display, UI/Body, IAST Diacritics, Devanāgarī &amp; Mono numerals across Sunlit Sandstone.</p>
+      </div>
+      <div class="studio-controls">
+        <a href="http://127.0.0.1:8081/" class="squircle-btn">← Back to App</a>
+        <button type="button" id="theme-day" class="squircle-btn active">Sunlit Day</button>
+        <button type="button" id="theme-night" class="squircle-btn">Night Sādhanā</button>
+      </div>
+    </header>
+
+    <!-- Baseline: Current Typeface -->
+    <section class="baseline-banner" aria-label="Current Typeface">
+      <div class="baseline-meta">
+        <span class="baseline-tag">Current Active Setup · Baseline</span>
+        <div class="baseline-name">Newsreader (All-Serif UI + Headings) + Tiro Devanagari Sanskrit</div>
+        <div class="baseline-desc"><code>editorial-spatial.css</code> locks Display to Newsreader &amp; Devanāgarī to Tiro (400 weight only); the <code>editorial</code> preset also sets UI/buttons/chips to Newsreader.</div>
+      </div>
+      <div class="baseline-sample">
+        <div>
+          <div class="bs-heading">From First Akṣara to the Purāṇas</div>
+          <div class="bs-ui">Library 0/12 · karmaṇyevādhikāraste mā phaleṣu kadācana · Āditya Hṛdayam</div>
+        </div>
+        <div class="bs-dev">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।</div>
+      </div>
+    </section>
+
+    <!-- 4 Options Grid -->
+    <main class="options-grid">
+      <!-- Option 1 -->
+      <article class="specimen-card opt-1" data-option="1">
+        <div class="sc-head">
+          <div class="sc-head-left">
+            <span class="sc-num">1</span>
+            <div>
+              <div class="sc-title">Quiet Luxury Editorial</div>
+              <div class="sc-vibe">Crisp optical serif headings paired with neutral Swiss UI</div>
+            </div>
+          </div>
+          <button type="button" class="squircle-btn select-opt-btn">Preview Focus</button>
+        </div>
+
+        <div class="sc-preview">
+          <div class="sc-mini-topbar">
+            <div class="sc-eyebrow">
+              <span class="sc-eyebrow-dev">श्रीमद्भगवद्गीता</span>
+              <span>· CH. 2 · SĀṄKHYA YOGA</span>
+            </div>
+            <div class="sc-mini-chips">
+              <span class="mini-chip">Library <span class="mc-num">0/12</span></span>
+              <span class="mini-chip is-act">Gurukula Desk</span>
+            </div>
+          </div>
+
+          <h2 class="sc-hero-h">From First Akṣara to the Purāṇas</h2>
+
+          <div class="sc-shloka-box">
+            <div class="sc-iast-verse">karmaṇyevādhikāraste mā phaleṣu kadācana |</div>
+            <div class="sc-dev-verse">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।</div>
+          </div>
+
+          <p class="sc-body-copy">You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Balanced prose contrast keeps Sanskrit verses luminous while UI labels stay razor-sharp.</p>
+
+          <div class="sc-meta-row">
+            <span class="sc-kpi">0/19 Lessons · 25/50 XP · 94 / 700</span>
+            <span class="sc-diacritics">ā ī ū ṛ ṝ ḷ ṭ ḍ ṇ ś ṣ ṃ ḥ · Āditya · Viṣṇu · Śiva</span>
+          </div>
+        </div>
+
+        <div class="sc-foot">
+          <div class="stack-pill"><span class="sp-role">Display</span><span class="sp-font">Source Serif 4</span></div>
+          <div class="stack-pill"><span class="sp-role">UI &amp; IAST</span><span class="sp-font">Inter</span></div>
+          <div class="stack-pill"><span class="sp-role">Devanāgarī</span><span class="sp-font">Noto Serif Dev.</span></div>
+          <div class="stack-pill"><span class="sp-role">Mono</span><span class="sp-font">JetBrains Mono</span></div>
+        </div>
+      </article>
+
+      <!-- Option 2 -->
+      <article class="specimen-card opt-2" data-option="2">
+        <div class="sc-head">
+          <div class="sc-head-left">
+            <span class="sc-num">2</span>
+            <div>
+              <div class="sc-title">Pure Swiss Modern</div>
+              <div class="sc-vibe">Linear / Raycast clarity · unified sans hierarchy</div>
+            </div>
+          </div>
+          <button type="button" class="squircle-btn select-opt-btn">Preview Focus</button>
+        </div>
+
+        <div class="sc-preview">
+          <div class="sc-mini-topbar">
+            <div class="sc-eyebrow">
+              <span class="sc-eyebrow-dev">श्रीमद्भगवद्गीता</span>
+              <span>· CH. 2 · SĀṄKHYA YOGA</span>
+            </div>
+            <div class="sc-mini-chips">
+              <span class="mini-chip">Library <span class="mc-num">0/12</span></span>
+              <span class="mini-chip is-act">Gurukula Desk</span>
+            </div>
+          </div>
+
+          <h2 class="sc-hero-h">From First Akṣara to the Purāṇas</h2>
+
+          <div class="sc-shloka-box">
+            <div class="sc-iast-verse">karmaṇyevādhikāraste mā phaleṣu kadācana |</div>
+            <div class="sc-dev-verse">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।</div>
+          </div>
+
+          <p class="sc-body-copy">You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Tight geometric weights give modern SaaS precision while clean Devanāgarī preserves effortless readability.</p>
+
+          <div class="sc-meta-row">
+            <span class="sc-kpi">0/19 Lessons · 25/50 XP · 94 / 700</span>
+            <span class="sc-diacritics">ā ī ū ṛ ṝ ḷ ṭ ḍ ṇ ś ṣ ṃ ḥ · Āditya · Viṣṇu · Śiva</span>
+          </div>
+        </div>
+
+        <div class="sc-foot">
+          <div class="stack-pill"><span class="sp-role">Display</span><span class="sp-font">Inter (700)</span></div>
+          <div class="stack-pill"><span class="sp-role">UI &amp; IAST</span><span class="sp-font">Inter</span></div>
+          <div class="stack-pill"><span class="sp-role">Devanāgarī</span><span class="sp-font">Noto Sans Dev.</span></div>
+          <div class="stack-pill"><span class="sp-role">Mono</span><span class="sp-font">JetBrains Mono</span></div>
+        </div>
+      </article>
+
+      <!-- Option 3 -->
+      <article class="specimen-card opt-3" data-option="3">
+        <div class="sc-head">
+          <div class="sc-head-left">
+            <span class="sc-num">3</span>
+            <div>
+              <div class="sc-title">Warm Architectural Humanist</div>
+              <div class="sc-vibe">Classical Garamond titles with engineered IBM Plex chrome</div>
+            </div>
+          </div>
+          <button type="button" class="squircle-btn select-opt-btn">Preview Focus</button>
+        </div>
+
+        <div class="sc-preview">
+          <div class="sc-mini-topbar">
+            <div class="sc-eyebrow">
+              <span class="sc-eyebrow-dev">श्रीमद्भगवद्गीता</span>
+              <span>· CH. 2 · SĀṄKHYA YOGA</span>
+            </div>
+            <div class="sc-mini-chips">
+              <span class="mini-chip">Library <span class="mc-num">0/12</span></span>
+              <span class="mini-chip is-act">Gurukula Desk</span>
+            </div>
+          </div>
+
+          <h2 class="sc-hero-h">From First Akṣara to the Purāṇas</h2>
+
+          <div class="sc-shloka-box">
+            <div class="sc-iast-verse">karmaṇyevādhikāraste mā phaleṣu kadācana |</div>
+            <div class="sc-dev-verse">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।</div>
+          </div>
+
+          <p class="sc-body-copy">You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Sculptural Garamond display meets crisp IBM Plex proportions for long reading sessions.</p>
+
+          <div class="sc-meta-row">
+            <span class="sc-kpi">0/19 Lessons · 25/50 XP · 94 / 700</span>
+            <span class="sc-diacritics">ā ī ū ṛ ṝ ḷ ṭ ḍ ṇ ś ṣ ṃ ḥ · Āditya · Viṣṇu · Śiva</span>
+          </div>
+        </div>
+
+        <div class="sc-foot">
+          <div class="stack-pill"><span class="sp-role">Display</span><span class="sp-font">EB Garamond</span></div>
+          <div class="stack-pill"><span class="sp-role">UI &amp; IAST</span><span class="sp-font">IBM Plex Sans</span></div>
+          <div class="stack-pill"><span class="sp-role">Devanāgarī</span><span class="sp-font">Tiro Devanagari</span></div>
+          <div class="stack-pill"><span class="sp-role">Mono</span><span class="sp-font">IBM Plex Mono</span></div>
+        </div>
+      </article>
+
+      <!-- Option 4 -->
+      <article class="specimen-card opt-4" data-option="4">
+        <div class="sc-head">
+          <div class="sc-head-left">
+            <span class="sc-num">4</span>
+            <div>
+              <div class="sc-title">Neo-Vedic Scholarly</div>
+              <div class="sc-vibe">Google Noto &amp; Source family — built for Indology</div>
+            </div>
+          </div>
+          <button type="button" class="squircle-btn select-opt-btn">Preview Focus</button>
+        </div>
+
+        <div class="sc-preview">
+          <div class="sc-mini-topbar">
+            <div class="sc-eyebrow">
+              <span class="sc-eyebrow-dev">श्रीमद्भगवद्गीता</span>
+              <span>· CH. 2 · SĀṄKHYA YOGA</span>
+            </div>
+            <div class="sc-mini-chips">
+              <span class="mini-chip">Library <span class="mc-num">0/12</span></span>
+              <span class="mini-chip is-act">Gurukula Desk</span>
+            </div>
+          </div>
+
+          <h2 class="sc-hero-h">From First Akṣara to the Purāṇas</h2>
+
+          <div class="sc-shloka-box">
+            <div class="sc-iast-verse">karmaṇyevādhikāraste mā phaleṣu kadācana |</div>
+            <div class="sc-dev-verse">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन ।</div>
+          </div>
+
+          <p class="sc-body-copy">You have a right to perform your prescribed duty, but you are not entitled to the fruits of action. Matched x-heights and full Unicode IAST glyph coverage make mixed Sanskrit-English effortless to scan.</p>
+
+          <div class="sc-meta-row">
+            <span class="sc-kpi">0/19 Lessons · 25/50 XP · 94 / 700</span>
+            <span class="sc-diacritics">ā ī ū ṛ ṝ ḷ ṭ ḍ ṇ ś ṣ ṃ ḥ · Āditya · Viṣṇu · Śiva</span>
+          </div>
+        </div>
+
+        <div class="sc-foot">
+          <div class="stack-pill"><span class="sp-role">Display</span><span class="sp-font">Noto Serif</span></div>
+          <div class="stack-pill"><span class="sp-role">UI &amp; IAST</span><span class="sp-font">Source Sans 3</span></div>
+          <div class="stack-pill"><span class="sp-role">Devanāgarī</span><span class="sp-font">Noto Sans Dev.</span></div>
+          <div class="stack-pill"><span class="sp-role">Mono</span><span class="sp-font">JetBrains Mono</span></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const dayBtn = document.getElementById('theme-day');
+    const nightBtn = document.getElementById('theme-night');
+
+    function setTheme(theme) {
+      root.setAttribute('data-theme', theme);
+      const isDark = theme === 'akasa-dark';
+      dayBtn.classList.toggle('active', !isDark);
+      nightBtn.classList.toggle('active', isDark);
+    }
+
+    dayBtn.addEventListener('click', () => setTheme('akasa'));
+    nightBtn.addEventListener('click', () => setTheme('akasa-dark'));
+
+    document.querySelectorAll('.select-opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.specimen-card');
+        const wasSel = card.classList.contains('selected');
+        document.querySelectorAll('.specimen-card').forEach(c => {
+          c.classList.remove('selected');
+          c.querySelector('.select-opt-btn').classList.remove('active');
+          c.querySelector('.select-opt-btn').textContent = 'Preview Focus';
+        });
+        if (!wasSel) {
+          card.classList.add('selected');
+          btn.classList.add('active');
+          btn.textContent = 'Focused';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
