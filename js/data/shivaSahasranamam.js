@@ -16,6 +16,7 @@ export const SHIVA_SAHASRANAMAM = {
     "url": "https://www.youtube.com/watch?v=MiwjeaQZ1pY&t=41s",
     "artist": "Rajalakshmee Sanjay",
     "shortLabel": "Rajalakshmee",
+    "subLabel": "27:30 · Master Chant",
     "channel": "Rajshri Soul",
     "durationSec": 1650,
     "skipVerses": [31],
@@ -6489,6 +6490,61 @@ export const SHIVA_SAHASRANAMAM = {
 
 // Line-aware YouTube timing: chanted half-verse lines per verse (skipped verses such as the unchanted
 // Dhyānam count as 0) so 1-line and 3-line verses get proportional recitation windows.
-SHIVA_SAHASRANAMAM.youtubeMaster.lineCounts = SHIVA_SAHASRANAMAM.verses.map(v =>
-  (SHIVA_SAHASRANAMAM.youtubeMaster.skipVerses || []).includes(v.num) ? 0 : Math.max(1, (v.lines || []).length)
-);
+SHIVA_SAHASRANAMAM.youtubeMasters = [
+  SHIVA_SAHASRANAMAM.youtubeMaster,
+  {
+    id: 'braja-beats',
+    videoId: 'lvoC7UB0PLo',
+    url: 'https://www.youtube.com/watch?v=lvoC7UB0PLo',
+    artist: 'Braja Beats',
+    shortLabel: 'Braja Beats',
+    subLabel: '1:03:42 · Slow Meditative',
+    channel: 'Braja Beats',
+    durationSec: 3822,
+    skipVerses: [31],
+    omitLeadingOmVerses: [],
+    verseEnds: {
+      30: 602,
+      183: 3780
+    },
+    anchors: [
+      [1, 30],
+      [6, 133],
+      [12, 245],
+      [18, 349],
+      [24, 462],
+      [30, 575],
+      [32, 613],
+      [40, 772],
+      [48, 927],
+      [56, 1084],
+      [64, 1238],
+      [72, 1397],
+      [80, 1557],
+      [88, 1721],
+      [96, 1885],
+      [104, 2046],
+      [112, 2209],
+      [120, 2372],
+      [128, 2546],
+      [136, 2732],
+      [144, 2914],
+      [150, 3049],
+      [154, 3139],
+      [155, 3159],
+      [161.5, 3302],
+      [168.5, 3453],
+      [175.5, 3604],
+      [179.5, 3688],
+      [181.5, 3729],
+      [182.5, 3752],
+      [184, 3780]
+    ]
+  }
+];
+
+for (const yt of SHIVA_SAHASRANAMAM.youtubeMasters) {
+  yt.lineCounts = SHIVA_SAHASRANAMAM.verses.map(v =>
+    (yt.skipVerses || []).includes(v.num) ? 0 : Math.max(1, (v.lines || []).length)
+  );
+}

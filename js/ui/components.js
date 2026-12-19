@@ -139,6 +139,7 @@ export function applyMotionPreference(motionId = 'slide', customOverrides = null
 
 export function renderOmLogoSvg(uid = 'om') {
   const gradId = `om-grad-${uid}`;
+  const fluteGradId = `flute-grad-${uid}`;
   const maskId = `om-mask-${uid}`;
   return `<svg class="om-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">
     <defs>
@@ -146,15 +147,35 @@ export function renderOmLogoSvg(uid = 'om') {
         <stop offset="0%" style="stop-color: var(--accent);" />
         <stop offset="100%" style="stop-color: var(--accent-2, var(--gold));" />
       </linearGradient>
+      <linearGradient id="${fluteGradId}" x1="4" y1="51" x2="60" y2="57" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" style="stop-color: var(--gold);" />
+        <stop offset="55%" stop-color="#D9A742" />
+        <stop offset="100%" style="stop-color: var(--accent);" />
+      </linearGradient>
       <mask id="${maskId}" maskUnits="userSpaceOnUse" x="-8" y="-8" width="80" height="80">
         <rect class="om-mask-full" x="-8" y="-8" width="80" height="80" fill="white" />
-        <path class="om-mask-stroke om-m1" pathLength="1" d="M 13 24 C 17 16, 31 16, 31 24.5 C 31 30.5, 25 34.5, 19.5 34.5 C 28.5 34, 34.5 39.5, 33 47 C 31.5 54, 17 56.5, 10.5 48.5 C 8.5 45.5, 8 42, 9.5 39" stroke="white" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path class="om-mask-stroke om-m2" pathLength="1" d="M 29 36 C 35 36, 39 29, 46.5 29 C 53.5 29, 57 35.5, 54.5 43 C 52.5 49.5, 44.5 51.5, 40 47.5" stroke="white" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <path class="om-mask-stroke om-m3" pathLength="1" d="M 32 16.5 C 36.5 21.5, 47.5 21.5, 52 16.5" stroke="white" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-        <circle class="om-mask-bindu om-m4" cx="42" cy="10.5" r="7.5" fill="white" />
+        <g transform="translate(4.8 -1) scale(0.85)">
+          <path class="om-mask-stroke om-m1" pathLength="1" d="M 13 24 C 17 16, 31 16, 31 24.5 C 31 30.5, 25 34.5, 19.5 34.5 C 28.5 34, 34.5 39.5, 33 47 C 31.5 54, 17 56.5, 10.5 48.5 C 8.5 45.5, 8 42, 9.5 39" stroke="white" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path class="om-mask-stroke om-m2" pathLength="1" d="M 29 36 C 35 36, 39 29, 46.5 29 C 53.5 29, 57 35.5, 54.5 43 C 52.5 49.5, 44.5 51.5, 40 47.5" stroke="white" stroke-width="13.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path class="om-mask-stroke om-m3" pathLength="1" d="M 32 16.5 C 36.5 21.5, 47.5 21.5, 52 16.5" stroke="white" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <circle class="om-mask-bindu om-m4" cx="42" cy="10.5" r="7.5" fill="white" />
+        </g>
       </mask>
     </defs>
-    <text class="om-text" x="32" y="50" text-anchor="middle" fill="url(#${gradId})" mask="url(#${maskId})">ॐ</text>
+    <text class="om-text" x="32" y="42.5" text-anchor="middle" fill="url(#${gradId})" mask="url(#${maskId})">ॐ</text>
+    <g class="om-flute" transform="rotate(-8 32 54)">
+      <rect x="4" y="51.2" width="56" height="5.8" rx="2.9" fill="url(#${fluteGradId})" />
+      <line x1="7" y1="52.6" x2="57" y2="52.6" stroke="rgba(255,252,244,0.45)" stroke-width="0.9" stroke-linecap="round" />
+      <rect x="10.5" y="50.9" width="2.2" height="6.4" rx="0.9" fill="var(--accent)" />
+      <rect x="20" y="50.9" width="1.8" height="6.4" rx="0.8" fill="var(--accent)" />
+      <rect x="52.5" y="50.9" width="2.2" height="6.4" rx="0.9" fill="var(--accent)" />
+      <circle cx="15.5" cy="54.1" r="1.35" fill="var(--bg, #F3EEE6)" />
+      <circle cx="27" cy="54.1" r="1.15" fill="var(--bg, #F3EEE6)" />
+      <circle cx="32" cy="54.1" r="1.15" fill="var(--bg, #F3EEE6)" />
+      <circle cx="37" cy="54.1" r="1.15" fill="var(--bg, #F3EEE6)" />
+      <circle cx="42" cy="54.1" r="1.15" fill="var(--bg, #F3EEE6)" />
+      <circle cx="47" cy="54.1" r="1.15" fill="var(--bg, #F3EEE6)" />
+    </g>
   </svg>`;
 }
 

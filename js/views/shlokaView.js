@@ -112,14 +112,33 @@ function loadYtOffsetsMap() {
   return {};
 }
 
-function getYtNudgeOffset(shloka) {
-  const vid = shloka?.youtubeMaster?.videoId;
+function getYtMasterList(shloka) {
+  if (!shloka) return [];
+  if (Array.isArray(shloka.youtubeMasters) && shloka.youtubeMasters.length) {
+    return shloka.youtubeMasters;
+  }
+  return shloka.youtubeMaster ? [shloka.youtubeMaster] : [];
+}
+
+function getActiveYtMaster(shloka, state = null) {
+  const list = getYtMasterList(shloka);
+  if (!list.length) return null;
+  const savedKey = state?.settings?.ytMasterByShloka?.[shloka?.id];
+  if (savedKey) {
+    const match = list.find(m => m.videoId === savedKey || m.id === savedKey);
+    if (match) return match;
+  }
+  return list[0];
+}
+
+function getYtNudgeOffset(shloka, state = null) {
+  const vid = getActiveYtMaster(shloka, state)?.videoId;
   if (!vid) return 0;
   return clampHalfSec(ytOffsetsMap[vid] || 0);
 }
 
-function saveYtNudgeOffset(shloka, val) {
-  const vid = shloka?.youtubeMaster?.videoId;
+function saveYtNudgeOffset(shloka, val, state = null) {
+  const vid = getActiveYtMaster(shloka, state)?.videoId;
   if (!vid) return 0;
   const clamped = clampHalfSec(val);
   if (clamped === 0) delete ytOffsetsMap[vid];
@@ -127,7 +146,7 @@ function saveYtNudgeOffset(shloka, val) {
   try {
     localStorage.setItem(YT_OFFSETS_STORAGE_KEY, JSON.stringify(ytOffsetsMap));
   } catch {}
-  syncYtOffsetPill(shloka);
+  syncYtOffsetPill(shloka, state);
   return clamped;
 }
 
@@ -138,10 +157,10 @@ function formatOffsetLabel(val) {
   return `${sign}${Number.isInteger(abs) ? abs : abs.toFixed(1)}s ×`;
 }
 
-function syncYtOffsetPill(shloka) {
+function syncYtOffsetPill(shloka, state = null) {
   const pill = document.getElementById('ytm-offset-reset');
   if (!pill) return;
-  const offset = getYtNudgeOffset(shloka);
+  const offset = getYtNudgeOffset(shloka, state);
   if (offset === 0) {
     pill.hidden = true;
     pill.textContent = '';
@@ -214,7 +233,7 @@ function updateYtStatusBadge(info) {
 }
 
 function isYtMasterActive(shloka, state) {
-  return Boolean(shloka?.youtubeMaster) && (state?.settings?.shivaVoiceSource || 'yt-master') === 'yt-master';
+  return Boolean(getActiveYtMaster(shloka, state)) && (state?.settings?.shivaVoiceSource || 'yt-master') === 'yt-master';
 }
 
 const SCROLL_STORAGE_KEY = 'sanskrit_gurukula_stotra_scroll_v1';
@@ -513,13 +532,15 @@ function renderUnifiedAudioBar(shloka, {
   useYt = false,
   chantStyle = 'anushtubh',
   isSingle = false,
-  isAllMode = false
+  isAllMode = false,
+  state = null
 } = {}) {
-  const yt = shloka?.youtubeMaster || null;
+  const ytList = getYtMasterList(shloka);
+  const yt = getActiveYtMaster(shloka, state);
   const hasYt = Boolean(yt);
   const effectiveYt = hasYt && useYt;
   const isSkipped = hasYt && Array.isArray(yt.skipVerses) && yt.skipVerses.includes(verseNum);
-  const offset = hasYt ? getYtNudgeOffset(shloka) : 0;
+  const offset = hasYt ? getYtNudgeOffset(shloka, state) : 0;
   const win = hasYt ? getVerseTimeWindow(yt, verseNum) : { startSec: 0 };
   const start = hasYt ? Math.max(0, Math.floor(win.startSec + offset)) : 0;
   const timeText = hasYt ? (isSkipped ? 'Offline Chant' : `${formatYtTime(start)} / ${formatYtTime(yt.durationSec)}`) : '';
@@ -587,12 +608,15 @@ function renderUnifiedAudioBar(shloka, {
               <span class="ytm-voice-chev" aria-hidden="true">${ICONS.chevronDown}</span>
             </button>
             <div class="ytm-voice-popover" id="ytm-voice-popover" role="listbox" aria-label="Recitation voice" hidden>
-              ${hasYt ? `
-                <button type="button" class="ytm-vopt ${effectiveYt ? 'active' : ''}" role="option" aria-selected="${effectiveYt}" data-chant-value="yt-master" data-chant-short="${yt.shortLabel || yt.artist}">
-                  <span class="ytm-vopt-main">YouTube · ${yt.shortLabel || yt.artist}</span>
-                  <span class="ytm-vopt-sub">Master Chant</span>
+              ${ytList.map(m => {
+                const isAct = effectiveYt && yt && m.videoId === yt.videoId;
+                return `
+                <button type="button" class="ytm-vopt ${isAct ? 'active' : ''}" role="option" aria-selected="${isAct}" data-chant-value="yt-master:${m.videoId}" data-chant-short="${m.shortLabel || m.artist}">
+                  <span class="ytm-vopt-main">YouTube · ${m.shortLabel || m.artist}</span>
+                  <span class="ytm-vopt-sub">${m.subLabel || 'Master Chant'}</span>
                 </button>
-              ` : ''}
+              `;
+              }).join('')}
               ${CHANT_STYLE_OPTIONS.map(opt => {
                 const isAct = !effectiveYt && chantStyle === opt.id;
                 return `
@@ -807,7 +831,8 @@ function renderSingleShlokaReader(shloka, isMastered, showIast, pronStyle, chant
         useYt: false,
         chantStyle,
         isSingle: true,
-        isAllMode: false
+        isAllMode: false,
+        state
       })}
     </article>
   `;
@@ -921,7 +946,8 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
         useYt,
         chantStyle,
         isSingle: false,
-        isAllMode: false
+        isAllMode: false,
+        state
       })}
     `;
   }
@@ -1001,7 +1027,8 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
       useYt,
       chantStyle,
       isSingle: false,
-      isAllMode: true
+      isAllMode: true,
+      state
     })}
   `;
 }
@@ -1035,8 +1062,8 @@ function renderMultiVerseReader(stotra, isMastered, showIast, pronStyle, state) 
   `;
 }
 
-function updateYtStripClock(shloka, rawSec) {
-  const yt = shloka?.youtubeMaster;
+function updateYtStripClock(shloka, rawSec, state = null) {
+  const yt = getActiveYtMaster(shloka, state);
   if (!yt) return;
   const sec = Math.max(0, Math.floor(Number(rawSec) || 0));
   const badge = document.getElementById('ytm-time-badge');
@@ -1046,12 +1073,13 @@ function updateYtStripClock(shloka, rawSec) {
 }
 
 function playVerseAudio(scopeRoot, shloka, state, { text, verseNum, triggerEl, trackKey, syncContainer, slow = false }) {
-  const ytSkips = shloka?.youtubeMaster?.skipVerses || [];
-  if (isYtMasterActive(shloka, state) && verseNum && !ytSkips.includes(verseNum)) {
-    const offset = getYtNudgeOffset(shloka);
-    const win = getVerseTimeWindow(shloka.youtubeMaster, verseNum);
-    updateYtStripClock(shloka, win.startSec + offset);
-    speakYouTubeVerse(shloka.youtubeMaster, verseNum, state.settings.sound, {
+  const yt = getActiveYtMaster(shloka, state);
+  const ytSkips = yt?.skipVerses || [];
+  if (isYtMasterActive(shloka, state) && yt && verseNum && !ytSkips.includes(verseNum)) {
+    const offset = getYtNudgeOffset(shloka, state);
+    const win = getVerseTimeWindow(yt, verseNum);
+    updateYtStripClock(shloka, win.startSec + offset, state);
+    speakYouTubeVerse(yt, verseNum, state.settings.sound, {
       mountEl: scopeRoot?.querySelector('#yt-master-mount') || document.getElementById('yt-master-mount'),
       slow,
       triggerEl,
@@ -1059,7 +1087,7 @@ function playVerseAudio(scopeRoot, shloka, state, { text, verseNum, triggerEl, t
       syncContainer,
       offsetSec: offset,
       fallbackText: text,
-      onTimeTick: (raw) => updateYtStripClock(shloka, raw),
+      onTimeTick: (raw) => updateYtStripClock(shloka, raw, state),
       onStatus: updateYtStatusBadge
     });
     return;
@@ -1113,22 +1141,23 @@ function bindPanelAudioAndDirectSpeak(root, shloka, state, actions) {
 
   // Bind YouTube Master Strip controls if present
   const applyYtNudge = (delta) => {
-    const prev = getYtNudgeOffset(shloka);
-    const next = saveYtNudgeOffset(shloka, prev + delta);
+    const prev = getYtNudgeOffset(shloka, state);
+    const next = saveYtNudgeOffset(shloka, prev + delta, state);
     const actualDelta = next - prev;
     if (actualDelta === 0) return;
     const activeRaw = nudgeActiveYouTube(actualDelta);
+    const activeYt = getActiveYtMaster(shloka, state);
     if (activeRaw !== null) {
-      updateYtStripClock(shloka, activeRaw);
-    } else if (shloka.youtubeMaster) {
-      const win = getVerseTimeWindow(shloka.youtubeMaster, stotraVerseNum);
-      updateYtStripClock(shloka, win.startSec + next);
+      updateYtStripClock(shloka, activeRaw, state);
+    } else if (activeYt) {
+      const win = getVerseTimeWindow(activeYt, stotraVerseNum);
+      updateYtStripClock(shloka, win.startSec + next, state);
     }
   };
   root.querySelector('#ytm-nudge-back')?.addEventListener('click', () => applyYtNudge(-0.5));
   root.querySelector('#ytm-nudge-fwd')?.addEventListener('click', () => applyYtNudge(0.5));
   root.querySelector('#ytm-offset-reset')?.addEventListener('click', () => {
-    const cur = getYtNudgeOffset(shloka);
+    const cur = getYtNudgeOffset(shloka, state);
     if (cur !== 0) applyYtNudge(-cur);
   });
   root.querySelector('#ytm-unmute-btn')?.addEventListener('click', () => {
@@ -1158,8 +1187,9 @@ function bindPanelAudioAndDirectSpeak(root, shloka, state, actions) {
   });
   if (isYtMasterActive(shloka, state)) {
     const mountEl = root.querySelector('#yt-master-mount') || document.getElementById('yt-master-mount');
-    if (mountEl) {
-      prewarmYouTubePlayer(mountEl, shloka.youtubeMaster.videoId, { onStatus: updateYtStatusBadge }).catch(() => {});
+    const activeYt = getActiveYtMaster(shloka, state);
+    if (mountEl && activeYt) {
+      prewarmYouTubePlayer(mountEl, activeYt.videoId, { onStatus: updateYtStatusBadge }).catch(() => {});
     }
   }
 }
@@ -1411,19 +1441,39 @@ function bindShlokaPronSwitch(scopeEl, container, shloka, state, actions) {
         const stripEl = scopeEl.querySelector('#yt-master-strip') || document.getElementById('yt-master-strip');
         const srcNameEl = stripEl?.querySelector('#ytm-source-name');
         const stateBadgeEl = stripEl?.querySelector('#ytm-state-badge');
-        if (shloka?.youtubeMaster) {
-          if (nextTone === 'yt-master') {
+        const ytList = getYtMasterList(shloka);
+        if (ytList.length) {
+          if (nextTone.startsWith('yt-master')) {
+            const targetId = nextTone.includes(':') ? nextTone.split(':').slice(1).join(':') : '';
+            const nextYt = ytList.find(m => m.videoId === targetId || m.id === targetId) || ytList[0];
             stopSanskritAudio();
+            const nextMap = { ...(state.settings.ytMasterByShloka || {}), [shloka.id]: nextYt.videoId };
+            actions.updateSetting('ytMasterByShloka', nextMap, { skipRender: true });
             actions.updateSetting('shivaVoiceSource', 'yt-master', { skipRender: true });
             if (stripEl) {
               stripEl.hidden = false;
               stripEl.setAttribute('data-audio-source', 'yt-master');
+              stripEl.setAttribute('data-yt-state', 'loading');
             }
-            if (srcNameEl) srcNameEl.textContent = shloka.youtubeMaster.artist;
+            if (srcNameEl) srcNameEl.textContent = nextYt.artist;
             if (stateBadgeEl) stateBadgeEl.textContent = 'Loading…';
+            const isSkipped = Array.isArray(nextYt.skipVerses) && nextYt.skipVerses.includes(stotraVerseNum);
+            const offset = getYtNudgeOffset(shloka, state);
+            const badgeEl = stripEl?.querySelector('#ytm-time-badge') || document.getElementById('ytm-time-badge');
+            const linkEl = stripEl?.querySelector('#ytm-open-link') || document.getElementById('ytm-open-link');
+            if (isSkipped) {
+              if (badgeEl) badgeEl.textContent = 'Offline Chant';
+              if (linkEl) linkEl.href = `https://www.youtube.com/watch?v=${nextYt.videoId}`;
+            } else {
+              const win = getVerseTimeWindow(nextYt, stotraVerseNum);
+              const startSec = Math.max(0, Math.floor(win.startSec + offset));
+              if (badgeEl) badgeEl.textContent = `${formatYtTime(startSec)} / ${formatYtTime(nextYt.durationSec)}`;
+              if (linkEl) linkEl.href = `https://www.youtube.com/watch?v=${nextYt.videoId}&t=${startSec}s`;
+            }
+            syncYtOffsetPill(shloka, state);
             const mountEl = scopeEl.querySelector('#yt-master-mount') || document.getElementById('yt-master-mount');
             if (mountEl) {
-              prewarmYouTubePlayer(mountEl, shloka.youtubeMaster.videoId, { onStatus: updateYtStatusBadge }).catch(() => {});
+              prewarmYouTubePlayer(mountEl, nextYt.videoId, { onStatus: updateYtStatusBadge }).catch(() => {});
             }
             playChime('tap', state.settings.sound);
             return;

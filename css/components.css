@@ -926,7 +926,7 @@
 }
 .om-text {
   font-family: var(--font-dev);
-  font-size: 54px;
+  font-size: 46px;
   font-weight: 700;
   user-select: none;
 }
@@ -940,7 +940,8 @@
 .om-svg.logo-draw-reset,
 .om-svg.logo-draw-reset .om-mask-full,
 .om-svg.logo-draw-reset .om-mask-stroke,
-.om-svg.logo-draw-reset .om-mask-bindu {
+.om-svg.logo-draw-reset .om-mask-bindu,
+.om-svg.logo-draw-reset .om-flute {
   animation: none !important;
 }
 
@@ -971,6 +972,14 @@
 [data-logo-motion="draw"] .brand-emblem .om-m4,
 [data-logo-motion="draw"] .ds-crest .om-m4 {
   animation: omDrawBindu 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) 1.24s both;
+}
+[data-logo-motion="draw"] .brand-emblem .om-flute,
+[data-logo-motion="draw"] .ds-crest .om-flute {
+  animation: omFluteReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.18s both;
+}
+@keyframes omFluteReveal {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
 }
 [data-logo-motion="draw"] .brand:hover .brand-emblem,
 [data-logo-motion="draw"] .ds-crest:hover {

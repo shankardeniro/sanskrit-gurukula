@@ -716,7 +716,7 @@ function renderHeaderHud() {
   if (tsHud) {
     const isPopOpen = Boolean(sidebarPopoverEl && !sidebarPopoverEl.hidden);
     tsHud.innerHTML = `
-      <button type="button" class="ts-rank-box ts-player-btn" id="sidebar-player-btn" aria-haspopup="dialog" aria-expanded="${isPopOpen}" title="Switch Learner (Separate Grading)">
+      <button type="button" class="ts-rank-box ts-player-btn" id="sidebar-player-btn" aria-haspopup="dialog" aria-expanded="${isPopOpen}" aria-label="${escapeHtml(activeProfile.name)} — Switch Learner" data-tip-title="${escapeHtml(activeProfile.name)}" data-tip-desc="LVL ${rank.level} · ${escapeHtml(rank.iast)} · Switch learner">
         <span class="ts-player-top">
           <span class="learner-avatar learner-avatar-sm" style="--avatar-bg:${activeProfile.color}">${getInitials(activeProfile.name)}</span>
           <span class="ts-player-name">${escapeHtml(activeProfile.name)}</span>
@@ -881,7 +881,7 @@ function renderTopbarLibraryPicker() {
   const wasOpen = Boolean(pop && !pop.hidden);
 
   wrap.innerHTML = `
-    <button type="button" class="library-picker-btn" id="library-picker-btn" aria-haspopup="dialog" aria-expanded="${wasOpen}" title="Browse all ${SHLOKAS.length} scriptures">
+    <button type="button" class="library-picker-btn" id="library-picker-btn" aria-haspopup="dialog" aria-expanded="${wasOpen}" aria-label="Scripture Library (${masteredCount}/${SHLOKAS.length})" data-tip-title="Scripture Library" data-tip-desc="Browse all ${SHLOKAS.length} scriptures · ${masteredCount} mastered">
       <span class="lpb-ico" aria-hidden="true">${ICONS.book}</span>
       <span class="lpb-label">Library</span>
       <span class="lpb-count">${masteredCount}/${SHLOKAS.length}</span>
@@ -990,14 +990,247 @@ function toggleDeskDrawer(forceOpen = null) {
 
 let railManualOverride = null;
 
+let railTooltipEl = null;
+let activeTipTarget = null;
+
+function ensureRailTooltip() {
+  if (railTooltipEl && document.body.contains(railTooltipEl)) return railTooltipEl;
+  const tip = document.createElement('div');
+  tip.id = 'rail-tooltip';
+  tip.className = 'rail-tooltip';
+  tip.setAttribute('role', 'tooltip');
+  tip.hidden = true;
+  document.body.appendChild(tip);
+  railTooltipEl = tip;
+  return tip;
+}
+
+function hideRailTooltip() {
+  activeTipTarget = null;
+  if (!railTooltipEl) return;
+  railTooltipEl.classList.remove('open');
+  railTooltipEl.hidden = true;
+}
+
+function showRailTooltip(target) {
+  if (!target || window.innerWidth <= 920) {
+    hideRailTooltip();
+    return;
+  }
+  if ((libraryPopoverEl && !libraryPopoverEl.hidden) || (sidebarPopoverEl && !sidebarPopoverEl.hidden)) {
+    hideRailTooltip();
+    return;
+  }
+  const title = target.dataset.tipTitle;
+  if (!title) {
+    hideRailTooltip();
+    return;
+  }
+  const isCompact = document.documentElement.getAttribute('data-rail') === 'compact';
+  const isUtilityIcon = target.id === 'rail-collapse-btn' || target.id === 'ed-profile-btn';
+  if (!isCompact && !isUtilityIcon) {
+    hideRailTooltip();
+    return;
+  }
+
+  activeTipTarget = target;
+  const tip = ensureRailTooltip();
+  const desc = target.dataset.tipDesc || '';
+  tip.innerHTML = `<span class="rt-title">${escapeHtml(title)}</span>${desc ? `<span class="rt-desc">${escapeHtml(desc)}</span>` : ''}`;
+  tip.dataset.side = isCompact ? 'right' : 'bottom';
+  tip.hidden = false;
+
+  const rect = target.getBoundingClientRect();
+  const tipW = tip.offsetWidth || 180;
+  const tipH = tip.offsetHeight || 44;
+
+  if (isCompact) {
+    const railRight = document.getElementById('trail-sidebar')?.getBoundingClientRect().right || 64;
+    const left = Math.round(railRight + 10);
+    const desiredTop = Math.round(rect.top + rect.height / 2 - tipH / 2);
+    const top = Math.max(12, Math.min(window.innerHeight - tipH - 12, desiredTop));
+    const arrowY = Math.max(12, Math.min(tipH - 12, Math.round(rect.top + rect.height / 2 - top)));
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
+    tip.style.setProperty('--rt-arrow-y', `${arrowY}px`);
+  } else {
+    const desiredLeft = Math.round(rect.left + rect.width / 2 - tipW / 2);
+    const left = Math.max(12, Math.min(window.innerWidth - tipW - 12, desiredLeft));
+    const top = Math.round(rect.bottom + 8);
+    const arrowX = Math.max(14, Math.min(tipW - 14, Math.round(rect.left + rect.width / 2 - left)));
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
+    tip.style.setProperty('--rt-arrow-x', `${arrowX}px`);
+  }
+
+  tip.classList.add('open');
+}
+
+let viewportPopoverEl = null;
+
+function closeViewportSwitcherPopover() {
+  if (viewportPopoverEl) {
+    viewportPopoverEl.classList.remove('open');
+    viewportPopoverEl.hidden = true;
+  }
+  const btn = document.getElementById('ed-viewport-btn');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function positionViewportSwitcherPopover(anchorBtn) {
+  if (!viewportPopoverEl || !anchorBtn) return;
+  const rect = anchorBtn.getBoundingClientRect();
+  const popW = 284;
+  const left = Math.max(12, Math.min(window.innerWidth - popW - 12, Math.round(rect.right - popW)));
+  const top = Math.round(rect.bottom + 8);
+  viewportPopoverEl.style.left = `${left}px`;
+  viewportPopoverEl.style.top = `${top}px`;
+}
+
+function ensureViewportPopover() {
+  if (viewportPopoverEl && document.body.contains(viewportPopoverEl)) return viewportPopoverEl;
+  const pop = document.createElement('div');
+  pop.id = 'viewport-switcher-popover';
+  pop.className = 'viewport-switcher-popover';
+  pop.setAttribute('role', 'dialog');
+  pop.setAttribute('aria-label', 'Viewport Switcher');
+  pop.hidden = true;
+  const items = [
+    { id: 'side', label: 'Side-by-Side', meta: 'Mobile · Tablet · Laptop' },
+    { id: 'mobile', label: 'Mobile', meta: '390 × 844' },
+    { id: 'tablet', label: 'Tablet', meta: '768 × 1024' },
+    { id: 'laptop', label: 'Laptop', meta: '1280 × 800' },
+    { id: 'wide', label: 'Wide Desktop', meta: '1440 × 900' }
+  ];
+  pop.innerHTML = `
+    <div class="vsp-head"><span>Preview Viewport</span></div>
+    <div class="vsp-list">
+      ${items.map(it => `
+        <button type="button" class="vsp-item" data-vp-preset="${it.id}">
+          <span class="vsp-label">${it.label}</span>
+          <span class="vsp-meta">${it.meta}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
+  pop.addEventListener('click', (e) => {
+    const itemBtn = e.target.closest('[data-vp-preset]');
+    if (!itemBtn) return;
+    const preset = itemBtn.dataset.vpPreset;
+    const route = formatRouteHash() || window.location.hash || '';
+    const qs = new URLSearchParams({ preset });
+    if (route) qs.set('route', route);
+    closeViewportSwitcherPopover();
+    window.location.href = `./viewports.html?${qs.toString()}`;
+  });
+  document.body.appendChild(pop);
+  viewportPopoverEl = pop;
+  return pop;
+}
+
+function toggleViewportSwitcherPopover() {
+  const btn = document.getElementById('ed-viewport-btn');
+  if (!btn) return;
+  const pop = ensureViewportPopover();
+  if (pop.hidden) {
+    closeSidebarPlayerPopover();
+    closeTopbarLibraryPopover();
+    hideRailTooltip();
+    positionViewportSwitcherPopover(btn);
+    pop.hidden = false;
+    requestAnimationFrame(() => pop.classList.add('open'));
+    btn.setAttribute('aria-expanded', 'true');
+  } else {
+    closeViewportSwitcherPopover();
+  }
+}
+
+function initViewportSwitcher() {
+  const btn = document.getElementById('ed-viewport-btn');
+  if (!btn) return;
+  let isEmbedded = false;
+  try {
+    isEmbedded = window.self !== window.top;
+  } catch {
+    isEmbedded = true;
+  }
+  const isNativeWrapper = Boolean(window.webkit?.messageHandlers?.themeChanged || window.AndroidBridge);
+  const isHttp = location.protocol.startsWith('http');
+  if (isEmbedded || isNativeWrapper || !isHttp) {
+    btn.hidden = true;
+    return;
+  }
+  btn.hidden = false;
+  if (btn.dataset.vpBound) return;
+  btn.dataset.vpBound = '1';
+
+  ensureViewportPopover();
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleViewportSwitcherPopover();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!viewportPopoverEl || viewportPopoverEl.hidden) return;
+    if (!viewportPopoverEl.contains(e.target) && !btn.contains(e.target)) {
+      closeViewportSwitcherPopover();
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && viewportPopoverEl && !viewportPopoverEl.hidden) {
+      closeViewportSwitcherPopover();
+    }
+  });
+  window.addEventListener('scroll', closeViewportSwitcherPopover, { passive: true });
+  window.addEventListener('resize', closeViewportSwitcherPopover);
+}
+
+function initSidebarRailTooltips() {
+  const sidebar = document.getElementById('trail-sidebar');
+  if (!sidebar || sidebar.dataset.tooltipsBound) return;
+  sidebar.dataset.tooltipsBound = '1';
+  ensureRailTooltip();
+
+  sidebar.addEventListener('mouseover', (e) => {
+    const target = e.target.closest('[data-tip-title]');
+    if (!target || !sidebar.contains(target)) return;
+    if (target !== activeTipTarget) showRailTooltip(target);
+  });
+  sidebar.addEventListener('mouseout', (e) => {
+    if (!activeTipTarget) return;
+    if (e.relatedTarget && activeTipTarget.contains(e.relatedTarget)) return;
+    hideRailTooltip();
+  });
+  sidebar.addEventListener('focusin', (e) => {
+    const target = e.target.closest('[data-tip-title]');
+    if (target && sidebar.contains(target)) showRailTooltip(target);
+  });
+  sidebar.addEventListener('focusout', (e) => {
+    if (!activeTipTarget) return;
+    if (e.relatedTarget && activeTipTarget.contains(e.relatedTarget)) return;
+    hideRailTooltip();
+  });
+  sidebar.addEventListener('click', hideRailTooltip);
+  sidebar.addEventListener('scroll', hideRailTooltip, { passive: true });
+  window.addEventListener('scroll', hideRailTooltip, { passive: true });
+  window.addEventListener('resize', hideRailTooltip);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideRailTooltip();
+  });
+}
+
 function syncRailState() {
   const mode = railManualOverride || 'expanded';
   document.documentElement.setAttribute('data-rail', mode);
   const btn = document.getElementById('rail-collapse-btn');
   if (btn) {
     btn.setAttribute('aria-pressed', String(mode === 'compact'));
-    btn.title = mode === 'compact' ? 'Expand sidebar' : 'Collapse sidebar';
+    btn.dataset.tipTitle = mode === 'compact' ? 'Expand sidebar' : 'Collapse sidebar';
+    btn.dataset.tipDesc = mode === 'compact' ? 'Show full navigation labels' : 'Switch to compact icon rail';
+    btn.removeAttribute('title');
   }
+  hideRailTooltip();
 }
 
 function toggleMobileRail(forceOpen = null) {
@@ -1256,6 +1489,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   document.getElementById('ed-cmd-btn')?.addEventListener('click', openCmdPalette);
   initTopbarLibraryPicker();
+  initSidebarRailTooltips();
+  initViewportSwitcher();
   document.getElementById('ed-desk-btn')?.addEventListener('click', () => toggleDeskDrawer());
   document.getElementById('desk-backdrop')?.addEventListener('click', () => toggleDeskDrawer(false));
   document.getElementById('rail-backdrop')?.addEventListener('click', () => toggleMobileRail(false));

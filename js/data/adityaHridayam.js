@@ -12,6 +12,52 @@ export const ADITYA_HRIDAYAM = {
   moduleRequired: 1,
   meter: 'Anuṣṭubh (Verses 1–30) · Puṣpitāgrā (Verse 31)',
   xpReward: 120,
+  youtubeMaster: {
+    videoId: 'I8Xg_2RC5Vk',
+    url: 'https://www.youtube.com/watch?v=I8Xg_2RC5Vk',
+    artist: 'Braja Beats',
+    shortLabel: 'Braja Beats',
+    channel: 'Braja Beats',
+    durationSec: 355,
+    skipVerses: [],
+    verseEnds: {
+      31: 333
+    },
+    anchors: [
+      [1, 9],
+      [2, 19],
+      [3, 29],
+      [4, 38],
+      [5, 48],
+      [6, 59],
+      [7, 69],
+      [8, 79],
+      [9, 89],
+      [10, 99],
+      [11, 111],
+      [12, 121],
+      [13, 131],
+      [14, 142],
+      [15, 152],
+      [16, 163],
+      [17, 174],
+      [18, 184],
+      [19, 194],
+      [20, 205],
+      [21, 216],
+      [22, 227],
+      [23, 238],
+      [24, 249],
+      [25, 258],
+      [26, 268],
+      [27, 278],
+      [28, 291],
+      [29, 298],
+      [30, 310],
+      [31, 319],
+      [32, 333]
+    ]
+  },
   verseLines: [
     'आदित्यहृदयं पुण्यं सर्वशत्रुविनाशनम् ।',
     'जयावहं जपेन्नित्यमक्षय्यं परमं शिवम् ॥'
@@ -703,3 +749,9 @@ export const ADITYA_HRIDAYAM = {
     }
   ]
 };
+
+ADITYA_HRIDAYAM.youtubeMaster.lineCounts = ADITYA_HRIDAYAM.verses.map(v =>
+  (ADITYA_HRIDAYAM.youtubeMaster.skipVerses || []).includes(v.num)
+    ? 0
+    : Math.max(1, (v.lines || []).length)
+);
