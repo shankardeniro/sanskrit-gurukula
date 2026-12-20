@@ -443,6 +443,19 @@ const actions = {
     renderApp();
   },
 
+  unmasterShloka(shlokaId, xpReward = 0) {
+    if (!state.masteredShlokas[shlokaId]) return;
+    delete state.masteredShlokas[shlokaId];
+    const delta = Number(xpReward) || 0;
+    if (delta > 0) {
+      state.xp = Math.max(0, (state.xp || 0) - delta);
+      state.dailyXp = Math.max(0, (state.dailyXp || 0) - delta);
+    }
+    saveState();
+    showToast(delta > 0 ? `Unmarked as mastered (−${delta} XP)` : 'Unmarked as mastered');
+    renderApp();
+  },
+
   recordShlokaChant({ shlokaId, verseKey, verseLabel = '', title = '' } = {}) {
     const today = ensureDailyRollover();
     const key = `${shlokaId || 'shloka'}:${verseKey || '1'}`;

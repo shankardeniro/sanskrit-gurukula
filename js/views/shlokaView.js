@@ -801,14 +801,14 @@ function renderSingleGlossaryRowsHtml(shloka, showIast, pronStyle) {
 function renderMasterShlokaBtn(isMastered, xpReward) {
   if (isMastered) {
     return `
-      <button class="master-pill-btn is-mastered" id="master-shloka-btn" type="button">
+      <button class="master-pill-btn is-mastered" id="master-shloka-btn" type="button" aria-pressed="true" title="Click to unmark as mastered">
         <span class="mpb-ico" aria-hidden="true">${ICONS.check}</span>
         <span>Mastered</span>
       </button>
     `;
   }
   return `
-    <button class="master-pill-btn" id="master-shloka-btn" type="button">
+    <button class="master-pill-btn" id="master-shloka-btn" type="button" aria-pressed="false" title="Mark this shloka as mastered">
       <span class="mpb-ico" aria-hidden="true"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/></svg></span>
       <span>Mark Mastered</span>
       <span class="mpb-xp">+${xpReward} XP</span>
@@ -2064,6 +2064,9 @@ function bindShlokaReaderEvents(readerMain, container, shloka, isMastered, state
     if (!isMastered) {
       playChime('complete', state.settings.sound);
       actions.masterShloka(shloka.id, shloka.xpReward);
+    } else {
+      playChime('tap', state.settings.sound);
+      actions.unmasterShloka(shloka.id, shloka.xpReward);
     }
   });
 

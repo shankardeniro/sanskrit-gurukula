@@ -1262,8 +1262,12 @@ html[data-ui="editorial"] .master-pill-btn.is-mastered {
   background: color-mix(in srgb, var(--sage) 11%, var(--bg-elev));
   border-color: color-mix(in srgb, var(--sage) 36%, var(--border));
   color: var(--sage);
-  cursor: default;
+  cursor: pointer;
   box-shadow: none;
+}
+html[data-ui="editorial"] .master-pill-btn.is-mastered:hover {
+  background: color-mix(in srgb, var(--sage) 18%, var(--bg-elev));
+  border-color: color-mix(in srgb, var(--sage) 55%, var(--border));
 }
 html[data-ui="editorial"] .master-pill-btn.is-mastered .mpb-ico {
   color: var(--sage);
