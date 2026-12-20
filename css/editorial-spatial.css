@@ -1271,9 +1271,9 @@ html[data-ui="editorial"] .master-pill-btn:hover:not(.is-mastered) .mpb-ico {
 html[data-ui="editorial"] .master-pill-btn .mpb-xp {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.72rem;
-  font-weight: 500;
-  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text);
 }
 html[data-ui="editorial"] .master-pill-btn.is-mastered {
   background: color-mix(in srgb, var(--sage) 11%, var(--bg-elev));

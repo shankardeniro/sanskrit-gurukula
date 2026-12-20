@@ -634,9 +634,8 @@ function renderMasterShlokaBtn(isMastered, xpReward) {
     `;
   }
   return `
-    <button class="master-pill-btn" id="master-shloka-btn" type="button" aria-pressed="false" title="Mark this shloka as mastered">
+    <button class="master-pill-btn" id="master-shloka-btn" type="button" aria-pressed="false" aria-label="Mark as mastered (+${xpReward} XP)" title="Mark this shloka as mastered">
       <span class="mpb-ico" aria-hidden="true"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/></svg></span>
-      <span>Mark Mastered</span>
       <span class="mpb-xp">+${xpReward} XP</span>
     </button>
   `;
@@ -869,7 +868,7 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
         <div class="stotra-pager">
           <button class="btn btn-ghost" id="prev-verse-btn" ${!prevVerse ? 'disabled' : ''}>← Verse ${prevVerse ? (prevVerse.label || prevVerse.num) : vLabel}</button>
           <span class="pager-pos">${stotraVerseNum} / ${stotra.verses.length}</span>
-          <button class="btn btn-primary" id="next-verse-btn" ${!nextVerse ? 'disabled' : ''}>Verse ${nextVerse ? (nextVerse.label || nextVerse.num) : vLabel} →</button>
+          <button class="btn btn-ghost" id="next-verse-btn" ${!nextVerse ? 'disabled' : ''}>Verse ${nextVerse ? (nextVerse.label || nextVerse.num) : vLabel} →</button>
         </div>
 
         <div class="translation-box meaning-prominent">
