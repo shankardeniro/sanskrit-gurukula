@@ -746,10 +746,6 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
   });
 
   if (stotraViewMode === 'recite') {
-    const secVerses = stotra.verses.length > 40
-      ? stotra.verses.filter(v => v.num >= activeSection.range[0] && v.num <= activeSection.range[1])
-      : stotra.verses;
-    const posInSec = Math.max(1, secVerses.findIndex(v => v.num === stotraVerseNum) + 1);
     const pct = Math.round((stotraVerseNum / Math.max(1, stotra.verses.length)) * 100);
     const nextReciteNum = getNextReciteVerseNum(stotra, stotraVerseNum);
     const nextReciteVerse = nextReciteNum ? stotra.verses[nextReciteNum - 1] : null;
@@ -787,21 +783,20 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
           </div>
           <div class="verse-picker-wrap verse-corner-picker" id="verse-picker-wrap">
             <button type="button" class="vp-step-btn" id="zen-prev-verse" ${!prevVerse ? 'disabled' : ''} aria-label="Previous verse" title="Previous verse (←)">‹</button>
-            <button type="button" class="vp-trigger" id="verse-picker-btn" aria-expanded="false" aria-haspopup="dialog" title="Jump to any verse in this section">
-              <span class="vp-label">Verse <strong>${vLabel}</strong></span>
-              <span class="vp-pos">${posInSec}/${secVerses.length}</span>
-              <span class="vp-chev" aria-hidden="true">${ICONS.chevronDown}</span>
+            <button type="button" class="vp-trigger" id="verse-picker-btn" aria-expanded="false" aria-haspopup="dialog" aria-label="Verse ${stotraVerseNum} of ${stotra.verses.length} — jump to any verse" title="Jump to any verse">
+              <span class="vp-num">${stotraVerseNum}</span>
             </button>
             <button type="button" class="vp-step-btn" id="zen-next-verse" ${!nextVerse ? 'disabled' : ''} aria-label="Next verse" title="Next verse (→)">›</button>
             <div class="verse-picker-popover" id="verse-picker-popover" role="dialog" aria-label="Select verse number" hidden>
               <div class="vp-pop-head">
-                <span class="vp-pop-title">${activeSection.title}</span>
-                <span class="vp-pop-count">${secVerses.length} verses</span>
+                <span class="vp-pop-title">All Verses</span>
+                <span class="vp-pop-count">${stotra.verses.length} verses</span>
               </div>
               <div class="verse-num-strip" aria-label="Select verse number">
-                ${secVerses.map(v => {
+                ${stotra.verses.map(v => {
                   const isChantedToday = chantedKeys.has(`${stotra.id}:${v.num}`);
-                  return `<button class="vnum-btn ${v.num === stotraVerseNum ? 'active' : ''} ${isChantedToday ? 'chanted-today' : ''}" data-jump-verse="${v.num}" title="${isChantedToday ? 'Chanted today' : `Jump to Verse ${v.label || v.num}`}">${v.shortLabel || v.label || v.num}</button>`;
+                  const alt = v.label && String(v.label) !== String(v.num) ? ` (${v.label})` : '';
+                  return `<button class="vnum-btn ${v.num === stotraVerseNum ? 'active' : ''} ${isChantedToday ? 'chanted-today' : ''}" data-jump-verse="${v.num}" title="Verse ${v.num}${alt}${isChantedToday ? ' · Chanted today' : ''}">${v.num}</button>`;
                 }).join('')}
               </div>
             </div>
@@ -831,11 +826,6 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
   }
 
   if (stotraViewMode === 'study') {
-    const secVerses = stotra.verses.length > 40
-      ? stotra.verses.filter(v => v.num >= activeSection.range[0] && v.num <= activeSection.range[1])
-      : stotra.verses;
-    const posInSec = Math.max(1, secVerses.findIndex(v => v.num === stotraVerseNum) + 1);
-
     return `
       <!-- Zen Single-Row Navigator: Chapter Picker -->
       <div class="zen-nav-row">
@@ -857,20 +847,19 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
             ${renderSyncedVerseHtml(verse.lines, pronStyle, showIast, false)}
           </div>
           <div class="verse-picker-wrap verse-corner-picker" id="verse-picker-wrap">
-            <button type="button" class="vp-trigger" id="verse-picker-btn" aria-expanded="false" aria-haspopup="dialog" title="Jump to any verse in this section">
-              <span class="vp-label">Verse <strong>${vLabel}</strong></span>
-              <span class="vp-pos">${posInSec}/${secVerses.length}</span>
-              <span class="vp-chev" aria-hidden="true">${ICONS.chevronDown}</span>
+            <button type="button" class="vp-trigger" id="verse-picker-btn" aria-expanded="false" aria-haspopup="dialog" aria-label="Verse ${stotraVerseNum} of ${stotra.verses.length} — jump to any verse" title="Jump to any verse">
+              <span class="vp-num">${stotraVerseNum}</span>
             </button>
             <div class="verse-picker-popover" id="verse-picker-popover" role="dialog" aria-label="Select verse number" hidden>
               <div class="vp-pop-head">
-                <span class="vp-pop-title">${activeSection.title}</span>
-                <span class="vp-pop-count">${secVerses.length} verses</span>
+                <span class="vp-pop-title">All Verses</span>
+                <span class="vp-pop-count">${stotra.verses.length} verses</span>
               </div>
               <div class="verse-num-strip" aria-label="Select verse number">
-                ${secVerses.map(v => {
+                ${stotra.verses.map(v => {
                   const isChantedToday = chantedKeys.has(`${stotra.id}:${v.num}`);
-                  return `<button class="vnum-btn ${v.num === stotraVerseNum ? 'active' : ''} ${isChantedToday ? 'chanted-today' : ''}" data-jump-verse="${v.num}" title="${isChantedToday ? 'Chanted today' : `Jump to Verse ${v.label || v.num}`}">${v.shortLabel || v.label || v.num}</button>`;
+                  const alt = v.label && String(v.label) !== String(v.num) ? ` (${v.label})` : '';
+                  return `<button class="vnum-btn ${v.num === stotraVerseNum ? 'active' : ''} ${isChantedToday ? 'chanted-today' : ''}" data-jump-verse="${v.num}" title="Verse ${v.num}${alt}${isChantedToday ? ' · Chanted today' : ''}">${v.num}</button>`;
                 }).join('')}
               </div>
             </div>
@@ -1216,10 +1205,6 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     const total = shloka.verses.length;
     const activeSecIdx = Math.max(0, shloka.sections.findIndex(sec => stotraVerseNum >= sec.range[0] && stotraVerseNum <= sec.range[1]));
     const activeSection = shloka.sections[activeSecIdx] || shloka.sections[0];
-    const secVerses = total > 40
-      ? shloka.verses.filter(v => v.num >= activeSection.range[0] && v.num <= activeSection.range[1])
-      : shloka.verses;
-    const posInSec = Math.max(1, secVerses.findIndex(v => v.num === stotraVerseNum) + 1);
 
     const inner = panel.querySelector('#active-verse-inner');
     if (inner) {
@@ -1247,10 +1232,15 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     const secEl = panel.querySelector('#recite-stage-sec');
     if (secEl) secEl.textContent = activeSection.title;
 
-    const vpLbl = panel.querySelector('.vp-label');
-    if (vpLbl) vpLbl.innerHTML = `Verse <strong>${vLabel}</strong>`;
-    const vpPos = panel.querySelector('.vp-pos');
-    if (vpPos) vpPos.textContent = `${posInSec}/${secVerses.length}`;
+    const vBtn = panel.querySelector('#verse-picker-btn');
+    if (vBtn) {
+      const numEl = vBtn.querySelector('.vp-num');
+      if (numEl) numEl.textContent = String(stotraVerseNum);
+      vBtn.setAttribute('aria-label', `Verse ${stotraVerseNum} of ${total} — jump to any verse`);
+    }
+    panel.querySelectorAll('#verse-picker-popover .vnum-btn').forEach(b => {
+      b.classList.toggle('active', Number(b.dataset.jumpVerse) === stotraVerseNum);
+    });
     const prevBtn = panel.querySelector('#zen-prev-verse');
     if (prevBtn) prevBtn.disabled = stotraVerseNum <= 1;
     const nextBtn = panel.querySelector('#zen-next-verse');
