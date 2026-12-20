@@ -981,7 +981,7 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
           <span class="recite-auto-badge" id="recite-auto-badge">Hands-Free · ${stotraVerseNum} / ${stotra.verses.length}</span>
         </div>
 
-        <div class="speaker-banner" id="recite-speaker-banner" ${verse.speaker ? '' : 'hidden'}>${verse.speaker || ''}</div>
+        <div class="speaker-banner ${verse.speaker ? '' : 'is-empty'}" id="recite-speaker-banner" aria-hidden="${!verse.speaker}">${verse.speaker || '&nbsp;'}</div>
 
         <div class="verse-display recite-verse-card" id="active-verse-display">
           <div class="verse-display-inner" id="active-verse-inner">
@@ -1055,7 +1055,7 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
 
       <!-- Active Verse Card -->
       <div class="stotra-study-stage">
-        ${verse.speaker ? `<div class="speaker-banner">${verse.speaker}</div>` : ''}
+        <div class="speaker-banner ${verse.speaker ? '' : 'is-empty'}" aria-hidden="${!verse.speaker}">${verse.speaker || '&nbsp;'}</div>
 
         <div class="verse-display" id="active-verse-display">
           <div class="verse-display-inner mode-panel" id="active-verse-inner">
@@ -1471,8 +1471,9 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
 
     const spk = panel.querySelector('#recite-speaker-banner');
     if (spk) {
-      spk.textContent = nextVerse.speaker || '';
-      spk.hidden = !nextVerse.speaker;
+      spk.textContent = nextVerse.speaker || '\u00A0';
+      spk.classList.toggle('is-empty', !nextVerse.speaker);
+      spk.setAttribute('aria-hidden', String(!nextVerse.speaker));
     }
     const mLbl = panel.querySelector('#recite-meaning-label');
     if (mLbl) mLbl.textContent = `Meaning · Verse ${vLabel}`;
