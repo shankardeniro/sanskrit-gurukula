@@ -1280,6 +1280,8 @@ html[data-ui="editorial"] .shloka-title {
 
 html[data-ui="editorial"] .zen-nav-row,
 html[data-ui="editorial"] .zen-single-bar {
+  position: relative;
+  z-index: 35;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1329,6 +1331,17 @@ html[data-ui="editorial"] .zen-nav-row .sec-step-btn {
   border-radius: 8px;
 }
 
+html[data-ui="editorial"] .section-popover {
+  background: color-mix(in srgb, var(--bg) 94%, var(--bg-elev));
+  backdrop-filter: blur(28px) saturate(1.18);
+  -webkit-backdrop-filter: blur(28px) saturate(1.18);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--ed-shadow-float), inset 0 1px 0 var(--ed-glass-border);
+  z-index: 54;
+  min-width: min(320px, calc(100vw - 28px));
+  max-width: calc(100vw - 28px);
+}
+
 /* Compact Verse Stepper + Grid Popover */
 html[data-ui="editorial"] .verse-picker-wrap {
   position: relative;
@@ -1338,6 +1351,34 @@ html[data-ui="editorial"] .verse-picker-wrap {
   border-radius: 10px;
   background: var(--bg-elev);
   box-shadow: var(--ed-shadow-sm);
+}
+
+html[data-ui="editorial"] .verse-corner-picker {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 4;
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--bg) 78%, var(--bg-elev));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+html[data-ui="editorial"] .verse-corner-picker .vp-trigger {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 0.74rem;
+}
+html[data-ui="editorial"] .verse-corner-picker .vp-step-btn {
+  width: 24px;
+  height: 26px;
+  font-size: 0.96rem;
+}
+html[data-ui="editorial"] .verse-corner-picker .verse-picker-popover {
+  left: auto;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(360px, calc(100vw - 32px));
 }
 
 html[data-ui="editorial"] .vp-step-btn {
@@ -1413,16 +1454,16 @@ html[data-ui="editorial"] .verse-picker-popover {
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  z-index: 42;
-  width: min(372px, 86vw);
+  z-index: 54;
+  width: min(372px, calc(100vw - 32px));
   max-height: 290px;
   overflow-y: auto;
   padding: 12px;
   border-radius: 14px;
-  background: var(--ed-glass-strong);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(24px) saturate(1.16);
-  -webkit-backdrop-filter: blur(24px) saturate(1.16);
+  background: color-mix(in srgb, var(--bg) 94%, var(--bg-elev));
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(28px) saturate(1.18);
+  -webkit-backdrop-filter: blur(28px) saturate(1.18);
   box-shadow: var(--ed-shadow-float), inset 0 1px 0 var(--ed-glass-border);
   opacity: 0;
   transform: translateY(-4px);
@@ -1463,14 +1504,25 @@ html[data-ui="editorial"] .verse-picker-popover .verse-num-strip {
 
 /* Museum-Grade Frosted-Glass Verse Stage */
 html[data-ui="editorial"] #active-verse-display.verse-display {
+  position: relative;
+  z-index: 18;
+  overflow: visible;
   background: var(--bg-elev);
   backdrop-filter: blur(20px) saturate(1.15);
   -webkit-backdrop-filter: blur(20px) saturate(1.15);
   border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: var(--ed-shadow-sm), inset 0 1px 0 var(--ed-glass-border);
-  padding: 28px 28px 24px;
-  margin: 12px 0 14px;
+  padding: 28px 28px 48px;
+  margin: 12px 0 10px;
+}
+html[data-ui="editorial"] #active-verse-display.verse-display.has-open-popover {
+  z-index: 40;
+}
+html[data-ui="editorial"] #active-verse-display .verse-display-inner {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 html[data-ui="editorial"] #active-verse-display.verse-display::before {
   width: 8px;
@@ -1482,9 +1534,19 @@ html[data-ui="editorial"] #active-verse-display.verse-display::before {
   border: 2px solid var(--bg);
 }
 
+html[data-ui="editorial"] #active-verse-display .verse-pron-lines,
+html[data-ui="editorial"] #active-verse-display .verse-dev-support,
+html[data-ui="editorial"] #active-verse-display .verse-line,
+html[data-ui="editorial"] #active-verse-display .word-span,
+html[data-ui="editorial"] .sac-verse-lines {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 html[data-ui="editorial"] #active-verse-display .verse-pron-lines {
   font-family: var(--font-serif);
-  font-size: clamp(1.28rem, 2.4vw, 1.62rem);
+  font-size: clamp(1.24rem, 2.4vw, 1.62rem);
   font-weight: 500;
   line-height: 1.52;
   letter-spacing: -0.01em;
@@ -1677,9 +1739,9 @@ html[data-ui="editorial"] .wg-row .wg-meaning {
 }
 
 html[data-ui="editorial"] .stotra-pager {
-  margin-top: 24px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
+  margin: 10px 0 18px;
+  padding-top: 0;
+  border-top: none;
 }
 
 html[data-ui="editorial"] .all-verses-summary {
@@ -2562,7 +2624,19 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
     gap: 6px 10px;
   }
   html[data-ui="editorial"] #active-verse-display.verse-display {
-    padding: 20px 16px 18px;
+    padding: 22px 14px 48px;
+  }
+  html[data-ui="editorial"] #active-verse-display .verse-pron-lines {
+    font-size: clamp(1.02rem, 4.3vw, 1.26rem);
+    line-height: 1.48;
+  }
+  html[data-ui="editorial"] #active-verse-display .verse-dev-support {
+    font-size: clamp(0.96rem, 3.9vw, 1.15rem);
+    line-height: 1.6;
+  }
+  html[data-ui="editorial"] .stotra-pager .btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
   }
   html[data-ui="editorial"] .card.shloka-card {
     padding-bottom: 136px;

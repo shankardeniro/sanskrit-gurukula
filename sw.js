@@ -1,15 +1,15 @@
 // Sanskrit Gurukula Service Worker (Offline App Shell + Audio Asset Cache)
-const CACHE_NAME = 'sanskrit-gurukula-v7';
+const CACHE_NAME = 'sanskrit-gurukula-v8';
 const AUDIO_CACHE = 'sanskrit-gurukula-audio-v1';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/tokens.css?v=98',
-  './css/styles.css?v=98',
-  './css/components.css?v=98',
-  './css/editorial-spatial.css?v=98',
+  './css/tokens.css?v=99',
+  './css/styles.css?v=99',
+  './css/components.css?v=99',
+  './css/editorial-spatial.css?v=99',
   './js/app.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
