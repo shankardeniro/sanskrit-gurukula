@@ -1,5 +1,5 @@
 // Sanskrit Gurukula Service Worker (Offline App Shell + Audio Asset Cache)
-const CACHE_NAME = 'sanskrit-gurukula-v4';
+const CACHE_NAME = 'sanskrit-gurukula-v5';
 const AUDIO_CACHE = 'sanskrit-gurukula-audio-v1';
 
 const APP_SHELL_URLS = [
@@ -60,7 +60,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    fetch(request)
+    fetch(request, { cache: 'no-cache' })
       .then((res) => {
         if (res && res.ok && res.status === 200) {
           const clone = res.clone();
