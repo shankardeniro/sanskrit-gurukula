@@ -363,11 +363,13 @@ export async function prewarmYouTubePlayer(mountEl, videoId, { onStatus = null }
 }
 
 class YouTubeVersePlayer {
-  constructor(player, { startSec, endSec, slow = false, onEnded = null, onError = null, onTimeTick = null } = {}) {
+  constructor(player, { startSec, endSec, slow = false, continuous = false, onVerseBoundary = null, onEnded = null, onError = null, onTimeTick = null } = {}) {
     this.player = player;
     this.startSec = Math.max(0, Number(startSec) || 0);
     this.endSec = Math.max(this.startSec + 3.2, Number(endSec) || this.startSec + 9);
     this.slow = Boolean(slow);
+    this.continuous = Boolean(continuous);
+    this.onVerseBoundary = onVerseBoundary;
     this.onEnded = onEnded;
     this.onError = onError;
     this.onTimeTick = onTimeTick;
@@ -460,6 +462,16 @@ class YouTubeVersePlayer {
     this._offset = Math.max(0, Math.min(this.duration, Number(val) || 0));
   }
 
+  updateWindow({ startSec, endSec } = {}) {
+    const nextStart = Math.max(0, Number(startSec) || 0);
+    const nextEnd = Math.max(nextStart + 3.2, Number(endSec) || nextStart + 9);
+    this.startSec = nextStart;
+    this.endSec = nextEnd;
+    this._offset = 0;
+    this._seekSettled = true;
+    this._startedWallAt = Date.now();
+  }
+
   _clearWatcher() {
     if (this._watchTimer !== null) {
       clearInterval(this._watchTimer);
@@ -494,6 +506,16 @@ class YouTubeVersePlayer {
         emitPlayerStatus('playing', this.player);
       }
       if (this._seekSettled && elapsedWall > 0.8 && raw >= this.endSec - 0.12) {
+        if (this.continuous && typeof this.onVerseBoundary === 'function') {
+          let nextWin = null;
+          try {
+            nextWin = this.onVerseBoundary(raw, this);
+          } catch {}
+          if (nextWin && Number.isFinite(nextWin.startSec) && Number.isFinite(nextWin.endSec) && nextWin.endSec > this.endSec - 0.05) {
+            this.updateWindow(nextWin);
+            return;
+          }
+        }
         this.paused = true;
         this.ended = true;
         this._offset = this.duration;
@@ -611,20 +633,20 @@ export function unmuteYouTubePlayer() {
   return { muted, volume };
 }
 
-export async function playYouTubeSegment(mountEl, { videoId, startSec, endSec, slow = false, onEnded = null, onError = null, onTimeTick = null, onStatus = null } = {}) {
+export async function playYouTubeSegment(mountEl, { videoId, startSec, endSec, slow = false, continuous = false, onVerseBoundary = null, onEnded = null, onError = null, onTimeTick = null, onStatus = null } = {}) {
   if (onStatus) activeStatusCb = onStatus;
   if (canReuseReadyPlayer(videoId)) {
     if (mountEl && sharedIframeEl.parentElement !== mountEl) {
       mountEl.innerHTML = '';
       mountEl.appendChild(sharedIframeEl);
     }
-    const controller = new YouTubeVersePlayer(sharedYtPlayer, { startSec, endSec, slow, onEnded, onError, onTimeTick });
+    const controller = new YouTubeVersePlayer(sharedYtPlayer, { startSec, endSec, slow, continuous, onVerseBoundary, onEnded, onError, onTimeTick });
     controller.play();
     return controller;
   }
   emitPlayerStatus('loading', null);
   const player = await ensureYouTubePlayer(mountEl, videoId);
-  const controller = new YouTubeVersePlayer(player, { startSec, endSec, slow, onEnded, onError, onTimeTick });
+  const controller = new YouTubeVersePlayer(player, { startSec, endSec, slow, continuous, onVerseBoundary, onError, onTimeTick, onEnded });
   controller.play();
   return controller;
 }

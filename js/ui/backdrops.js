@@ -4,6 +4,7 @@ export const BACKDROP_CATEGORIES = [
   { id: 'marble', label: 'Marble' },
   { id: 'hampi', label: 'Hampi' },
   { id: 'diya', label: 'Diya' },
+  { id: 'manuscript', label: 'Manuscript' },
   { id: 'all', label: 'All' }
 ];
 
@@ -40,6 +41,9 @@ export const BACKDROP_OPTIONS = [
   { id: 'diya-brass-vilakku', label: 'Kuthuvilakku Brass Lamp', collection: 'diya', file: 'bg-diya-brass-vilakku.jpg' },
   { id: 'diya-sandhya-courtyard', label: 'Sandhyā Courtyard Diyas', collection: 'diya', file: 'bg-diya-sandhya-courtyard.jpg' },
   { id: 'diya-marble-alcove', label: 'Marble Alcove Ghee Diya', collection: 'diya', file: 'bg-diya-marble-alcove.jpg' },
+
+  // Antique Manuscript Collection (1)
+  { id: 'manuscript-bronze', label: 'Tāmrapatra Bronze Lotus', collection: 'manuscript', file: 'bg-manuscript-dark.jpg' },
 
   // Plain Minimal Wash
   { id: 'none', label: 'Pure Stone Wash', collection: 'minimal', file: null }

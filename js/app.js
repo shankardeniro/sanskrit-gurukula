@@ -256,11 +256,20 @@ function applyTheme() {
     tanpura: Boolean(state.settings.tanpura)
   });
 
-  const themeColor = state.settings.darkMode ? '#110F0D' : '#F3EEE6';
+  const isDarkSurface = Boolean(
+    state.settings.darkMode ||
+    activeTheme === 'tamrapatra' ||
+    activeTheme === 'akasa-dark' ||
+    activeTheme === 'dark' ||
+    activeTheme === 'indigo'
+  );
+  const themeColor = activeTheme === 'tamrapatra'
+    ? '#160F0A'
+    : (state.settings.darkMode ? '#110F0D' : '#F3EEE6');
   document.getElementById('meta-theme-color')?.setAttribute('content', themeColor);
   try {
-    window.webkit?.messageHandlers?.themeChanged?.postMessage({ dark: Boolean(state.settings.darkMode), color: themeColor });
-    window.AndroidBridge?.onThemeChanged?.(Boolean(state.settings.darkMode), themeColor);
+    window.webkit?.messageHandlers?.themeChanged?.postMessage({ dark: isDarkSurface, color: themeColor });
+    window.AndroidBridge?.onThemeChanged?.(isDarkSurface, themeColor);
   } catch {}
 }
 
@@ -971,8 +980,9 @@ function updateEditorialTopbar() {
   }
   const themeBtn = document.getElementById('ed-theme-btn');
   if (themeBtn) {
-    themeBtn.innerHTML = state.settings.darkMode ? ICONS.sun : ICONS.moon;
-    themeBtn.title = state.settings.darkMode ? 'Switch to Day Theme' : 'Switch to Night Sādhanā Theme';
+    const isDarkSurface = Boolean(state.settings.darkMode || state.settings.theme === 'tamrapatra');
+    themeBtn.innerHTML = isDarkSurface ? ICONS.sun : ICONS.moon;
+    themeBtn.title = isDarkSurface ? 'Switch to Day Theme' : 'Switch to Dark / Manuscript Theme';
   }
   renderTopbarLibraryPicker();
 }
@@ -1499,7 +1509,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (window.innerWidth > 920) toggleMobileRail(false);
   });
   document.getElementById('ed-theme-btn')?.addEventListener('click', () => {
-    actions.updateSetting('darkMode', !state.settings.darkMode);
+    if (!state.settings.darkMode && state.settings.theme === 'tamrapatra') {
+      state.settings.lastDarkTheme = 'tamrapatra';
+      state.settings.darkMode = false;
+      actions.updateSetting('theme', 'akasa');
+    } else if (state.settings.darkMode) {
+      state.settings.lastDarkTheme = 'akasa-dark';
+      actions.updateSetting('darkMode', false);
+    } else if (state.settings.lastDarkTheme === 'tamrapatra') {
+      state.settings.darkMode = false;
+      actions.updateSetting('theme', 'tamrapatra');
+    } else {
+      actions.updateSetting('darkMode', true);
+    }
   });
 
   document.getElementById('cmd-palette-close')?.addEventListener('click', closeCmdPalette);

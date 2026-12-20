@@ -19,6 +19,7 @@ import {
   isSanskritPlaying,
   isSanskritPaused,
   getActiveAudioTrackKey,
+  rebindActiveWordSync,
   playChime
 } from '../audio.js';
 import { ICONS } from '../icons.js';
@@ -44,7 +45,7 @@ function loadSavedShlokaPos() {
     return {
       shlokaId: validId,
       viewMode: ['verse', 'split', 'anvaya'].includes(parsed.viewMode) ? parsed.viewMode : 'verse',
-      stotraViewMode: ['study', 'all'].includes(parsed.mode) ? parsed.mode : 'study',
+      stotraViewMode: ['study', 'all', 'recite'].includes(parsed.mode) ? parsed.mode : 'study',
       stotraVerseNum: Math.max(1, Number(parsed.verseNum) || 1)
     };
   } catch {
@@ -58,8 +59,50 @@ let viewMode = savedPos?.viewMode || 'verse'; // Single shloka: 'verse' | 'split
 let selectedWordIdx = 0;
 
 // Multi-verse Stotra state (e.g., Āditya Hṛdayam, Viṣṇu & Śiva Sahasranāmam)
-let stotraViewMode = savedPos?.stotraViewMode || 'study'; // 'study' (verse-by-verse) | 'all' (full verses + meanings)
+let stotraViewMode = savedPos?.stotraViewMode || 'study'; // 'study' | 'all' | 'recite'
 let stotraVerseNum = savedPos?.stotraVerseNum || 1;
+let reciteShowMeaning = true;
+let continuousToken = 0;
+let continuousTimer = null;
+let wakeLockSentinel = null;
+
+async function acquireWakeLock() {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.wakeLock?.request && !wakeLockSentinel) {
+      wakeLockSentinel = await navigator.wakeLock.request('screen');
+      wakeLockSentinel.addEventListener?.('release', () => { wakeLockSentinel = null; });
+    }
+  } catch {}
+}
+
+function releaseWakeLock() {
+  try {
+    if (wakeLockSentinel) {
+      wakeLockSentinel.release?.();
+      wakeLockSentinel = null;
+    }
+  } catch {
+    wakeLockSentinel = null;
+  }
+}
+
+function cancelContinuousRecite() {
+  continuousToken += 1;
+  if (continuousTimer !== null) {
+    clearTimeout(continuousTimer);
+    continuousTimer = null;
+  }
+  releaseWakeLock();
+}
+
+function getNextReciteVerseNum(stotra, currentNum, yt = null) {
+  const total = stotra?.verses?.length || 0;
+  const skips = new Set(yt?.skipVerses || []);
+  for (let n = currentNum + 1; n <= total; n++) {
+    if (!skips.has(n)) return n;
+  }
+  return null;
+}
 
 function saveShlokaPosition({ silent = false } = {}) {
   try {
@@ -499,7 +542,7 @@ export function renderShlokaView(container, state, actions) {
 export function openShlokaTarget(shlokaId, verseNum = 1, mode = 'study', { silent = false } = {}) {
   if (shlokaId && SHLOKAS.some(s => s.id === shlokaId)) selectedShlokaId = shlokaId;
   selectedWordIdx = 0;
-  stotraViewMode = mode === 'all' ? 'all' : 'study';
+  stotraViewMode = ['study', 'all', 'recite'].includes(mode) ? mode : 'study';
   stotraVerseNum = Math.max(1, Number(verseNum) || 1);
   saveShlokaPosition({ silent });
 }
@@ -849,6 +892,18 @@ function renderMultiVerseGlossaryHtml(verse, showIast, pronStyle) {
     `).join('');
 }
 
+function formatUpNextHtml(stotra, nextVerse, showIast, pronStyle) {
+  const shortTitle = stotra.title.split('—')[0].trim();
+  if (!nextVerse) {
+    return `<span class="run-label">Closing Verse</span><span class="run-line">Final verse of ${shortTitle}</span>`;
+  }
+  const nLabel = nextVerse.label || String(nextVerse.num);
+  const firstLineDev = (nextVerse.lines || [])[0] || '';
+  const firstLineIast = (nextVerse.iast || [])[0] || '';
+  const lineText = showIast ? formatPronunciation(firstLineDev, pronStyle, firstLineIast) : firstLineDev;
+  return `<span class="run-label">Up Next · Verse ${nLabel}</span><span class="run-line ${showIast ? '' : 'devanagari-inline'}">${lineText}</span>`;
+}
+
 function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
   if (stotraVerseNum < 1 || stotraVerseNum > stotra.verses.length) stotraVerseNum = 1;
   const verse = stotra.verses[stotraVerseNum - 1];
@@ -867,6 +922,95 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
       v.num >= sec.range[0] && v.num <= sec.range[1] && chantedKeys.has(`${stotra.id}:${v.num}`)
     ).length;
   });
+
+  if (stotraViewMode === 'recite') {
+    const secVerses = stotra.verses.length > 40
+      ? stotra.verses.filter(v => v.num >= activeSection.range[0] && v.num <= activeSection.range[1])
+      : stotra.verses;
+    const posInSec = Math.max(1, secVerses.findIndex(v => v.num === stotraVerseNum) + 1);
+    const pct = Math.round((stotraVerseNum / Math.max(1, stotra.verses.length)) * 100);
+    const activeYt = getActiveYtMaster(stotra, state);
+    const nextReciteNum = getNextReciteVerseNum(stotra, stotraVerseNum, useYt ? activeYt : null);
+    const nextReciteVerse = nextReciteNum ? stotra.verses[nextReciteNum - 1] : null;
+    const isRecitingNow = getActiveAudioTrackKey() === `${stotra.id}:recite` && isSanskritPlaying();
+
+    return `
+      <div class="zen-nav-row recite-nav-row">
+        <div class="zen-nav-left">
+          ${renderSectionPicker({
+            sections: stotra.sections,
+            activeSecIdx,
+            chantedCountBySec
+          })}
+
+          <div class="verse-picker-wrap" id="verse-picker-wrap">
+            <button type="button" class="vp-step-btn" id="zen-prev-verse" ${!prevVerse ? 'disabled' : ''} aria-label="Previous verse" title="Previous verse (←)">‹</button>
+            <button type="button" class="vp-trigger" id="verse-picker-btn" aria-expanded="false" aria-haspopup="dialog" title="Jump to any verse in this section">
+              <span class="vp-label">Verse <strong>${vLabel}</strong></span>
+              <span class="vp-pos">${posInSec}/${secVerses.length}</span>
+              <span class="vp-chev" aria-hidden="true">${ICONS.chevronDown}</span>
+            </button>
+            <button type="button" class="vp-step-btn" id="zen-next-verse" ${!nextVerse ? 'disabled' : ''} aria-label="Next verse" title="Next verse (→)">›</button>
+            <div class="verse-picker-popover" id="verse-picker-popover" role="dialog" aria-label="Select verse number" hidden>
+              <div class="vp-pop-head">
+                <span class="vp-pop-title">${activeSection.title}</span>
+                <span class="vp-pop-count">${secVerses.length} verses</span>
+              </div>
+              <div class="verse-num-strip" aria-label="Select verse number">
+                ${secVerses.map(v => {
+                  const isChantedToday = chantedKeys.has(`${stotra.id}:${v.num}`);
+                  return `<button class="vnum-btn ${v.num === stotraVerseNum ? 'active' : ''} ${isChantedToday ? 'chanted-today' : ''}" data-jump-verse="${v.num}" title="${isChantedToday ? 'Chanted today' : `Jump to Verse ${v.label || v.num}`}">${v.shortLabel || v.label || v.num}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="recite-nav-right">
+          ${renderPronOnlySwitch(pronStyle)}
+          <button type="button" class="recite-meaning-toggle ${reciteShowMeaning ? 'active' : ''}" id="recite-meaning-toggle" aria-pressed="${reciteShowMeaning}" title="Toggle verse meaning">Meaning</button>
+        </div>
+      </div>
+
+      <div class="recite-stage ${isRecitingNow ? 'is-reciting' : ''}" id="recite-stage">
+        <div class="recite-progress-track" aria-hidden="true">
+          <div class="recite-progress-fill" id="recite-progress-fill" style="width:${pct}%"></div>
+        </div>
+
+        <div class="recite-stage-meta">
+          <span class="recite-stage-sec" id="recite-stage-sec">${activeSection.title}</span>
+          <span class="recite-auto-badge" id="recite-auto-badge">Hands-Free · ${stotraVerseNum} / ${stotra.verses.length}</span>
+        </div>
+
+        <div class="speaker-banner" id="recite-speaker-banner" ${verse.speaker ? '' : 'hidden'}>${verse.speaker || ''}</div>
+
+        <div class="verse-display recite-verse-card" id="active-verse-display">
+          <div class="verse-display-inner" id="active-verse-inner">
+            ${renderSyncedVerseHtml(verse.lines, pronStyle, showIast, false)}
+          </div>
+        </div>
+
+        <div class="recite-meaning-box" id="recite-meaning-box" ${reciteShowMeaning ? '' : 'hidden'}>
+          <div class="recite-meaning-label" id="recite-meaning-label">Meaning · Verse ${vLabel}</div>
+          <p class="recite-meaning-text" id="recite-meaning-text">${verse.meaning}</p>
+        </div>
+
+        <button type="button" class="recite-up-next" id="recite-up-next" ${nextReciteNum ? `data-next-verse="${nextReciteNum}"` : 'disabled'}>
+          ${formatUpNextHtml(stotra, nextReciteVerse, showIast, pronStyle)}
+        </button>
+      </div>
+
+      ${renderUnifiedAudioBar(stotra, {
+        verseNum: verse.num,
+        verseLabel: vLabel,
+        trackKey: `${stotra.id}:recite`,
+        useYt,
+        chantStyle,
+        isSingle: false,
+        isAllMode: false,
+        state
+      })}
+    `;
+  }
 
   if (stotraViewMode === 'study') {
     const secVerses = stotra.verses.length > 40
@@ -1050,6 +1194,7 @@ function renderMultiVerseReader(stotra, isMastered, showIast, pronStyle, state) 
             <span class="subtab-slider" aria-hidden="true"></span>
             <button class="subtab-btn ${stotraViewMode === 'study' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'study'}" data-stotra-mode="study">Study · ${vLabel} (${stotraVerseNum}/${stotra.verses.length})</button>
             <button class="subtab-btn ${stotraViewMode === 'all' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'all'}" data-stotra-mode="all">All ${stotra.verses.length} Verses</button>
+            <button class="subtab-btn ${stotraViewMode === 'recite' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'recite'}" data-stotra-mode="recite" title="Hands-free continuous recitation — auto-advances verses with zero scrolling">Continuous</button>
           </div>
           ${renderMasterShlokaBtn(isMastered, stotra.xpReward)}
         </div>
@@ -1103,10 +1248,26 @@ function playVerseAudio(scopeRoot, shloka, state, { text, verseNum, triggerEl, t
 
 function bindPanelAudioAndDirectSpeak(root, shloka, state, actions) {
   root.querySelectorAll('[data-pause-audio]').forEach(btn => {
-    btn.addEventListener('click', () => togglePauseSanskritAudio(btn.closest('.recite-dock')));
+    btn.addEventListener('click', () => {
+      const res = togglePauseSanskritAudio(btn.closest('.recite-dock'));
+      if (stotraViewMode === 'recite') {
+        const stage = document.getElementById('recite-stage');
+        if (res === 'paused') {
+          stage?.classList.remove('is-reciting');
+          releaseWakeLock();
+        } else if (res === 'resumed') {
+          stage?.classList.add('is-reciting');
+          acquireWakeLock();
+        }
+      }
+    });
   });
   root.querySelectorAll('[data-stop-audio]').forEach(btn => {
-    btn.addEventListener('click', () => stopSanskritAudio(btn.closest('.recite-dock')));
+    btn.addEventListener('click', () => {
+      cancelContinuousRecite();
+      document.getElementById('recite-stage')?.classList.remove('is-reciting');
+      stopSanskritAudio(btn.closest('.recite-dock'));
+    });
   });
   root.querySelectorAll('[data-speak-direct]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1271,20 +1432,245 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     };
   }
 
+  const logVerseChant = (v) => {
+    if (!v) return;
+    actions.recordShlokaChant?.({
+      shlokaId: shloka.id,
+      verseKey: String(v.num),
+      verseLabel: v.label || String(v.num),
+      title: shloka.title
+    });
+    const vBtn = panel.querySelector(`.vnum-btn[data-jump-verse="${v.num}"]`);
+    if (vBtn) vBtn.classList.add('chanted-today');
+  };
+
+  const updateReciteStageInPlace = (nextVerseNum) => {
+    const nextVerse = shloka.verses[nextVerseNum - 1];
+    if (!nextVerse) return;
+    stotraVerseNum = nextVerseNum;
+    saveShlokaPosition();
+
+    const showIast = state.settings.showIast;
+    const pronStyle = state.settings.pronStyle || 'easy';
+    const vLabel = nextVerse.label || String(nextVerse.num);
+    const total = shloka.verses.length;
+    const activeSecIdx = Math.max(0, shloka.sections.findIndex(sec => stotraVerseNum >= sec.range[0] && stotraVerseNum <= sec.range[1]));
+    const activeSection = shloka.sections[activeSecIdx] || shloka.sections[0];
+    const secVerses = total > 40
+      ? shloka.verses.filter(v => v.num >= activeSection.range[0] && v.num <= activeSection.range[1])
+      : shloka.verses;
+    const posInSec = Math.max(1, secVerses.findIndex(v => v.num === stotraVerseNum) + 1);
+
+    const inner = panel.querySelector('#active-verse-inner');
+    if (inner) {
+      inner.innerHTML = renderSyncedVerseHtml(nextVerse.lines, pronStyle, showIast, false);
+      inner.classList.remove('recite-swap-in');
+      void inner.offsetWidth;
+      inner.classList.add('recite-swap-in');
+    }
+
+    const spk = panel.querySelector('#recite-speaker-banner');
+    if (spk) {
+      spk.textContent = nextVerse.speaker || '';
+      spk.hidden = !nextVerse.speaker;
+    }
+    const mLbl = panel.querySelector('#recite-meaning-label');
+    if (mLbl) mLbl.textContent = `Meaning · Verse ${vLabel}`;
+    const mTxt = panel.querySelector('#recite-meaning-text');
+    if (mTxt) mTxt.textContent = nextVerse.meaning;
+
+    const fill = panel.querySelector('#recite-progress-fill');
+    if (fill) fill.style.width = `${Math.round((stotraVerseNum / Math.max(1, total)) * 100)}%`;
+    const badge = panel.querySelector('#recite-auto-badge');
+    if (badge) badge.textContent = `Hands-Free · ${stotraVerseNum} / ${total}`;
+    const secEl = panel.querySelector('#recite-stage-sec');
+    if (secEl) secEl.textContent = activeSection.title;
+
+    const vpLbl = panel.querySelector('.vp-label');
+    if (vpLbl) vpLbl.innerHTML = `Verse <strong>${vLabel}</strong>`;
+    const vpPos = panel.querySelector('.vp-pos');
+    if (vpPos) vpPos.textContent = `${posInSec}/${secVerses.length}`;
+    const prevBtn = panel.querySelector('#zen-prev-verse');
+    if (prevBtn) prevBtn.disabled = stotraVerseNum <= 1;
+    const nextBtn = panel.querySelector('#zen-next-verse');
+    if (nextBtn) nextBtn.disabled = stotraVerseNum >= total;
+
+    const studyTab = document.querySelector('#stotra-subtab-bar [data-stotra-mode="study"]');
+    if (studyTab) studyTab.textContent = `Study · ${vLabel} (${stotraVerseNum}/${total})`;
+
+    const shortTitle = shloka.title.split('—')[0].trim().replace(/^Śrīmad\s+/i, '').replace(/^Śrī\s+/i, '');
+    const trackTitle = panel.querySelector('.ytm-track-title') || document.querySelector('.ytm-track-title');
+    if (trackTitle) trackTitle.textContent = `${shortTitle} · ${vLabel}`;
+
+    const useYtNow = isYtMasterActive(shloka, state);
+    const activeYt = getActiveYtMaster(shloka, state);
+    const nextAfterNum = getNextReciteVerseNum(shloka, stotraVerseNum, useYtNow ? activeYt : null);
+    const nextAfterVerse = nextAfterNum ? shloka.verses[nextAfterNum - 1] : null;
+    const upNextBtn = panel.querySelector('#recite-up-next');
+    if (upNextBtn) {
+      upNextBtn.innerHTML = formatUpNextHtml(shloka, nextAfterVerse, showIast, pronStyle);
+      if (nextAfterNum) {
+        upNextBtn.dataset.nextVerse = String(nextAfterNum);
+        upNextBtn.disabled = false;
+      } else {
+        delete upNextBtn.dataset.nextVerse;
+        upNextBtn.disabled = true;
+      }
+    }
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('shloka-reader-change'));
+    }
+  };
+
+  const startContinuousRecite = (triggerEl, { slow = false } = {}) => {
+    cancelContinuousRecite();
+    const myTok = ++continuousToken;
+    acquireWakeLock();
+    const stage = panel.querySelector('#recite-stage') || document.getElementById('recite-stage');
+    stage?.classList.add('is-reciting');
+
+    const activeYt = getActiveYtMaster(shloka, state);
+    const useYtNow = isYtMasterActive(shloka, state) && Boolean(activeYt);
+
+    if (useYtNow) {
+      if ((activeYt.skipVerses || []).includes(stotraVerseNum)) {
+        const skipTo = getNextReciteVerseNum(shloka, stotraVerseNum, activeYt);
+        if (!skipTo) {
+          cancelContinuousRecite();
+          stage?.classList.remove('is-reciting');
+          return;
+        }
+        updateReciteStageInPlace(skipTo);
+      }
+      const startVerse = shloka.verses[stotraVerseNum - 1];
+      if (!startVerse) return;
+      logVerseChant(startVerse);
+      const offset = getYtNudgeOffset(shloka, state);
+      const win = getVerseTimeWindow(activeYt, stotraVerseNum);
+      updateYtStripClock(shloka, win.startSec + offset, state);
+
+      speakYouTubeVerse(activeYt, stotraVerseNum, state.settings.sound, {
+        mountEl: panel.querySelector('#yt-master-mount') || document.getElementById('yt-master-mount'),
+        slow,
+        continuous: true,
+        triggerEl,
+        trackKey: `${shloka.id}:recite`,
+        syncContainer: panel.querySelector('#active-verse-display'),
+        offsetSec: offset,
+        fallbackText: startVerse.lines.join(' '),
+        onTimeTick: (raw) => updateYtStripClock(shloka, raw, state),
+        onStatus: updateYtStatusBadge,
+        onVerseBoundary: () => {
+          if (myTok !== continuousToken || stotraViewMode !== 'recite') return null;
+          const nextNum = getNextReciteVerseNum(shloka, stotraVerseNum, activeYt);
+          if (!nextNum) return null;
+          const prevWin = getVerseTimeWindow(activeYt, stotraVerseNum);
+          const curOffset = getYtNudgeOffset(shloka, state);
+          const nextRawWin = getVerseTimeWindow(activeYt, nextNum);
+          const maxSec = Number(activeYt.durationSec) || 1650;
+          const nextStart = Math.max(prevWin.startSec + curOffset + 0.1, Math.min(maxSec - 3.2, nextRawWin.startSec + curOffset));
+          const nextEnd = Math.min(maxSec, Math.max(nextStart + 3.2, nextRawWin.endSec + curOffset));
+          const midOffset = Number.isFinite(nextRawWin.midSec) ? (nextRawWin.midSec + curOffset) - nextStart : null;
+          const omitLeadingOm = Array.isArray(activeYt.omitLeadingOmVerses)
+            && activeYt.omitLeadingOmVerses.includes(Number(nextNum));
+
+          updateReciteStageInPlace(nextNum);
+          logVerseChant(shloka.verses[nextNum - 1]);
+          rebindActiveWordSync(panel.querySelector('#active-verse-display'), {
+            startPad: 0,
+            endPad: 0,
+            omitLeadingOm,
+            visualLead: slow ? 0.075 : 0.10,
+            midOffset
+          });
+          return { startSec: nextStart, endSec: nextEnd };
+        },
+        onEnded: () => {
+          if (myTok === continuousToken) {
+            releaseWakeLock();
+            (panel.querySelector('#recite-stage') || document.getElementById('recite-stage'))?.classList.remove('is-reciting');
+          }
+        }
+      });
+      return;
+    }
+
+    const curVerse = shloka.verses[stotraVerseNum - 1];
+    if (!curVerse) return;
+    logVerseChant(curVerse);
+    speakSanskrit(curVerse.lines.join(' '), state.settings.sound, {
+      slow,
+      triggerEl,
+      trackKey: `${shloka.id}:recite`,
+      syncContainer: panel.querySelector('#active-verse-display'),
+      isMantra: true,
+      onEnded: () => {
+        if (myTok !== continuousToken || stotraViewMode !== 'recite') return;
+        const nextNum = getNextReciteVerseNum(shloka, stotraVerseNum, null);
+        if (!nextNum) {
+          cancelContinuousRecite();
+          (panel.querySelector('#recite-stage') || document.getElementById('recite-stage'))?.classList.remove('is-reciting');
+          return;
+        }
+        continuousTimer = setTimeout(() => {
+          if (myTok !== continuousToken || stotraViewMode !== 'recite') return;
+          updateReciteStageInPlace(nextNum);
+          startContinuousRecite(panel.querySelector('#recite-stotra-verse') || triggerEl, { slow });
+        }, 450);
+      }
+    });
+  };
+
+  panel.querySelector('#recite-meaning-toggle')?.addEventListener('click', (e) => {
+    reciteShowMeaning = !reciteShowMeaning;
+    const btn = e.currentTarget;
+    btn.classList.toggle('active', reciteShowMeaning);
+    btn.setAttribute('aria-pressed', String(reciteShowMeaning));
+    const box = panel.querySelector('#recite-meaning-box');
+    if (box) box.hidden = !reciteShowMeaning;
+  });
+
+  panel.querySelector('#recite-up-next')?.addEventListener('click', (e) => {
+    const nextNum = Number(e.currentTarget.dataset.nextVerse);
+    if (!nextNum) return;
+    const wasPlaying = isSanskritPlaying();
+    playChime('tap', state.settings.sound);
+    updateReciteStageInPlace(nextNum);
+    if (wasPlaying) {
+      startContinuousRecite(panel.querySelector('#recite-stotra-verse'));
+    } else {
+      cancelContinuousRecite();
+      stopSanskritAudio();
+    }
+  });
+
   const goPrevVerse = () => {
     if (stotraVerseNum > 1) {
+      const wasPlaying = stotraViewMode === 'recite' && isSanskritPlaying();
+      cancelContinuousRecite();
       stopSanskritAudio();
       stotraVerseNum -= 1;
       playChime('tap', state.settings.sound);
       renderShlokaView(container, state, actions);
+      if (wasPlaying && stotraViewMode === 'recite') {
+        const nextBtn = container.querySelector('#recite-stotra-verse');
+        nextBtn?.click();
+      }
     }
   };
   const goNextVerse = () => {
     if (stotraVerseNum < shloka.verses.length) {
+      const wasPlaying = stotraViewMode === 'recite' && isSanskritPlaying();
+      cancelContinuousRecite();
       stopSanskritAudio();
       stotraVerseNum += 1;
       playChime('tap', state.settings.sound);
       renderShlokaView(container, state, actions);
+      if (wasPlaying && stotraViewMode === 'recite') {
+        const nextBtn = container.querySelector('#recite-stotra-verse');
+        nextBtn?.click();
+      }
     }
   };
 
@@ -1292,17 +1678,23 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     btn.addEventListener('click', () => {
       const target = Number(btn.dataset.jumpVerse);
       if (!target) return;
+      const wasPlaying = stotraViewMode === 'recite' && isSanskritPlaying();
+      cancelContinuousRecite();
       stopSanskritAudio();
       stotraVerseNum = target;
       if (stotraViewMode === 'all') saveStotraScrollPos(shloka.id, 0);
       playChime('tap', state.settings.sound);
       renderShlokaView(container, state, actions);
+      if (wasPlaying && stotraViewMode === 'recite') {
+        container.querySelector('#recite-stotra-verse')?.click();
+      }
     });
   });
 
   panel.querySelectorAll('[data-study-verse]').forEach(btn => {
     btn.addEventListener('click', () => {
       captureCurrentAllListScroll(panel, shloka.id);
+      cancelContinuousRecite();
       stopSanskritAudio();
       stotraVerseNum = Number(btn.dataset.studyVerse);
       stotraViewMode = 'study';
@@ -1318,20 +1710,30 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
   panel.querySelector('#zen-next-verse')?.addEventListener('click', goNextVerse);
 
   const activeVerse = shloka.verses[stotraVerseNum - 1];
-  const logActiveVerseChant = () => {
-    if (!activeVerse) return;
-    actions.recordShlokaChant?.({
-      shlokaId: shloka.id,
-      verseKey: String(activeVerse.num),
-      verseLabel: activeVerse.label || String(activeVerse.num),
-      title: shloka.title
-    });
-    const vBtn = panel.querySelector(`.vnum-btn[data-jump-verse="${activeVerse.num}"]`);
-    if (vBtn) vBtn.classList.add('chanted-today');
-  };
+  const logActiveVerseChant = () => logVerseChant(activeVerse);
+
   panel.querySelector('#recite-stotra-verse')?.addEventListener('click', (e) => {
     const dock = e.currentTarget.closest('.recite-dock');
-    if (dock && togglePauseSanskritAudio(dock) !== 'idle') return;
+    if (dock) {
+      const toggleRes = togglePauseSanskritAudio(dock);
+      if (toggleRes !== 'idle') {
+        if (stotraViewMode === 'recite') {
+          const stage = panel.querySelector('#recite-stage') || document.getElementById('recite-stage');
+          if (toggleRes === 'paused') {
+            stage?.classList.remove('is-reciting');
+            releaseWakeLock();
+          } else {
+            stage?.classList.add('is-reciting');
+            acquireWakeLock();
+          }
+        }
+        return;
+      }
+    }
+    if (stotraViewMode === 'recite') {
+      startContinuousRecite(e.currentTarget, { slow: false });
+      return;
+    }
     if (activeVerse) {
       playVerseAudio(panel, shloka, state, {
         text: activeVerse.lines.join(' '),
@@ -1346,7 +1748,21 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
   panel.querySelector('#recite-stotra-slow')?.addEventListener('click', (e) => {
     const btn = e.currentTarget;
     if (btn.classList.contains('is-speaking') || btn.classList.contains('is-paused')) {
-      togglePauseSanskritAudio(btn.closest('.recite-dock'));
+      const toggleRes = togglePauseSanskritAudio(btn.closest('.recite-dock'));
+      if (stotraViewMode === 'recite') {
+        const stage = panel.querySelector('#recite-stage') || document.getElementById('recite-stage');
+        if (toggleRes === 'paused') {
+          stage?.classList.remove('is-reciting');
+          releaseWakeLock();
+        } else if (toggleRes === 'resumed') {
+          stage?.classList.add('is-reciting');
+          acquireWakeLock();
+        }
+      }
+      return;
+    }
+    if (stotraViewMode === 'recite') {
+      startContinuousRecite(btn, { slow: true });
       return;
     }
     if (activeVerse) {
@@ -1568,25 +1984,41 @@ function bindShlokaPronSwitch(scopeEl, container, shloka, state, actions) {
         const glossGrid = scopeEl.querySelector('#single-glossary-grid');
         if (glossGrid) glossGrid.innerHTML = renderSingleGlossaryRowsHtml(shloka, showIast, nextStyle);
         bindSingleWordEvents(scopeEl, container, shloka, state, actions);
-      } else if (stotraViewMode === 'study') {
+      } else if (stotraViewMode === 'study' || stotraViewMode === 'recite') {
         const activeVerse = shloka.verses[stotraVerseNum - 1];
         if (!activeVerse) return;
         const verseBox = scopeEl.querySelector('#active-verse-display');
         const verseInner = scopeEl.querySelector('#active-verse-inner');
-        swapInnerVersePreservingHeight(
-          verseBox,
-          verseInner,
-          () => renderSyncedVerseHtml(activeVerse.lines, nextStyle, showIast, false),
-          dir
-        );
-        const glossGrid = scopeEl.querySelector('#stotra-glossary-grid');
-        if (glossGrid) {
-          glossGrid.innerHTML = renderMultiVerseGlossaryHtml(activeVerse, showIast, nextStyle);
-          glossGrid.querySelectorAll('[data-speak-direct]').forEach(gBtn => {
-            gBtn.addEventListener('click', () => {
-              speakSanskrit(gBtn.dataset.speakDirect, state.settings.sound);
+        if (stotraViewMode === 'recite') {
+          if (verseInner) verseInner.innerHTML = renderSyncedVerseHtml(activeVerse.lines, nextStyle, showIast, false);
+          const upNextBtn = scopeEl.querySelector('#recite-up-next');
+          if (upNextBtn) {
+            const nextNum = Number(upNextBtn.dataset.nextVerse) || 0;
+            const nextV = nextNum ? shloka.verses[nextNum - 1] : null;
+            upNextBtn.innerHTML = formatUpNextHtml(shloka, nextV, showIast, nextStyle);
+          }
+          if (isSanskritPlaying() && isYtMasterActive(shloka, state)) {
+            const activeYt = getActiveYtMaster(shloka, state);
+            const omitLeadingOm = Array.isArray(activeYt?.omitLeadingOmVerses)
+              && activeYt.omitLeadingOmVerses.includes(Number(activeVerse.num));
+            rebindActiveWordSync(verseBox, { startPad: 0, endPad: 0, omitLeadingOm, visualLead: 0.10 });
+          }
+        } else {
+          swapInnerVersePreservingHeight(
+            verseBox,
+            verseInner,
+            () => renderSyncedVerseHtml(activeVerse.lines, nextStyle, showIast, false),
+            dir
+          );
+          const glossGrid = scopeEl.querySelector('#stotra-glossary-grid');
+          if (glossGrid) {
+            glossGrid.innerHTML = renderMultiVerseGlossaryHtml(activeVerse, showIast, nextStyle);
+            glossGrid.querySelectorAll('[data-speak-direct]').forEach(gBtn => {
+              gBtn.addEventListener('click', () => {
+                speakSanskrit(gBtn.dataset.speakDirect, state.settings.sound);
+              });
             });
-          });
+          }
         }
       } else {
         const p = (dev, iast = '') => formatPronunciation(dev, nextStyle, iast);
@@ -1729,13 +2161,14 @@ function bindShlokaReaderEvents(readerMain, container, shloka, isMastered, state
       bindShlokaPronSwitch(modePanel, container, shloka, state, actions);
     }
 
-    const stotraOrder = ['study', 'all'];
+    const stotraOrder = ['study', 'all', 'recite'];
     readerMain.querySelectorAll('[data-stotra-mode]').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextMode = btn.dataset.stotraMode;
         if (nextMode === stotraViewMode) return;
         if (stotraViewMode === 'all') captureCurrentAllListScroll(modePanel, shloka.id);
         const dir = stotraOrder.indexOf(nextMode) >= stotraOrder.indexOf(stotraViewMode) ? 1 : -1;
+        cancelContinuousRecite();
         stopSanskritAudio();
         stotraViewMode = nextMode;
         saveShlokaPosition();
@@ -1773,6 +2206,7 @@ function bindShlokaEvents(container, shloka, isMastered, state, actions) {
   container.querySelectorAll('[data-shloka-id]').forEach(btn => {
     btn.addEventListener('click', () => {
       captureCurrentAllListScroll(readerMain, shloka.id);
+      cancelContinuousRecite();
       stopSanskritAudio();
       selectedShlokaId = btn.dataset.shlokaId;
       selectedWordIdx = 0;

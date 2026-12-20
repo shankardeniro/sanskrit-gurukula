@@ -708,6 +708,7 @@ export async function speakSanskrit(text, enabled = true, opts = {}) {
   const voice = opts.voice || audioPrefs.voice || 'scholar-male';
   const slow = typeof opts.slow === 'boolean' ? opts.slow : Boolean(audioPrefs.slow);
   const isMantra = Boolean(opts.isMantra || opts.syncContainer);
+  const onEndedCb = typeof opts.onEnded === 'function' ? opts.onEnded : null;
   const styleId = opts.chantStyle ? normalizeChantStyle(opts.chantStyle) : audioPrefs.chantStyle;
   const startProgress = Number(opts.startProgress) || 0;
   const triggerEl = opts.triggerEl || null;
@@ -761,6 +762,7 @@ export async function speakSanskrit(text, enabled = true, opts = {}) {
           currentAudioEl = null;
           currentAudioMeta = null;
           notifyAudioState(false);
+          try { onEndedCb?.(); } catch {}
         }
       };
       player.onerror = () => {
@@ -816,6 +818,7 @@ export async function speakSanskrit(text, enabled = true, opts = {}) {
         currentAudioEl = null;
         currentAudioMeta = null;
         notifyAudioState(false);
+        try { onEndedCb?.(); } catch {}
       }
     };
     audio.onerror = () => {
@@ -856,13 +859,22 @@ export async function speakSanskrit(text, enabled = true, opts = {}) {
         utter.voice = indianVoice;
         utter.lang = indianVoice.lang;
         utter.rate = slow ? 0.7 : 0.85;
-        utter.onend = () => notifyAudioState(false);
+        utter.onend = () => {
+          notifyAudioState(false);
+          try { onEndedCb?.(); } catch {}
+        };
         utter.onerror = () => notifyAudioState(false);
         notifyAudioState(true, triggerEl, false, trackKey);
         window.speechSynthesis.speak(utter);
       }
     }
   }
+}
+
+export function rebindActiveWordSync(syncContainer, opts = {}) {
+  if (!currentAudioEl || !syncContainer) return false;
+  startWordSync(currentAudioEl, syncContainer, opts);
+  return true;
 }
 
 export async function speakYouTubeVerse(ytConfig, verseNum, enabled = true, opts = {}) {
@@ -900,6 +912,8 @@ export async function speakYouTubeVerse(ytConfig, verseNum, enabled = true, opts
       startSec,
       endSec,
       slow,
+      continuous: Boolean(opts.continuous),
+      onVerseBoundary: typeof opts.onVerseBoundary === 'function' ? opts.onVerseBoundary : null,
       onTimeTick: opts.onTimeTick || null,
       onStatus: opts.onStatus || null,
       onEnded: () => {
@@ -907,6 +921,7 @@ export async function speakYouTubeVerse(ytConfig, verseNum, enabled = true, opts
           currentAudioEl = null;
           currentAudioMeta = null;
           notifyAudioState(false);
+          try { opts.onEnded?.(); } catch {}
         }
       },
       onError: () => {

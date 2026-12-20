@@ -418,8 +418,36 @@ export function renderProfileView(container, state, actions) {
                 <div class="sr-title">Color Theme</div>
                 <div class="sr-desc">Switch the palette of Sanskrit Gurukula anytime.</div>
               </div>
+              <div class="theme-swatch-grid" id="theme-swatch-grid" role="group" aria-label="Quick theme swatches">
+                ${[
+                  { id: 'tamrapatra', name: 'Tāmrapatra', bg: '#1E140D', accent: '#D6A85C', ink: '#DFCBA9' },
+                  { id: 'akasa', name: 'Ākāśa Day', bg: '#F3EEE6', accent: '#C9522B', ink: '#1A1612' },
+                  { id: 'akasa-dark', name: 'Night Sādhanā', bg: '#110F0D', accent: '#E27752', ink: '#F4EFE7' },
+                  { id: 'kashi', name: 'Kāśī Sandstone', bg: '#F6EDE2', accent: '#1B5E7A', ink: '#261C15' },
+                  { id: 'parchment', name: 'Tālapatra', bg: '#FAF6EE', accent: '#C84B31', ink: '#1F2430' },
+                  { id: 'ashrama', name: 'Vana Āśrama', bg: '#F3F7F2', accent: '#1E5F46', ink: '#1A2B22' },
+                  { id: 'sharada', name: 'Śārada', bg: '#F8F8F8', accent: '#D94E28', ink: '#141417' }
+                ].map(t => {
+                  const isAct = t.id === 'akasa-dark'
+                    ? Boolean(state.settings.darkMode)
+                    : (!state.settings.darkMode && (state.settings.theme || 'akasa') === t.id);
+                  return `
+                    <button type="button" class="theme-swatch-btn ${isAct ? 'active' : ''}" data-theme-swatch="${t.id}" aria-pressed="${isAct}">
+                      <span class="tsw-preview" style="background:${t.bg}">
+                        <span class="tsw-dots">
+                          <span class="tsw-dot" style="background:${t.accent}"></span>
+                          <span class="tsw-dot" style="background:${t.ink}"></span>
+                        </span>
+                        <span class="tsw-om" style="color:${t.ink}">ॐ</span>
+                      </span>
+                      <span class="tsw-name">${t.name}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
               <select class="voice-select" id="set-theme">
                 <option value="akasa" ${(state.settings.theme || 'akasa') === 'akasa' && !state.settings.darkMode ? 'selected' : ''}>Ākāśa &amp; Yantra (Luminous Minimal — Default)</option>
+                <option value="tamrapatra" ${state.settings.theme === 'tamrapatra' && !state.settings.darkMode ? 'selected' : ''}>Tāmrapatra Manuscript (Antique Bronze &amp; Gold)</option>
                 <option value="kashi" ${state.settings.theme === 'kashi' && !state.settings.darkMode ? 'selected' : ''}>Kāśī Sandstone (Royal Peacock &amp; Terracotta)</option>
                 <option value="parchment" ${state.settings.theme === 'parchment' && !state.settings.darkMode ? 'selected' : ''}>Tālapatra Parchment (Warm Manuscript)</option>
                 <option value="ashrama" ${state.settings.theme === 'ashrama' && !state.settings.darkMode ? 'selected' : ''}>Vana Āśrama (Forest Sage &amp; Sandalwood)</option>
@@ -641,14 +669,22 @@ export function renderProfileView(container, state, actions) {
       actions.updateSetting('motion', e.target.value);
     }
   });
-  container.querySelector('#set-theme').addEventListener('change', e => {
-    const val = e.target.value;
+  const applySelectedTheme = (val) => {
     if (val === 'indigo' || val === 'akasa-dark') {
+      state.settings.lastDarkTheme = 'akasa-dark';
       actions.updateSetting('darkMode', true);
+    } else if (val === 'tamrapatra') {
+      state.settings.darkMode = false;
+      state.settings.lastDarkTheme = 'tamrapatra';
+      actions.updateSetting('theme', 'tamrapatra');
     } else {
       state.settings.darkMode = false;
       actions.updateSetting('theme', val);
     }
+  };
+  container.querySelector('#set-theme').addEventListener('change', e => applySelectedTheme(e.target.value));
+  container.querySelectorAll('[data-theme-swatch]').forEach(btn => {
+    btn.addEventListener('click', () => applySelectedTheme(btn.dataset.themeSwatch));
   });
   container.querySelector('#set-dark').addEventListener('change', e => actions.updateSetting('darkMode', e.target.checked));
   container.querySelector('#set-unlock').addEventListener('change', e => actions.updateSetting('unlockAll', e.target.checked));
