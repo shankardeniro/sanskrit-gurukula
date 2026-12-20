@@ -15,10 +15,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/tokens.css?v=96" />
-  <link rel="stylesheet" href="css/styles.css?v=96" />
-  <link rel="stylesheet" href="css/components.css?v=96" />
-  <link rel="stylesheet" href="css/editorial-spatial.css?v=96" />
+  <link rel="stylesheet" href="css/tokens.css?v=97" />
+  <link rel="stylesheet" href="css/styles.css?v=97" />
+  <link rel="stylesheet" href="css/components.css?v=97" />
+  <link rel="stylesheet" href="css/editorial-spatial.css?v=97" />
 </head>
 <body>
   <div class="app-frame" id="app-frame">
@@ -59,6 +59,10 @@
             <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4 19 16 5 16"/><polygon points="12 20 19 8 5 8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
             <span>Profile</span>
           </button>
+          <button class="nav-btn" data-nav="preferences">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2" fill="var(--bg-elev)"/><circle cx="15" cy="12" r="2" fill="var(--bg-elev)"/><circle cx="10" cy="17" r="2" fill="var(--bg-elev)"/></svg>
+            <span>Preferences</span>
+          </button>
         </nav>
 
         <div class="header-hud" id="header-hud"></div>
@@ -81,7 +85,7 @@
           <button type="button" class="icon-btn icon-btn-sm rail-collapse-btn" id="rail-collapse-btn" aria-label="Toggle compact sidebar" aria-pressed="false" data-tip-title="Collapse sidebar" data-tip-desc="Switch to compact icon rail">
             <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg>
           </button>
-          <button type="button" class="icon-btn icon-btn-sm" id="ed-profile-btn" data-nav="profile" aria-label="Profile &amp; Layout" data-tip-title="Profile &amp; Layout" data-tip-desc="Learners, background blur &amp; typography">
+          <button type="button" class="icon-btn icon-btn-sm" id="ed-profile-btn" data-nav="profile" aria-label="Sādhaka Profile" data-tip-title="Sādhaka Profile" data-tip-desc="Learners, XP, badges &amp; rank ladder">
             <svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 4 19 16 5 16"/><polygon points="12 20 19 8 5 8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
           </button>
           <div class="library-picker-wrap" id="topbar-library-wrap"></div>
@@ -107,6 +111,11 @@
           <button class="ts-nav-btn" data-nav="review" aria-label="Abhyāsa Recall" data-tip-title="Abhyāsa Recall" data-tip-desc="Spaced repetition flashcards">
             <span class="ts-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="2.8"/></svg></span>
             <span>Abhyāsa Recall</span>
+          </button>
+          <span class="ts-nav-sep" aria-hidden="true"></span>
+          <button class="ts-nav-btn" data-nav="preferences" aria-label="Preferences" data-tip-title="Preferences" data-tip-desc="Themes, backdrops, audio &amp; layout">
+            <span class="ts-icon"><svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2" fill="var(--bg)"/><circle cx="15" cy="12" r="2" fill="var(--bg)"/><circle cx="10" cy="17" r="2" fill="var(--bg)"/></svg></span>
+            <span>Preferences</span>
           </button>
         </nav>
       </div>
@@ -146,7 +155,7 @@
       <button class="dock-btn" data-nav="words"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3.5 20.5 12 12 20.5 3.5 12"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg><span>Words</span></button>
       <button class="dock-btn" data-nav="shlokas"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M7.5 10h6"/><path d="M7.5 14h4"/><path d="M15.5 9.2v5.6"/><path d="M17.8 9.2v5.6"/></svg><span>Purāṇas</span></button>
       <button class="dock-btn" data-nav="review"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/><circle cx="12" cy="12" r="2.8"/></svg><span>Recall</span></button>
-      <button class="dock-btn" data-nav="profile"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 4 19 16 5 16"/><polygon points="12 20 19 8 5 8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span>Prefs</span></button>
+      <button class="dock-btn" data-nav="preferences"><svg class="ui-ico ui-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2" fill="var(--bg-elev)"/><circle cx="15" cy="12" r="2" fill="var(--bg-elev)"/><circle cx="10" cy="17" r="2" fill="var(--bg-elev)"/></svg><span>Prefs</span></button>
     </nav>
   </div>
 

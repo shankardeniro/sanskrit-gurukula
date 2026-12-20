@@ -9,6 +9,7 @@ import { renderWordsView } from './views/wordsView.js';
 import { renderShlokaView, openShlokaTarget, getSelectedShlokaInfo, getShlokaRouteState } from './views/shlokaView.js';
 import { renderReviewView } from './views/reviewView.js';
 import { renderProfileView } from './views/profileView.js';
+import { renderPreferencesView } from './views/preferencesView.js';
 import { renderGranthaDrawer } from './views/granthaDrawer.js';
 import { configureAudioPrefs, preloadAudioManifest, stopSanskritAudio, isSanskritPlaying, onAudioStateChange, playChime } from './audio.js';
 import { ICONS } from './icons.js';
@@ -164,7 +165,7 @@ let currentView = 'journey';
 let activeLessonId = null;
 
 const LAST_ROUTE_KEY = 'sanskrit_gurukula_last_route_v1';
-const VALID_VIEWS = new Set(['journey', 'script', 'words', 'shlokas', 'review', 'profile', 'lesson']);
+const VALID_VIEWS = new Set(['journey', 'script', 'words', 'shlokas', 'review', 'profile', 'preferences', 'lesson']);
 
 function formatRouteHash() {
   if (currentView === 'lesson' && activeLessonId) {
@@ -668,6 +669,10 @@ function renderSidebarPlayerPopover(anchorBtn) {
         <span>Manage Learners &amp; Grading</span>
         <span class="spp-manage-arrow" aria-hidden="true">→</span>
       </button>
+      <button type="button" class="spp-manage-btn" id="spp-prefs-btn">
+        <span>Preferences</span>
+        <span class="spp-manage-arrow" aria-hidden="true">→</span>
+      </button>
     </div>
   `;
 
@@ -679,6 +684,10 @@ function renderSidebarPlayerPopover(anchorBtn) {
   sidebarPopoverEl.querySelector('#spp-manage-btn')?.addEventListener('click', () => {
     closeSidebarPlayerPopover();
     actions.navigate('profile');
+  });
+  sidebarPopoverEl.querySelector('#spp-prefs-btn')?.addEventListener('click', () => {
+    closeSidebarPlayerPopover();
+    actions.navigate('preferences');
   });
 
   if (anchorBtn) {
@@ -821,7 +830,8 @@ const VIEW_META = {
   words: { label: 'Words & Usage', sub: 'Śabdakośa' },
   shlokas: { label: 'Shlokas & Purāṇas', sub: 'Living Reader' },
   review: { label: 'Abhyāsa', sub: 'Spaced Recall' },
-  profile: { label: 'Profile', sub: 'Sādhaka Preferences' },
+  profile: { label: 'Profile', sub: 'Sādhaka Progress & Learners' },
+  preferences: { label: 'Preferences', sub: 'Themes, Audio & Studio Layout' },
   lesson: { label: 'Lesson Session', sub: 'Active Practice' }
 };
 
@@ -1365,7 +1375,7 @@ function getCommandItems(query = '') {
   }));
 
   if (!ql) {
-    const coreViews = ['journey', 'script', 'words', 'review']
+    const coreViews = ['journey', 'script', 'words', 'review', 'preferences']
       .map(k => ({ key: k, item: viewItems.find((_, idx) => Object.keys(VIEW_META).filter(x => x !== 'lesson')[idx] === k) }))
       .map(x => x.item)
       .filter(Boolean);
@@ -1464,6 +1474,8 @@ function renderApp({ animateNav = false } = {}) {
     renderReviewView(main, state, actions);
   } else if (currentView === 'profile') {
     renderProfileView(main, state, actions);
+  } else if (currentView === 'preferences') {
+    renderPreferencesView(main, state, actions);
   } else {
     renderJourneyView(main, state, actions);
   }
