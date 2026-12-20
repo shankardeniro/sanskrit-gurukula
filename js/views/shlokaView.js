@@ -8,6 +8,11 @@ import {
   CHANT_STYLE_OPTIONS,
   configureAudioPrefs,
   speakSanskrit,
+  speakLocalMasterVerse,
+  getMasterVerseWindow,
+  formatMasterTime,
+  preloadLocalMaster,
+  rebindActiveWordSync,
   stopSanskritAudio,
   togglePauseSanskritAudio,
   isSanskritPlaying,
@@ -118,6 +123,22 @@ export function getShlokaRouteState() {
 }
 let cleanupPopoverListeners = null;
 let cleanupVoicePopover = null;
+
+function getLocalMaster(shloka) {
+  return shloka?.localMaster || null;
+}
+
+function isLocalMasterActive(shloka, state) {
+  return Boolean(getLocalMaster(shloka)) && (state?.settings?.masterAudioSource || 'local-master') === 'local-master';
+}
+
+function updateMasterStripClock(shloka, rawSec) {
+  const master = getLocalMaster(shloka);
+  if (!master) return;
+  const sec = Math.max(0, Math.floor(Number(rawSec) || 0));
+  const badge = document.getElementById('ytm-time-badge');
+  if (badge) badge.textContent = `${formatMasterTime(sec)} / ${formatMasterTime(master.durationSec)}`;
+}
 
 const SCROLL_STORAGE_KEY = 'sanskrit_gurukula_stotra_scroll_v1';
 let stotraAllScrollMap = loadStotraScrollMap();
@@ -414,8 +435,13 @@ function renderUnifiedAudioBar(shloka, {
   trackKey = '',
   chantStyle = 'anushtubh',
   isSingle = false,
-  isAllMode = false
+  isAllMode = false,
+  state = null
 } = {}) {
+  const master = getLocalMaster(shloka);
+  const useMaster = isLocalMasterActive(shloka, state);
+  const win = master ? getMasterVerseWindow(master, verseNum) : { startSec: 0 };
+  const timeText = master ? `${formatMasterTime(win.startSec)} / ${formatMasterTime(master.durationSec)}` : '';
   const shortTitle = shloka.title.split('—')[0].trim();
   const cleanBarTitle = shortTitle
     .replace(/^Śrīmad\s+/i, '')
@@ -445,11 +471,13 @@ function renderUnifiedAudioBar(shloka, {
       });
 
   const activeStyleOpt = CHANT_STYLE_OPTIONS.find(o => o.id === chantStyle) || CHANT_STYLE_OPTIONS[0];
-  const activeVoiceShortLabel = activeStyleOpt?.shortLabel || 'Chant';
+  const activeVoiceShortLabel = useMaster
+    ? (master.shortLabel || 'Studio Chant')
+    : (activeStyleOpt?.shortLabel || 'Chant');
 
   return `
     <div class="ytm-scrim" aria-hidden="true"></div>
-    <div class="yt-master-strip ytm-card" id="yt-master-strip" data-audio-source="offline" data-yt-state="offline">
+    <div class="yt-master-strip ytm-card" id="yt-master-strip" data-audio-source="${useMaster ? 'local-master' : 'offline'}" data-yt-state="${useMaster ? 'ready' : 'offline'}">
       <div class="ytm-body">
         <div class="ytm-bar-left">
           ${leftDockHtml}
@@ -460,9 +488,9 @@ function renderUnifiedAudioBar(shloka, {
               <span class="ytm-track-title">${cleanBarTitle}${verseLabel ? ` · ${verseLabel}` : ''}</span>
             </div>
             <div class="ytm-artist-line">
-              <strong id="ytm-source-name">Indian Scholar Neural TTS</strong>
+              <strong id="ytm-source-name">${useMaster ? master.artist : 'Indian Scholar Neural TTS'}</strong>
               <span class="ytm-dot-sep">·</span>
-              <span class="ytm-state-inline" id="ytm-state-badge">Scholar TTS</span>
+              <span class="ytm-state-inline" id="ytm-state-badge">${useMaster ? 'Ad-Free Local' : 'Scholar TTS'}</span>
             </div>
           </div>
         </div>
@@ -473,8 +501,14 @@ function renderUnifiedAudioBar(shloka, {
               <span class="ytm-voice-chev" aria-hidden="true">${ICONS.chevronDown}</span>
             </button>
             <div class="ytm-voice-popover" id="ytm-voice-popover" role="listbox" aria-label="Recitation voice" hidden>
+              ${master ? `
+                <button type="button" class="ytm-vopt ${useMaster ? 'active' : ''}" role="option" aria-selected="${useMaster}" data-chant-value="local-master" data-chant-short="${master.shortLabel || 'Studio Chant'}">
+                  <span class="ytm-vopt-main">${master.shortLabel || 'Studio Chant'}</span>
+                  <span class="ytm-vopt-sub">${master.subLabel || 'Ad-Free Local Audio'}</span>
+                </button>
+              ` : ''}
               ${CHANT_STYLE_OPTIONS.map(opt => {
-                const isAct = chantStyle === opt.id;
+                const isAct = !useMaster && chantStyle === opt.id;
                 return `
                   <button type="button" class="ytm-vopt ${isAct ? 'active' : ''}" role="option" aria-selected="${isAct}" data-chant-value="${opt.id}" data-chant-short="${opt.shortLabel}">
                     <span class="ytm-vopt-main">${opt.shortLabel}</span>
@@ -484,6 +518,7 @@ function renderUnifiedAudioBar(shloka, {
               }).join('')}
             </div>
           </div>
+          ${master ? `<span class="ytm-time yt-only" id="ytm-time-badge">${timeText}</span>` : ''}
         </div>
       </div>
     </div>
@@ -801,7 +836,8 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
         trackKey: `${stotra.id}:recite`,
         chantStyle,
         isSingle: false,
-        isAllMode: false
+        isAllMode: false,
+        state
       })}
     `;
   }
@@ -880,7 +916,8 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
         trackKey: `${stotra.id}:${verse.num}`,
         chantStyle,
         isSingle: false,
-        isAllMode: false
+        isAllMode: false,
+        state
       })}
     `;
   }
@@ -959,7 +996,8 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
       trackKey: `${stotra.id}:${stotraVerseNum}`,
       chantStyle,
       isSingle: false,
-      isAllMode: true
+      isAllMode: true,
+      state
     })}
   `;
 }
@@ -994,7 +1032,21 @@ function renderMultiVerseReader(stotra, isMastered, showIast, pronStyle, state) 
   `;
 }
 
-function playVerseAudio(scopeRoot, shloka, state, { text, triggerEl, trackKey, syncContainer, slow = false }) {
+function playVerseAudio(scopeRoot, shloka, state, { text, verseNum = 0, triggerEl, trackKey, syncContainer, slow = false }) {
+  const master = getLocalMaster(shloka);
+  if (isLocalMasterActive(shloka, state) && master && verseNum) {
+    const win = getMasterVerseWindow(master, verseNum);
+    updateMasterStripClock(shloka, win.startSec);
+    speakLocalMasterVerse(master, verseNum, state.settings.sound, {
+      slow,
+      triggerEl,
+      trackKey,
+      syncContainer,
+      fallbackText: text,
+      onTimeTick: (raw) => updateMasterStripClock(shloka, raw)
+    });
+    return;
+  }
   speakSanskrit(text, state.settings.sound, {
     slow,
     triggerEl,
@@ -1068,6 +1120,11 @@ function bindPanelAudioAndDirectSpeak(root, shloka, state, actions) {
       (root.querySelector('.stotra-all-card [data-recite-toggle]') || document.querySelector('.stotra-all-card [data-recite-toggle]'))?.click();
     }
   });
+
+  if (isLocalMasterActive(shloka, state)) {
+    const master = getLocalMaster(shloka);
+    if (master?.src) preloadLocalMaster(master.src);
+  }
 }
 
 function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
@@ -1245,6 +1302,48 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     acquireWakeLock();
     const stage = panel.querySelector('#recite-stage') || document.getElementById('recite-stage');
     stage?.classList.add('is-reciting');
+
+    const master = getLocalMaster(shloka);
+    if (isLocalMasterActive(shloka, state) && master) {
+      const startVerse = shloka.verses[stotraVerseNum - 1];
+      if (!startVerse) return;
+      logVerseChant(startVerse);
+      const win = getMasterVerseWindow(master, stotraVerseNum);
+      updateMasterStripClock(shloka, win.startSec);
+
+      speakLocalMasterVerse(master, stotraVerseNum, state.settings.sound, {
+        slow,
+        continuous: true,
+        triggerEl,
+        trackKey: `${shloka.id}:recite`,
+        syncContainer: panel.querySelector('#active-verse-display'),
+        fallbackText: startVerse.lines.join(' '),
+        onTimeTick: (raw) => updateMasterStripClock(shloka, raw),
+        onVerseBoundary: () => {
+          if (myTok !== continuousToken || stotraViewMode !== 'recite') return null;
+          const nextNum = getNextReciteVerseNum(shloka, stotraVerseNum);
+          if (!nextNum) return null;
+          const nextWin = getMasterVerseWindow(master, nextNum);
+          const midOffset = Number.isFinite(nextWin.midSec) ? nextWin.midSec - nextWin.startSec : null;
+          updateReciteStageInPlace(nextNum);
+          logVerseChant(shloka.verses[nextNum - 1]);
+          rebindActiveWordSync(panel.querySelector('#active-verse-display'), {
+            startPad: 0,
+            endPad: 0,
+            visualLead: slow ? 0.06 : 0.09,
+            midOffset
+          });
+          return { startSec: nextWin.startSec, endSec: nextWin.endSec };
+        },
+        onEnded: () => {
+          if (myTok === continuousToken) {
+            releaseWakeLock();
+            (panel.querySelector('#recite-stage') || document.getElementById('recite-stage'))?.classList.remove('is-reciting');
+          }
+        }
+      });
+      return;
+    }
 
     const curVerse = shloka.verses[stotraVerseNum - 1];
     if (!curVerse) return;
@@ -1498,6 +1597,39 @@ function bindShlokaPronSwitch(scopeEl, container, shloka, state, actions) {
           b.setAttribute('aria-selected', String(isAct));
         });
         if (voiceLabel) voiceLabel.textContent = shortTxt;
+
+        const master = getLocalMaster(shloka);
+        const stripEl = scopeEl.querySelector('#yt-master-strip') || document.getElementById('yt-master-strip');
+        const srcNameEl = stripEl?.querySelector('#ytm-source-name');
+        const stateBadgeEl = stripEl?.querySelector('#ytm-state-badge');
+        const timeBadgeEl = stripEl?.querySelector('#ytm-time-badge');
+
+        if (master) {
+          if (nextTone === 'local-master') {
+            stopSanskritAudio();
+            actions.updateSetting('masterAudioSource', 'local-master', { skipRender: true });
+            if (stripEl) {
+              stripEl.setAttribute('data-audio-source', 'local-master');
+              stripEl.setAttribute('data-yt-state', 'ready');
+            }
+            if (srcNameEl) srcNameEl.textContent = master.artist;
+            if (stateBadgeEl) stateBadgeEl.textContent = 'Ad-Free Local';
+            const win = getMasterVerseWindow(master, stotraVerseNum);
+            if (timeBadgeEl) timeBadgeEl.textContent = `${formatMasterTime(win.startSec)} / ${formatMasterTime(master.durationSec)}`;
+            preloadLocalMaster(master.src);
+            playChime('tap', state.settings.sound);
+            return;
+          }
+          const wasMaster = (state.settings.masterAudioSource || 'local-master') === 'local-master';
+          if (wasMaster) stopSanskritAudio();
+          actions.updateSetting('masterAudioSource', 'offline', { skipRender: true });
+          if (stripEl) {
+            stripEl.setAttribute('data-audio-source', 'offline');
+            stripEl.setAttribute('data-yt-state', 'offline');
+          }
+          if (srcNameEl) srcNameEl.textContent = 'Indian Scholar Neural TTS';
+          if (stateBadgeEl) stateBadgeEl.textContent = 'Scholar TTS';
+        }
 
         actions.updateSetting('chantStyle', nextTone, { skipRender: true });
         configureAudioPrefs({ chantStyle: nextTone });

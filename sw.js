@@ -1,15 +1,15 @@
 // Sanskrit Gurukula Service Worker (Offline App Shell + Audio Asset Cache)
-const CACHE_NAME = 'sanskrit-gurukula-v10';
+const CACHE_NAME = 'sanskrit-gurukula-v11';
 const AUDIO_CACHE = 'sanskrit-gurukula-audio-v1';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/tokens.css?v=101',
-  './css/styles.css?v=101',
-  './css/components.css?v=101',
-  './css/editorial-spatial.css?v=101',
+  './css/tokens.css?v=102',
+  './css/styles.css?v=102',
+  './css/components.css?v=102',
+  './css/editorial-spatial.css?v=102',
   './js/app.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
@@ -38,6 +38,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
+  if (request.headers.has('range')) return;
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;

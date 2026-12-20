@@ -21,6 +21,7 @@ class SanskritHandler(http.server.SimpleHTTPRequestHandler):
     extensions_map = {
         **http.server.SimpleHTTPRequestHandler.extensions_map,
         ".webmanifest": "application/manifest+json",
+        ".m4a": "audio/mp4",
     }
 
     def __init__(self, *args, **kwargs):
@@ -76,6 +77,41 @@ class SanskritHandler(http.server.SimpleHTTPRequestHandler):
                 self.send_header("Content-Length", str(len(msg)))
                 self.end_headers()
                 self.wfile.write(msg)
+            return
+
+        if parsed.path.startswith("/audio/") and os.path.isfile(self.translate_path(parsed.path)):
+            file_path = self.translate_path(parsed.path)
+            file_size = os.path.getsize(file_path)
+            ctype = self.guess_type(file_path)
+            range_hdr = self.headers.get("Range")
+            if range_hdr and range_hdr.startswith("bytes="):
+                spec = range_hdr[6:].split(",")[0].strip()
+                parts = spec.split("-")
+                try:
+                    start = int(parts[0]) if parts[0] else 0
+                    end = int(parts[1]) if len(parts) > 1 and parts[1] else file_size - 1
+                    start = max(0, min(start, file_size - 1))
+                    end = max(start, min(end, file_size - 1))
+                except ValueError:
+                    start, end = 0, file_size - 1
+                length = end - start + 1
+                self.send_response(206)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
+                self.send_header("Content-Length", str(length))
+                self.end_headers()
+                with open(file_path, "rb") as f:
+                    f.seek(start)
+                    self.wfile.write(f.read(length))
+                return
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.send_header("Accept-Ranges", "bytes")
+            self.send_header("Content-Length", str(file_size))
+            self.end_headers()
+            with open(file_path, "rb") as f:
+                self.wfile.write(f.read())
             return
 
         super().do_GET()

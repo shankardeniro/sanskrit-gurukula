@@ -4,8 +4,9 @@
 
 import { ICONS } from './icons.js';
 import { CHANT_STYLE_OPTIONS, synthesizeChantBuffer } from './chantEngine.js';
+import { getMasterVerseWindow, formatMasterTime, preloadLocalMaster, playLocalMasterSegment } from './masterAudioPlayer.js';
 
-export { CHANT_STYLE_OPTIONS };
+export { CHANT_STYLE_OPTIONS, getMasterVerseWindow, formatMasterTime, preloadLocalMaster };
 
 const VALID_CHANT_STYLES = new Set(CHANT_STYLE_OPTIONS.map(s => s.id));
 const decodedAudioCache = new Map();
@@ -301,7 +302,7 @@ export function pauseSanskritAudio() {
 export async function resumeSanskritAudio() {
   if (currentAudioEl && currentAudioEl.paused && !currentAudioEl.ended) {
     try {
-      if (currentAudioMeta?.isMantra && audioPrefs.tanpura) {
+      if (currentAudioMeta?.isMantra && !currentAudioMeta?.isLocalMaster && audioPrefs.tanpura) {
         const ctx = getCtx();
         if (ctx) setTanpuraLevel(ctx, 0.048, currentTonicHz);
       }
@@ -874,4 +875,89 @@ export function rebindActiveWordSync(syncContainer, opts = {}) {
   if (!currentAudioEl || !syncContainer) return false;
   startWordSync(currentAudioEl, syncContainer, opts);
   return true;
+}
+
+export async function speakLocalMasterVerse(masterConfig, verseNum, enabled = true, opts = {}) {
+  if (!enabled || !masterConfig?.src) return;
+
+  const myGen = ++speakGeneration;
+  stopSanskritAudio();
+
+  const slow = typeof opts.slow === 'boolean' ? opts.slow : Boolean(audioPrefs.slow);
+  const triggerEl = opts.triggerEl || null;
+  const syncContainer = opts.syncContainer || null;
+  const trackKey = opts.trackKey || triggerEl?.closest?.('.recite-dock')?.dataset?.trackKey || null;
+
+  const { startSec, endSec, midSec } = getMasterVerseWindow(masterConfig, verseNum);
+  const midOffset = Number.isFinite(midSec) ? midSec - startSec : null;
+
+  try {
+    currentAudioMeta = {
+      text: opts.fallbackText || '',
+      enabled,
+      opts: { ...opts },
+      isMantra: true,
+      isLocalMaster: true
+    };
+
+    const player = await playLocalMasterSegment({
+      src: masterConfig.src,
+      startSec,
+      endSec,
+      slow,
+      continuous: Boolean(opts.continuous),
+      onVerseBoundary: typeof opts.onVerseBoundary === 'function' ? opts.onVerseBoundary : null,
+      onTimeTick: opts.onTimeTick || null,
+      onEnded: () => {
+        if (currentAudioEl === player) {
+          currentAudioEl = null;
+          currentAudioMeta = null;
+          notifyAudioState(false);
+          try { opts.onEnded?.(); } catch {}
+        }
+      },
+      onError: () => {
+        if (currentAudioEl === player) {
+          currentAudioEl = null;
+          currentAudioMeta = null;
+          notifyAudioState(false);
+          if (opts.fallbackText) {
+            speakSanskrit(opts.fallbackText, enabled, {
+              ...opts,
+              chantStyle: 'anushtubh',
+              isMantra: true
+            });
+          }
+        }
+      }
+    });
+
+    if (myGen !== speakGeneration) {
+      player.stop();
+      return;
+    }
+
+    currentAudioEl = player;
+    notifyAudioState(true, triggerEl, false, trackKey);
+    if (syncContainer && currentAudioEl === player) {
+      startWordSync(player, syncContainer, {
+        startPad: 0,
+        endPad: 0,
+        visualLead: slow ? 0.06 : 0.09,
+        midOffset
+      });
+    }
+  } catch {
+    if (myGen !== speakGeneration) return;
+    currentAudioEl = null;
+    currentAudioMeta = null;
+    notifyAudioState(false);
+    if (opts.fallbackText) {
+      speakSanskrit(opts.fallbackText, enabled, {
+        ...opts,
+        chantStyle: 'anushtubh',
+        isMantra: true
+      });
+    }
+  }
 }

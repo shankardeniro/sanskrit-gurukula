@@ -16,6 +16,26 @@ export const NARASIMHA_KAVACHAM = {
   moduleRequired: 1,
   meter: 'Anuṣṭubh (Verses 1–30) · Sragdharā (Verse 31)',
   xpReward: 130,
+  localMaster: {
+    id: 'narasimha-braja-local',
+    src: 'audio/masters/narasimha-kavacham.m4a',
+    artist: 'Braja Beats · Studio Chant',
+    shortLabel: 'Studio Chant',
+    subLabel: 'Ad-Free Local Audio',
+    durationSec: 391,
+    verseEnds: {
+      31: 374.5
+    },
+    anchors: [
+      [1, 16.0], [2, 27.0], [3, 38.0], [4, 48.5], [5, 59.0],
+      [6, 70.0], [7, 80.0], [8, 91.0], [9, 102.0], [10, 113.0],
+      [11, 124.0], [12, 135.0], [13, 146.0], [14, 157.0], [15, 168.0],
+      [16, 180.0], [17, 191.0], [18, 202.0], [19, 214.0], [20, 226.0],
+      [21, 237.0], [22, 248.0], [23, 260.0], [24, 270.0], [25, 281.0],
+      [26, 293.0], [27, 304.0], [28, 316.0], [29, 327.0], [30, 339.0],
+      [31, 350.5], [32, 374.5]
+    ]
+  },
   youtubeMaster: {
     videoId: 'O_fZolOUjDA',
     url: 'https://www.youtube.com/watch?v=O_fZolOUjDA',
