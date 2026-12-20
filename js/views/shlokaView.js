@@ -985,9 +985,12 @@ function renderMultiVerseReader(stotra, isMastered, showIast, pronStyle, state) 
   return `
     <article class="card shloka-card">
       <div class="shloka-card-header">
-        <div>
-          <div class="shloka-source-tag">${stotra.source}</div>
-          <h2 class="shloka-title">${stotra.title} <span class="devanagari-inline stotra-title-dev">(${stotra.sanskritTitle})</span></h2>
+        <div class="shloka-title-bar">
+          <div class="shloka-title-block">
+            <div class="shloka-source-tag">${stotra.source}</div>
+            <h2 class="shloka-title">${stotra.title} <span class="devanagari-inline stotra-title-dev">(${stotra.sanskritTitle})</span></h2>
+          </div>
+          ${renderMasterShlokaBtn(isMastered, stotra.xpReward)}
         </div>
         <div class="shloka-header-actions">
           <div class="subtab-bar segmented-tabs segmented-sm" id="stotra-subtab-bar" role="tablist">
@@ -996,7 +999,6 @@ function renderMultiVerseReader(stotra, isMastered, showIast, pronStyle, state) 
             <button class="subtab-btn ${stotraViewMode === 'all' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'all'}" data-stotra-mode="all">All ${stotra.verses.length} Verses</button>
             <button class="subtab-btn ${stotraViewMode === 'recite' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'recite'}" data-stotra-mode="recite" title="Hands-free continuous recitation — auto-advances verses with zero scrolling">Continuous</button>
           </div>
-          ${renderMasterShlokaBtn(isMastered, stotra.xpReward)}
         </div>
       </div>
 

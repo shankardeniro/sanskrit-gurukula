@@ -1203,6 +1203,23 @@ html[data-ui="editorial"] .shloka-card-header {
   margin-bottom: 10px;
 }
 
+html[data-ui="editorial"] .shloka-title-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+html[data-ui="editorial"] .shloka-title-block {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+html[data-ui="editorial"] .shloka-title-bar .master-pill-btn {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
 html[data-ui="editorial"] .shloka-header-actions {
   display: flex;
   align-items: center;
