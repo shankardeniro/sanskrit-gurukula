@@ -4,9 +4,8 @@
 
 import { ICONS } from './icons.js';
 import { CHANT_STYLE_OPTIONS, synthesizeChantBuffer } from './chantEngine.js';
-import { getVerseTimeWindow, formatYtTime, playYouTubeSegment, prewarmYouTubePlayer, unmuteYouTubePlayer } from './ytChantPlayer.js';
 
-export { CHANT_STYLE_OPTIONS, getVerseTimeWindow, formatYtTime, prewarmYouTubePlayer, unmuteYouTubePlayer };
+export { CHANT_STYLE_OPTIONS };
 
 const VALID_CHANT_STYLES = new Set(CHANT_STYLE_OPTIONS.map(s => s.id));
 const decodedAudioCache = new Map();
@@ -875,105 +874,4 @@ export function rebindActiveWordSync(syncContainer, opts = {}) {
   if (!currentAudioEl || !syncContainer) return false;
   startWordSync(currentAudioEl, syncContainer, opts);
   return true;
-}
-
-export async function speakYouTubeVerse(ytConfig, verseNum, enabled = true, opts = {}) {
-  if (!enabled || !ytConfig?.videoId) return;
-
-  const myGen = ++speakGeneration;
-  stopSanskritAudio();
-
-  const slow = typeof opts.slow === 'boolean' ? opts.slow : Boolean(audioPrefs.slow);
-  const triggerEl = opts.triggerEl || null;
-  const syncContainer = opts.syncContainer || null;
-  const trackKey = opts.trackKey || triggerEl?.closest?.('.recite-dock')?.dataset?.trackKey || null;
-  const mountEl = opts.mountEl || (typeof document !== 'undefined' ? document.getElementById('yt-master-mount') : null);
-  const offset = Number(opts.offsetSec) || 0;
-
-  const rawWin = getVerseTimeWindow(ytConfig, verseNum);
-  const maxSec = Number(ytConfig.durationSec) || 1650;
-  const startSec = Math.max(0, Math.min(maxSec - 3.2, rawWin.startSec + offset));
-  const endSec = Math.min(maxSec, Math.max(startSec + 3.2, rawWin.endSec + offset));
-  const midOffset = Number.isFinite(rawWin.midSec) ? (rawWin.midSec + offset) - startSec : null;
-  const omitLeadingOm = Array.isArray(ytConfig.omitLeadingOmVerses)
-    && ytConfig.omitLeadingOmVerses.includes(Number(verseNum));
-
-  try {
-    currentAudioMeta = {
-      text: opts.fallbackText || '',
-      enabled,
-      opts: { ...opts },
-      isMantra: true,
-      isYouTube: true
-    };
-
-    const ytPlayer = await playYouTubeSegment(mountEl, {
-      videoId: ytConfig.videoId,
-      startSec,
-      endSec,
-      slow,
-      continuous: Boolean(opts.continuous),
-      onVerseBoundary: typeof opts.onVerseBoundary === 'function' ? opts.onVerseBoundary : null,
-      onTimeTick: opts.onTimeTick || null,
-      onStatus: opts.onStatus || null,
-      onEnded: () => {
-        if (currentAudioEl === ytPlayer) {
-          currentAudioEl = null;
-          currentAudioMeta = null;
-          notifyAudioState(false);
-          try { opts.onEnded?.(); } catch {}
-        }
-      },
-      onError: () => {
-        if (currentAudioEl === ytPlayer) {
-          currentAudioEl = null;
-          currentAudioMeta = null;
-          notifyAudioState(false);
-          if (opts.fallbackText) {
-            speakSanskrit(opts.fallbackText, enabled, {
-              ...opts,
-              chantStyle: 'anushtubh',
-              isMantra: true
-            });
-          }
-        }
-      }
-    });
-
-    if (myGen !== speakGeneration) {
-      ytPlayer.stop();
-      return;
-    }
-
-    currentAudioEl = ytPlayer;
-    notifyAudioState(true, triggerEl, false, trackKey);
-    if (syncContainer && currentAudioEl === ytPlayer) {
-      startWordSync(ytPlayer, syncContainer, {
-        startPad: 0,
-        endPad: 0,
-        omitLeadingOm,
-        visualLead: slow ? 0.075 : 0.10,
-        midOffset
-      });
-    }
-  } catch {
-    if (myGen !== speakGeneration) return;
-    currentAudioEl = null;
-    currentAudioMeta = null;
-    notifyAudioState(false);
-    if (opts.fallbackText) {
-      speakSanskrit(opts.fallbackText, enabled, {
-        ...opts,
-        chantStyle: 'anushtubh',
-        isMantra: true
-      });
-    }
-  }
-}
-
-export function nudgeActiveYouTube(deltaSec) {
-  if (currentAudioEl && typeof currentAudioEl.nudge === 'function') {
-    return currentAudioEl.nudge(deltaSec);
-  }
-  return null;
 }

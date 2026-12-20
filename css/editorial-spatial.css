@@ -1929,32 +1929,6 @@ html[data-ui="editorial"] .yt-master-strip[data-audio-source="offline"] .yt-only
   display: none !important;
 }
 
-/* Keep YouTube IFrame live at 280x158 off-screen when collapsed so Chromium never composites a dark rectangle over reading content */
-html[data-ui="editorial"] .yt-master-strip .ytm-video-slot {
-  position: fixed;
-  left: -9999px;
-  top: 0;
-  width: 280px;
-  height: 158px;
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.30);
-  opacity: 0.001;
-  pointer-events: none;
-  z-index: -1;
-}
-html[data-ui="editorial"] .yt-master-strip.pip-open .ytm-video-slot {
-  position: absolute;
-  left: auto;
-  top: auto;
-  right: 0;
-  bottom: calc(100% + 10px);
-  opacity: 1;
-  pointer-events: auto;
-  z-index: 50;
-}
-
 html[data-ui="editorial"] .yt-master-strip .ytm-body {
   display: flex;
   flex-direction: row;

@@ -984,7 +984,7 @@ export const BHAGAVAD_GITA = {
     "dharma-kṣetre kuru-kṣetre samavetā yuyutsavaḥ |",
     "māmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||"
   ],
-  "intro": "Complete Śrīmad Bhagavad Gītā across all 18 chapters (700 canonical verses from the Bhīṣma Parva of the Mahābhārata), with Devanāgarī, Easy English & IAST pronunciation, Swami Adidevananda translations, word-by-word breakdowns, and synchronized YouTube Master Chant by Shrirang Bhave (Rajshri Soul).",
+  "intro": "Complete Śrīmad Bhagavad Gītā across all 18 chapters (700 canonical verses from the Bhīṣma Parva of the Mahābhārata), with Devanāgarī, Easy English & IAST pronunciation, Swami Adidevananda translations, word-by-word breakdowns, and Indian Scholar Sanskrit recitation.",
   "sections": [
     {
       "id": "ch1",

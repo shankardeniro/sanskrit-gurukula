@@ -8,18 +8,11 @@ import {
   CHANT_STYLE_OPTIONS,
   configureAudioPrefs,
   speakSanskrit,
-  speakYouTubeVerse,
-  getVerseTimeWindow,
-  formatYtTime,
-  nudgeActiveYouTube,
-  prewarmYouTubePlayer,
-  unmuteYouTubePlayer,
   stopSanskritAudio,
   togglePauseSanskritAudio,
   isSanskritPlaying,
   isSanskritPaused,
   getActiveAudioTrackKey,
-  rebindActiveWordSync,
   playChime
 } from '../audio.js';
 import { ICONS } from '../icons.js';
@@ -95,13 +88,9 @@ function cancelContinuousRecite() {
   releaseWakeLock();
 }
 
-function getNextReciteVerseNum(stotra, currentNum, yt = null) {
+function getNextReciteVerseNum(stotra, currentNum) {
   const total = stotra?.verses?.length || 0;
-  const skips = new Set(yt?.skipVerses || []);
-  for (let n = currentNum + 1; n <= total; n++) {
-    if (!skips.has(n)) return n;
-  }
-  return null;
+  return currentNum + 1 <= total ? currentNum + 1 : null;
 }
 
 function saveShlokaPosition({ silent = false } = {}) {
@@ -127,157 +116,8 @@ export function getShlokaRouteState() {
     mode: stotraViewMode
   };
 }
-const YT_OFFSET_LEGACY_KEY = 'sanskrit_gurukula_yt_offset_v1';
-const YT_OFFSETS_STORAGE_KEY = 'sanskrit_gurukula_yt_offsets_v2';
 let cleanupPopoverListeners = null;
 let cleanupVoicePopover = null;
-let ytOffsetsMap = loadYtOffsetsMap();
-
-function clampHalfSec(val) {
-  const n = Number(val);
-  if (!Number.isFinite(n)) return 0;
-  return Math.max(-10, Math.min(10, Math.round(n * 2) / 2));
-}
-
-function loadYtOffsetsMap() {
-  try {
-    const raw = localStorage.getItem(YT_OFFSETS_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') return parsed;
-    }
-    const legacy = localStorage.getItem(YT_OFFSET_LEGACY_KEY);
-    if (legacy !== null) {
-      const v = clampHalfSec(parseFloat(legacy));
-      if (v !== 0) return { MiwjeaQZ1pY: v };
-    }
-  } catch {}
-  return {};
-}
-
-function getYtMasterList(shloka) {
-  if (!shloka) return [];
-  if (Array.isArray(shloka.youtubeMasters) && shloka.youtubeMasters.length) {
-    return shloka.youtubeMasters;
-  }
-  return shloka.youtubeMaster ? [shloka.youtubeMaster] : [];
-}
-
-function getActiveYtMaster(shloka, state = null) {
-  const list = getYtMasterList(shloka);
-  if (!list.length) return null;
-  const savedKey = state?.settings?.ytMasterByShloka?.[shloka?.id];
-  if (savedKey) {
-    const match = list.find(m => m.videoId === savedKey || m.id === savedKey);
-    if (match) return match;
-  }
-  return list[0];
-}
-
-function getYtNudgeOffset(shloka, state = null) {
-  const vid = getActiveYtMaster(shloka, state)?.videoId;
-  if (!vid) return 0;
-  return clampHalfSec(ytOffsetsMap[vid] || 0);
-}
-
-function saveYtNudgeOffset(shloka, val, state = null) {
-  const vid = getActiveYtMaster(shloka, state)?.videoId;
-  if (!vid) return 0;
-  const clamped = clampHalfSec(val);
-  if (clamped === 0) delete ytOffsetsMap[vid];
-  else ytOffsetsMap[vid] = clamped;
-  try {
-    localStorage.setItem(YT_OFFSETS_STORAGE_KEY, JSON.stringify(ytOffsetsMap));
-  } catch {}
-  syncYtOffsetPill(shloka, state);
-  return clamped;
-}
-
-function formatOffsetLabel(val) {
-  if (!val) return '';
-  const sign = val > 0 ? '+' : '−';
-  const abs = Math.abs(val);
-  return `${sign}${Number.isInteger(abs) ? abs : abs.toFixed(1)}s ×`;
-}
-
-function syncYtOffsetPill(shloka, state = null) {
-  const pill = document.getElementById('ytm-offset-reset');
-  if (!pill) return;
-  const offset = getYtNudgeOffset(shloka, state);
-  if (offset === 0) {
-    pill.hidden = true;
-    pill.textContent = '';
-  } else {
-    pill.hidden = false;
-    pill.textContent = formatOffsetLabel(offset);
-  }
-}
-
-function updateYtStatusBadge(info) {
-  const stateKey = typeof info === 'string' ? info : (info?.state || 'ready');
-  const strip = document.getElementById('yt-master-strip');
-  if (strip && strip.getAttribute('data-audio-source') === 'offline') {
-    return;
-  }
-  if (strip) {
-    strip.setAttribute('data-yt-state', stateKey);
-    if (info && typeof info === 'object') {
-      if (info.muted !== null && info.muted !== undefined) strip.setAttribute('data-yt-muted', String(info.muted));
-      if (info.volume !== null && info.volume !== undefined) strip.setAttribute('data-yt-volume', String(info.volume));
-      if (info.duration !== null && info.duration !== undefined) strip.setAttribute('data-yt-duration', String(info.duration));
-      if (info.loadedFraction !== null && info.loadedFraction !== undefined) strip.setAttribute('data-yt-loaded', String(info.loadedFraction));
-      if (info.errorCode !== null && info.errorCode !== undefined) strip.setAttribute('data-yt-error', String(info.errorCode));
-      else if (stateKey === 'ready' || stateKey === 'playing') strip.removeAttribute('data-yt-error');
-    }
-  }
-  const errCode = info && typeof info === 'object' ? Number(info.errorCode) : NaN;
-  const isEmbedRestricted = stateKey === 'error' && (errCode === 150 || errCode === 101);
-  const isMuted = Boolean(info && typeof info === 'object' && (info.muted === true || info.volume === 0));
-  const showMuteWarning = stateKey === 'playing' && isMuted;
-  const badge = document.getElementById('ytm-state-badge');
-  if (badge) {
-    const labels = {
-      loading: 'Loading…',
-      ready: 'Ready',
-      playing: showMuteWarning ? 'Playing (Muted)' : 'Playing',
-      paused: 'Paused',
-      buffering: 'Buffering…',
-      ended: 'Ready',
-      error: isEmbedRestricted ? 'Embed Blocked · Offline Voice' : 'Offline Fallback'
-    };
-    badge.textContent = labels[stateKey] || 'Ready';
-  }
-  const ytmPlayBtn = document.getElementById('ytm-play-btn');
-  if (ytmPlayBtn) {
-    const isPlay = stateKey === 'playing';
-    ytmPlayBtn.classList.toggle('is-playing', isPlay);
-    ytmPlayBtn.innerHTML = isPlay ? ICONS.pause : ICONS.play;
-    ytmPlayBtn.title = isPlay ? 'Pause recitation' : 'Play / Resume recitation';
-    ytmPlayBtn.setAttribute('aria-label', ytmPlayBtn.title);
-  }
-  if (strip && (isEmbedRestricted || showMuteWarning)) {
-    strip.classList.add('pip-open');
-    document.getElementById('ytm-pip-btn')?.classList.add('active');
-  }
-  const unmuteBtn = document.getElementById('ytm-unmute-btn');
-  if (unmuteBtn) unmuteBtn.hidden = !showMuteWarning;
-  const muteHint = document.getElementById('ytm-mute-hint');
-  if (muteHint) {
-    if (isEmbedRestricted) {
-      muteHint.hidden = false;
-      muteHint.innerHTML = 'YouTube disabled embedding for this track (Error ' + errCode + ') — <strong>Recite</strong> uses your offline Sanskrit voice, or click <strong>YouTube ↗</strong> to listen directly.';
-    } else if (showMuteWarning) {
-      muteHint.hidden = false;
-      muteHint.innerHTML = 'Browser muted YouTube — click <strong>Unmute</strong> or tap the video once to enable sound.';
-    } else {
-      muteHint.hidden = true;
-    }
-  }
-}
-
-function isYtMasterActive(shloka, state) {
-  return Boolean(getActiveYtMaster(shloka, state)) && (state?.settings?.shivaVoiceSource || 'yt-master') === 'yt-master';
-}
 
 const SCROLL_STORAGE_KEY = 'sanskrit_gurukula_stotra_scroll_v1';
 let stotraAllScrollMap = loadStotraScrollMap();
@@ -572,21 +412,10 @@ function renderUnifiedAudioBar(shloka, {
   verseNum = 1,
   verseLabel = '',
   trackKey = '',
-  useYt = false,
   chantStyle = 'anushtubh',
   isSingle = false,
-  isAllMode = false,
-  state = null
+  isAllMode = false
 } = {}) {
-  const ytList = getYtMasterList(shloka);
-  const yt = getActiveYtMaster(shloka, state);
-  const hasYt = Boolean(yt);
-  const effectiveYt = hasYt && useYt;
-  const isSkipped = hasYt && Array.isArray(yt.skipVerses) && yt.skipVerses.includes(verseNum);
-  const offset = hasYt ? getYtNudgeOffset(shloka, state) : 0;
-  const win = hasYt ? getVerseTimeWindow(yt, verseNum) : { startSec: 0 };
-  const start = hasYt ? Math.max(0, Math.floor(win.startSec + offset)) : 0;
-  const timeText = hasYt ? (isSkipped ? 'Offline Chant' : `${formatYtTime(start)} / ${formatYtTime(yt.durationSec)}`) : '';
   const shortTitle = shloka.title.split('—')[0].trim();
   const cleanBarTitle = shortTitle
     .replace(/^Śrīmad\s+/i, '')
@@ -616,18 +445,11 @@ function renderUnifiedAudioBar(shloka, {
       });
 
   const activeStyleOpt = CHANT_STYLE_OPTIONS.find(o => o.id === chantStyle) || CHANT_STYLE_OPTIONS[0];
-  const activeVoiceShortLabel = effectiveYt && yt
-    ? (yt.shortLabel || yt.artist)
-    : (activeStyleOpt?.shortLabel || 'Chant');
+  const activeVoiceShortLabel = activeStyleOpt?.shortLabel || 'Chant';
 
   return `
     <div class="ytm-scrim" aria-hidden="true"></div>
-    <div class="yt-master-strip ytm-card" id="yt-master-strip" data-audio-source="${effectiveYt ? 'yt-master' : 'offline'}" data-yt-state="${effectiveYt ? 'loading' : 'offline'}">
-      ${hasYt ? `
-        <div class="ytm-video-slot">
-          <div id="yt-master-mount"></div>
-        </div>
-      ` : ''}
+    <div class="yt-master-strip ytm-card" id="yt-master-strip" data-audio-source="offline" data-yt-state="offline">
       <div class="ytm-body">
         <div class="ytm-bar-left">
           ${leftDockHtml}
@@ -638,9 +460,9 @@ function renderUnifiedAudioBar(shloka, {
               <span class="ytm-track-title">${cleanBarTitle}${verseLabel ? ` · ${verseLabel}` : ''}</span>
             </div>
             <div class="ytm-artist-line">
-              <strong id="ytm-source-name">${effectiveYt && yt ? yt.artist : 'Indian Scholar Neural TTS'}</strong>
+              <strong id="ytm-source-name">Indian Scholar Neural TTS</strong>
               <span class="ytm-dot-sep">·</span>
-              <span class="ytm-state-inline" id="ytm-state-badge">${effectiveYt ? 'Loading…' : 'Scholar TTS'}</span>
+              <span class="ytm-state-inline" id="ytm-state-badge">Scholar TTS</span>
             </div>
           </div>
         </div>
@@ -651,17 +473,8 @@ function renderUnifiedAudioBar(shloka, {
               <span class="ytm-voice-chev" aria-hidden="true">${ICONS.chevronDown}</span>
             </button>
             <div class="ytm-voice-popover" id="ytm-voice-popover" role="listbox" aria-label="Recitation voice" hidden>
-              ${ytList.map(m => {
-                const isAct = effectiveYt && yt && m.videoId === yt.videoId;
-                return `
-                <button type="button" class="ytm-vopt ${isAct ? 'active' : ''}" role="option" aria-selected="${isAct}" data-chant-value="yt-master:${m.videoId}" data-chant-short="${m.shortLabel || m.artist}">
-                  <span class="ytm-vopt-main">YouTube · ${m.shortLabel || m.artist}</span>
-                  <span class="ytm-vopt-sub">${m.subLabel || 'Master Chant'}</span>
-                </button>
-              `;
-              }).join('')}
               ${CHANT_STYLE_OPTIONS.map(opt => {
-                const isAct = !effectiveYt && chantStyle === opt.id;
+                const isAct = chantStyle === opt.id;
                 return `
                   <button type="button" class="ytm-vopt ${isAct ? 'active' : ''}" role="option" aria-selected="${isAct}" data-chant-value="${opt.id}" data-chant-short="${opt.shortLabel}">
                     <span class="ytm-vopt-main">${opt.shortLabel}</span>
@@ -671,19 +484,7 @@ function renderUnifiedAudioBar(shloka, {
               }).join('')}
             </div>
           </div>
-          ${hasYt ? `
-            <span class="ytm-time yt-only" id="ytm-time-badge">${timeText}</span>
-            <button type="button" class="ytm-btn ytm-unmute-btn yt-only" id="ytm-unmute-btn" hidden>Unmute</button>
-            <span class="ytm-nudge-group yt-only" role="group" aria-label="Fine-tune sync offset">
-              <button type="button" class="ytm-btn" id="ytm-nudge-back" title="Shift timing 0.5s earlier">−0.5s</button>
-              <button type="button" class="ytm-btn" id="ytm-nudge-fwd" title="Shift timing 0.5s later">+0.5s</button>
-            </span>
-            <button type="button" class="ytm-btn ytm-offset-pill yt-only" id="ytm-offset-reset" title="Reset timing offset to 0s" ${offset === 0 ? 'hidden' : ''}>${formatOffsetLabel(offset)}</button>
-            <button type="button" class="ytm-btn ytm-pip-btn yt-only" id="ytm-pip-btn" title="Toggle mini YouTube video" aria-label="Toggle mini YouTube video">PiP</button>
-            <a class="ytm-btn ytm-link yt-only" id="ytm-open-link" href="https://www.youtube.com/watch?v=${yt.videoId}&t=${start}s" target="_blank" rel="noopener" title="Open in YouTube">↗</a>
-          ` : ''}
         </div>
-        ${hasYt ? `<div class="ytm-mute-hint yt-only" id="ytm-mute-hint" hidden>Browser muted YouTube — click <strong>Unmute</strong> or tap the video once to enable sound.</div>` : ''}
       </div>
     </div>
   `;
@@ -871,11 +672,9 @@ function renderSingleShlokaReader(shloka, isMastered, showIast, pronStyle, chant
         verseNum: 1,
         verseLabel: '',
         trackKey: `${shloka.id}:1`,
-        useYt: false,
         chantStyle,
         isSingle: true,
-        isAllMode: false,
-        state
+        isAllMode: false
       })}
     </article>
   `;
@@ -915,7 +714,6 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
   const p = (dev, iast = '') => formatPronunciation(dev, pronStyle, iast);
   const chantedKeys = new Set((state?.dailyChants?.keys) || []);
   const chantStyle = state?.settings?.chantStyle || 'anushtubh';
-  const useYt = isYtMasterActive(stotra, state);
   const chantedCountBySec = {};
   stotra.sections.forEach(sec => {
     chantedCountBySec[sec.id] = stotra.verses.filter(v =>
@@ -929,8 +727,7 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
       : stotra.verses;
     const posInSec = Math.max(1, secVerses.findIndex(v => v.num === stotraVerseNum) + 1);
     const pct = Math.round((stotraVerseNum / Math.max(1, stotra.verses.length)) * 100);
-    const activeYt = getActiveYtMaster(stotra, state);
-    const nextReciteNum = getNextReciteVerseNum(stotra, stotraVerseNum, useYt ? activeYt : null);
+    const nextReciteNum = getNextReciteVerseNum(stotra, stotraVerseNum);
     const nextReciteVerse = nextReciteNum ? stotra.verses[nextReciteNum - 1] : null;
     const isRecitingNow = getActiveAudioTrackKey() === `${stotra.id}:recite` && isSanskritPlaying();
 
@@ -1002,11 +799,9 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
         verseNum: verse.num,
         verseLabel: vLabel,
         trackKey: `${stotra.id}:recite`,
-        useYt,
         chantStyle,
         isSingle: false,
-        isAllMode: false,
-        state
+        isAllMode: false
       })}
     `;
   }
@@ -1083,11 +878,9 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
         verseNum: verse.num,
         verseLabel: vLabel,
         trackKey: `${stotra.id}:${verse.num}`,
-        useYt,
         chantStyle,
         isSingle: false,
-        isAllMode: false,
-        state
+        isAllMode: false
       })}
     `;
   }
@@ -1164,11 +957,9 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
       verseNum: stotraVerseNum,
       verseLabel: vLabel,
       trackKey: `${stotra.id}:${stotraVerseNum}`,
-      useYt,
       chantStyle,
       isSingle: false,
-      isAllMode: true,
-      state
+      isAllMode: true
     })}
   `;
 }
@@ -1203,36 +994,7 @@ function renderMultiVerseReader(stotra, isMastered, showIast, pronStyle, state) 
   `;
 }
 
-function updateYtStripClock(shloka, rawSec, state = null) {
-  const yt = getActiveYtMaster(shloka, state);
-  if (!yt) return;
-  const sec = Math.max(0, Math.floor(Number(rawSec) || 0));
-  const badge = document.getElementById('ytm-time-badge');
-  if (badge) badge.textContent = `${formatYtTime(sec)} / ${formatYtTime(yt.durationSec)}`;
-  const link = document.getElementById('ytm-open-link');
-  if (link) link.href = `https://www.youtube.com/watch?v=${yt.videoId}&t=${sec}s`;
-}
-
-function playVerseAudio(scopeRoot, shloka, state, { text, verseNum, triggerEl, trackKey, syncContainer, slow = false }) {
-  const yt = getActiveYtMaster(shloka, state);
-  const ytSkips = yt?.skipVerses || [];
-  if (isYtMasterActive(shloka, state) && yt && verseNum && !ytSkips.includes(verseNum)) {
-    const offset = getYtNudgeOffset(shloka, state);
-    const win = getVerseTimeWindow(yt, verseNum);
-    updateYtStripClock(shloka, win.startSec + offset, state);
-    speakYouTubeVerse(yt, verseNum, state.settings.sound, {
-      mountEl: scopeRoot?.querySelector('#yt-master-mount') || document.getElementById('yt-master-mount'),
-      slow,
-      triggerEl,
-      trackKey,
-      syncContainer,
-      offsetSec: offset,
-      fallbackText: text,
-      onTimeTick: (raw) => updateYtStripClock(shloka, raw, state),
-      onStatus: updateYtStatusBadge
-    });
-    return;
-  }
+function playVerseAudio(scopeRoot, shloka, state, { text, triggerEl, trackKey, syncContainer, slow = false }) {
   speakSanskrit(text, state.settings.sound, {
     slow,
     triggerEl,
@@ -1296,42 +1058,6 @@ function bindPanelAudioAndDirectSpeak(root, shloka, state, actions) {
     });
   });
 
-  // Bind YouTube Master Strip controls if present
-  const applyYtNudge = (delta) => {
-    const prev = getYtNudgeOffset(shloka, state);
-    const next = saveYtNudgeOffset(shloka, prev + delta, state);
-    const actualDelta = next - prev;
-    if (actualDelta === 0) return;
-    const activeRaw = nudgeActiveYouTube(actualDelta);
-    const activeYt = getActiveYtMaster(shloka, state);
-    if (activeRaw !== null) {
-      updateYtStripClock(shloka, activeRaw, state);
-    } else if (activeYt) {
-      const win = getVerseTimeWindow(activeYt, stotraVerseNum);
-      updateYtStripClock(shloka, win.startSec + next, state);
-    }
-  };
-  root.querySelector('#ytm-nudge-back')?.addEventListener('click', () => applyYtNudge(-0.5));
-  root.querySelector('#ytm-nudge-fwd')?.addEventListener('click', () => applyYtNudge(0.5));
-  root.querySelector('#ytm-offset-reset')?.addEventListener('click', () => {
-    const cur = getYtNudgeOffset(shloka, state);
-    if (cur !== 0) applyYtNudge(-cur);
-  });
-  root.querySelector('#ytm-unmute-btn')?.addEventListener('click', () => {
-    unmuteYouTubePlayer();
-  });
-  root.querySelector('#ytm-pip-btn')?.addEventListener('click', (e) => {
-    const strip = document.getElementById('yt-master-strip');
-    if (!strip) return;
-    const voicePop = document.getElementById('ytm-voice-popover');
-    const voiceBtn = document.getElementById('shloka-chant-style');
-    if (voicePop && !voicePop.hidden) {
-      voicePop.hidden = true;
-      voiceBtn?.setAttribute('aria-expanded', 'false');
-    }
-    const isOpen = strip.classList.toggle('pip-open');
-    e.currentTarget.classList.toggle('active', isOpen);
-  });
   root.querySelector('#ytm-play-btn')?.addEventListener('click', () => {
     const studyRecite = root.querySelector('#recite-stotra-verse') || document.getElementById('recite-stotra-verse');
     if (studyRecite) {
@@ -1342,13 +1068,6 @@ function bindPanelAudioAndDirectSpeak(root, shloka, state, actions) {
       (root.querySelector('.stotra-all-card [data-recite-toggle]') || document.querySelector('.stotra-all-card [data-recite-toggle]'))?.click();
     }
   });
-  if (isYtMasterActive(shloka, state)) {
-    const mountEl = root.querySelector('#yt-master-mount') || document.getElementById('yt-master-mount');
-    const activeYt = getActiveYtMaster(shloka, state);
-    if (mountEl && activeYt) {
-      prewarmYouTubePlayer(mountEl, activeYt.videoId, { onStatus: updateYtStatusBadge }).catch(() => {});
-    }
-  }
 }
 
 function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
@@ -1501,9 +1220,7 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     const trackTitle = panel.querySelector('.ytm-track-title') || document.querySelector('.ytm-track-title');
     if (trackTitle) trackTitle.textContent = `${shortTitle} · ${vLabel}`;
 
-    const useYtNow = isYtMasterActive(shloka, state);
-    const activeYt = getActiveYtMaster(shloka, state);
-    const nextAfterNum = getNextReciteVerseNum(shloka, stotraVerseNum, useYtNow ? activeYt : null);
+    const nextAfterNum = getNextReciteVerseNum(shloka, stotraVerseNum);
     const nextAfterVerse = nextAfterNum ? shloka.verses[nextAfterNum - 1] : null;
     const upNextBtn = panel.querySelector('#recite-up-next');
     if (upNextBtn) {
@@ -1529,72 +1246,6 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     const stage = panel.querySelector('#recite-stage') || document.getElementById('recite-stage');
     stage?.classList.add('is-reciting');
 
-    const activeYt = getActiveYtMaster(shloka, state);
-    const useYtNow = isYtMasterActive(shloka, state) && Boolean(activeYt);
-
-    if (useYtNow) {
-      if ((activeYt.skipVerses || []).includes(stotraVerseNum)) {
-        const skipTo = getNextReciteVerseNum(shloka, stotraVerseNum, activeYt);
-        if (!skipTo) {
-          cancelContinuousRecite();
-          stage?.classList.remove('is-reciting');
-          return;
-        }
-        updateReciteStageInPlace(skipTo);
-      }
-      const startVerse = shloka.verses[stotraVerseNum - 1];
-      if (!startVerse) return;
-      logVerseChant(startVerse);
-      const offset = getYtNudgeOffset(shloka, state);
-      const win = getVerseTimeWindow(activeYt, stotraVerseNum);
-      updateYtStripClock(shloka, win.startSec + offset, state);
-
-      speakYouTubeVerse(activeYt, stotraVerseNum, state.settings.sound, {
-        mountEl: panel.querySelector('#yt-master-mount') || document.getElementById('yt-master-mount'),
-        slow,
-        continuous: true,
-        triggerEl,
-        trackKey: `${shloka.id}:recite`,
-        syncContainer: panel.querySelector('#active-verse-display'),
-        offsetSec: offset,
-        fallbackText: startVerse.lines.join(' '),
-        onTimeTick: (raw) => updateYtStripClock(shloka, raw, state),
-        onStatus: updateYtStatusBadge,
-        onVerseBoundary: () => {
-          if (myTok !== continuousToken || stotraViewMode !== 'recite') return null;
-          const nextNum = getNextReciteVerseNum(shloka, stotraVerseNum, activeYt);
-          if (!nextNum) return null;
-          const prevWin = getVerseTimeWindow(activeYt, stotraVerseNum);
-          const curOffset = getYtNudgeOffset(shloka, state);
-          const nextRawWin = getVerseTimeWindow(activeYt, nextNum);
-          const maxSec = Number(activeYt.durationSec) || 1650;
-          const nextStart = Math.max(prevWin.startSec + curOffset + 0.1, Math.min(maxSec - 3.2, nextRawWin.startSec + curOffset));
-          const nextEnd = Math.min(maxSec, Math.max(nextStart + 3.2, nextRawWin.endSec + curOffset));
-          const midOffset = Number.isFinite(nextRawWin.midSec) ? (nextRawWin.midSec + curOffset) - nextStart : null;
-          const omitLeadingOm = Array.isArray(activeYt.omitLeadingOmVerses)
-            && activeYt.omitLeadingOmVerses.includes(Number(nextNum));
-
-          updateReciteStageInPlace(nextNum);
-          logVerseChant(shloka.verses[nextNum - 1]);
-          rebindActiveWordSync(panel.querySelector('#active-verse-display'), {
-            startPad: 0,
-            endPad: 0,
-            omitLeadingOm,
-            visualLead: slow ? 0.075 : 0.10,
-            midOffset
-          });
-          return { startSec: nextStart, endSec: nextEnd };
-        },
-        onEnded: () => {
-          if (myTok === continuousToken) {
-            releaseWakeLock();
-            (panel.querySelector('#recite-stage') || document.getElementById('recite-stage'))?.classList.remove('is-reciting');
-          }
-        }
-      });
-      return;
-    }
-
     const curVerse = shloka.verses[stotraVerseNum - 1];
     if (!curVerse) return;
     logVerseChant(curVerse);
@@ -1606,7 +1257,7 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
       isMantra: true,
       onEnded: () => {
         if (myTok !== continuousToken || stotraViewMode !== 'recite') return;
-        const nextNum = getNextReciteVerseNum(shloka, stotraVerseNum, null);
+        const nextNum = getNextReciteVerseNum(shloka, stotraVerseNum);
         if (!nextNum) {
           cancelContinuousRecite();
           (panel.querySelector('#recite-stage') || document.getElementById('recite-stage'))?.classList.remove('is-reciting');
@@ -1826,12 +1477,7 @@ function bindShlokaPronSwitch(scopeEl, container, shloka, state, actions) {
   if (voiceBtn && voicePopover) {
     voiceBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      const stripEl = document.getElementById('yt-master-strip');
       if (voicePopover.hidden) {
-        if (stripEl?.classList.contains('pip-open')) {
-          stripEl.classList.remove('pip-open');
-          stripEl.querySelector('#ytm-pip-btn')?.classList.remove('active');
-        }
         voicePopover.hidden = false;
         voiceBtn.setAttribute('aria-expanded', 'true');
       } else {
@@ -1853,59 +1499,6 @@ function bindShlokaPronSwitch(scopeEl, container, shloka, state, actions) {
         });
         if (voiceLabel) voiceLabel.textContent = shortTxt;
 
-        const stripEl = scopeEl.querySelector('#yt-master-strip') || document.getElementById('yt-master-strip');
-        const srcNameEl = stripEl?.querySelector('#ytm-source-name');
-        const stateBadgeEl = stripEl?.querySelector('#ytm-state-badge');
-        const ytList = getYtMasterList(shloka);
-        if (ytList.length) {
-          if (nextTone.startsWith('yt-master')) {
-            const targetId = nextTone.includes(':') ? nextTone.split(':').slice(1).join(':') : '';
-            const nextYt = ytList.find(m => m.videoId === targetId || m.id === targetId) || ytList[0];
-            stopSanskritAudio();
-            const nextMap = { ...(state.settings.ytMasterByShloka || {}), [shloka.id]: nextYt.videoId };
-            actions.updateSetting('ytMasterByShloka', nextMap, { skipRender: true });
-            actions.updateSetting('shivaVoiceSource', 'yt-master', { skipRender: true });
-            if (stripEl) {
-              stripEl.hidden = false;
-              stripEl.setAttribute('data-audio-source', 'yt-master');
-              stripEl.setAttribute('data-yt-state', 'loading');
-            }
-            if (srcNameEl) srcNameEl.textContent = nextYt.artist;
-            if (stateBadgeEl) stateBadgeEl.textContent = 'Loading…';
-            const isSkipped = Array.isArray(nextYt.skipVerses) && nextYt.skipVerses.includes(stotraVerseNum);
-            const offset = getYtNudgeOffset(shloka, state);
-            const badgeEl = stripEl?.querySelector('#ytm-time-badge') || document.getElementById('ytm-time-badge');
-            const linkEl = stripEl?.querySelector('#ytm-open-link') || document.getElementById('ytm-open-link');
-            if (isSkipped) {
-              if (badgeEl) badgeEl.textContent = 'Offline Chant';
-              if (linkEl) linkEl.href = `https://www.youtube.com/watch?v=${nextYt.videoId}`;
-            } else {
-              const win = getVerseTimeWindow(nextYt, stotraVerseNum);
-              const startSec = Math.max(0, Math.floor(win.startSec + offset));
-              if (badgeEl) badgeEl.textContent = `${formatYtTime(startSec)} / ${formatYtTime(nextYt.durationSec)}`;
-              if (linkEl) linkEl.href = `https://www.youtube.com/watch?v=${nextYt.videoId}&t=${startSec}s`;
-            }
-            syncYtOffsetPill(shloka, state);
-            const mountEl = scopeEl.querySelector('#yt-master-mount') || document.getElementById('yt-master-mount');
-            if (mountEl) {
-              prewarmYouTubePlayer(mountEl, nextYt.videoId, { onStatus: updateYtStatusBadge }).catch(() => {});
-            }
-            playChime('tap', state.settings.sound);
-            return;
-          }
-          const wasYt = (state.settings.shivaVoiceSource || 'yt-master') === 'yt-master';
-          if (wasYt) stopSanskritAudio();
-          actions.updateSetting('shivaVoiceSource', 'offline', { skipRender: true });
-          if (stripEl) {
-            stripEl.hidden = false;
-            stripEl.classList.remove('pip-open');
-            stripEl.querySelector('#ytm-pip-btn')?.classList.remove('active');
-            stripEl.setAttribute('data-audio-source', 'offline');
-            stripEl.setAttribute('data-yt-state', 'offline');
-          }
-          if (srcNameEl) srcNameEl.textContent = 'Indian Scholar Neural TTS';
-          if (stateBadgeEl) stateBadgeEl.textContent = 'Scholar TTS';
-        }
         actions.updateSetting('chantStyle', nextTone, { skipRender: true });
         configureAudioPrefs({ chantStyle: nextTone });
         if (!isSanskritPlaying()) playChime('tap', state.settings.sound);
