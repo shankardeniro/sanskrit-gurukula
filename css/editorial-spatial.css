@@ -1334,11 +1334,13 @@ html[data-ui="editorial"] .zen-nav-left {
 }
 
 html[data-ui="editorial"] .zen-nav-row .section-nav-bar {
+  position: relative;
   margin-bottom: 0;
   flex: 0 1 auto;
   gap: 5px;
 }
 html[data-ui="editorial"] .zen-nav-row .section-picker-wrap {
+  position: static;
   flex: 0 1 auto;
 }
 html[data-ui="editorial"] .zen-nav-row .section-picker-btn {
@@ -1364,6 +1366,7 @@ html[data-ui="editorial"] .zen-nav-row .sec-step-btn {
   width: 28px;
   height: 30px;
   border-radius: 8px;
+  flex-shrink: 0;
 }
 
 html[data-ui="editorial"] .section-popover {

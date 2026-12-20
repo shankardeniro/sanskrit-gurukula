@@ -399,6 +399,7 @@ export function renderSectionPicker({
 
   return `
     <div class="section-nav-bar" id="section-nav-bar">
+      <button class="sec-step-btn" id="prev-section-btn" type="button" title="${prevSection ? `Previous: ${prevSection.title}` : 'First section'}" ${!prevSection ? 'disabled' : ''} ${prevSection ? `data-jump-verse="${prevSection.range[0]}"` : ''} aria-label="Previous section">${ICONS.chevronLeft}</button>
       <div class="section-picker-wrap">
         <button class="section-picker-btn" id="section-picker-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
           <span class="spb-index">${activeSecIdx + 1}/${sections.length}</span>
@@ -426,10 +427,7 @@ export function renderSectionPicker({
           }).join('')}
         </div>
       </div>
-      <div class="section-stepper" role="group" aria-label="Previous or next section">
-        <button class="sec-step-btn" id="prev-section-btn" type="button" title="${prevSection ? `Previous: ${prevSection.title}` : 'First section'}" ${!prevSection ? 'disabled' : ''} ${prevSection ? `data-jump-verse="${prevSection.range[0]}"` : ''} aria-label="Previous section">${ICONS.chevronLeft}</button>
-        <button class="sec-step-btn" id="next-section-btn" type="button" title="${nextSection ? `Next: ${nextSection.title}` : 'Last section'}" ${!nextSection ? 'disabled' : ''} ${nextSection ? `data-jump-verse="${nextSection.range[0]}"` : ''} aria-label="Next section">${ICONS.chevronRight}</button>
-      </div>
+      <button class="sec-step-btn" id="next-section-btn" type="button" title="${nextSection ? `Next: ${nextSection.title}` : 'Last section'}" ${!nextSection ? 'disabled' : ''} ${nextSection ? `data-jump-verse="${nextSection.range[0]}"` : ''} aria-label="Next section">${ICONS.chevronRight}</button>
     </div>
   `;
 }
