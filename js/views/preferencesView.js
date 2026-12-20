@@ -261,16 +261,28 @@ export function renderPreferencesView(container, state, actions) {
           </div>
         </section>
 
-        <section class="card profile-panel" aria-label="Reading and Study Options">
-          <h2 class="panel-heading">Reading &amp; Study Options</h2>
+        <section class="card profile-panel" aria-label="Reading, Accessibility and Study Options">
+          <h2 class="panel-heading">Reading, Accessibility &amp; Study</h2>
           <div class="settings-list">
             <label class="setting-row">
               <div>
-                <div class="sr-title">Show IAST Transliteration Hints</div>
+                <div class="sr-title">Show Transliteration Hints</div>
                 <div class="sr-desc">Turn off as you get confident reading pure Devanagari!</div>
               </div>
               <input type="checkbox" id="set-iast" ${state.settings.showIast ? 'checked' : ''} />
             </label>
+
+            <div class="setting-row setting-col">
+              <div>
+                <div class="sr-title">Transliteration Style</div>
+                <div class="sr-desc">Choose plain phonetic English (Easy English) or academic diacritics (Scholarly IAST) across Shlokas, Words, and Drawer.</div>
+              </div>
+              <div class="pron-style-switch segmented-tabs segmented-sm" id="pref-pron-switch" role="tablist" aria-label="Transliteration display style">
+                <span class="subtab-slider" aria-hidden="true"></span>
+                <button type="button" class="subtab-btn ${(state.settings.pronStyle || 'easy') === 'easy' ? 'active' : ''}" role="tab" aria-selected="${(state.settings.pronStyle || 'easy') === 'easy'}" data-pron-style="easy">Easy English</button>
+                <button type="button" class="subtab-btn ${(state.settings.pronStyle || 'easy') === 'iast' ? 'active' : ''}" role="tab" aria-selected="${(state.settings.pronStyle || 'easy') === 'iast'}" data-pron-style="iast">Scholarly IAST</button>
+              </div>
+            </div>
 
             <label class="setting-row">
               <div>
@@ -403,6 +415,24 @@ export function renderPreferencesView(container, state, actions) {
   });
 
   container.querySelector('#set-iast').addEventListener('change', e => actions.updateSetting('showIast', e.target.checked));
+  const pronBar = container.querySelector('#pref-pron-switch');
+  if (pronBar) {
+    initSegmentedBar(pronBar);
+    pronBar.querySelectorAll('[data-pron-style]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextStyle = btn.dataset.pronStyle;
+        const curStyle = state.settings.pronStyle || 'easy';
+        if (nextStyle === curStyle) return;
+        actions.updateSetting('pronStyle', nextStyle, { skipRender: true });
+        pronBar.querySelectorAll('[data-pron-style]').forEach(b => {
+          const isAct = b.dataset.pronStyle === nextStyle;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        positionSubtabSlider(pronBar, true);
+      });
+    });
+  }
   container.querySelector('#set-sound').addEventListener('change', e => actions.updateSetting('sound', e.target.checked));
   container.querySelector('#set-voice').addEventListener('change', e => actions.updateSetting('voice', e.target.value));
   container.querySelector('#set-chant-style').addEventListener('change', e => actions.updateSetting('chantStyle', e.target.value));

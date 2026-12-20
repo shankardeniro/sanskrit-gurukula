@@ -419,16 +419,6 @@ export function getSelectedShlokaInfo() {
   return { id: shloka.id, title: shortTitle, subtitle: '' };
 }
 
-function renderPronOnlySwitch(pronStyle) {
-  return `
-    <div class="pron-style-switch segmented-tabs segmented-sm" id="shloka-pron-switch" role="tablist" aria-label="Pronunciation display style">
-      <span class="subtab-slider" aria-hidden="true"></span>
-      <button class="subtab-btn ${pronStyle === 'easy' ? 'active' : ''}" role="tab" aria-selected="${pronStyle === 'easy'}" data-pron-style="easy">Easy English</button>
-      <button class="subtab-btn ${pronStyle === 'iast' ? 'active' : ''}" role="tab" aria-selected="${pronStyle === 'iast'}" data-pron-style="iast">Scholarly IAST</button>
-    </div>
-  `;
-}
-
 function renderUnifiedAudioBar(shloka, {
   verseNum = 1,
   verseLabel = '',
@@ -674,7 +664,6 @@ function renderSingleShlokaReader(shloka, isMastered, showIast, pronStyle, chant
           <button class="subtab-btn ${viewMode === 'split' ? 'active' : ''}" role="tab" aria-selected="${viewMode === 'split'}" data-mode="split">Sandhi Split</button>
           <button class="subtab-btn ${viewMode === 'anvaya' ? 'active' : ''}" role="tab" aria-selected="${viewMode === 'anvaya'}" data-mode="anvaya">Prose Order</button>
         </div>
-        ${renderPronOnlySwitch(pronStyle)}
       </div>
 
       <div class="mode-panel" id="shloka-mode-panel">
@@ -776,7 +765,6 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
           })}
         </div>
         <div class="recite-nav-right">
-          ${renderPronOnlySwitch(pronStyle)}
           <button type="button" class="recite-meaning-toggle ${reciteShowMeaning ? 'active' : ''}" id="recite-meaning-toggle" aria-pressed="${reciteShowMeaning}" title="Toggle verse meaning">Meaning</button>
         </div>
       </div>
@@ -849,7 +837,7 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
     const posInSec = Math.max(1, secVerses.findIndex(v => v.num === stotraVerseNum) + 1);
 
     return `
-      <!-- Zen Single-Row Navigator: Chapter Picker + Easy/IAST -->
+      <!-- Zen Single-Row Navigator: Chapter Picker -->
       <div class="zen-nav-row">
         <div class="zen-nav-left">
           ${renderSectionPicker({
@@ -858,7 +846,6 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
             chantedCountBySec
           })}
         </div>
-        ${renderPronOnlySwitch(pronStyle)}
       </div>
 
       <!-- Active Verse Card -->
@@ -935,7 +922,6 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
           chantedCountBySec
         }) : `<span class="all-verses-summary">${stotra.sections.length} ${stotra.sections.length === 1 ? 'Section' : 'Sections'} · ${stotra.verses.length} Verses</span>`}
       </div>
-      ${renderPronOnlySwitch(pronStyle)}
     </div>
     <div class="stotra-full-list" id="stotra-full-list" tabindex="0" aria-label="All ${stotra.verses.length} verses and meanings">
       ${visibleSections.map(sec => {
@@ -1528,19 +1514,6 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
   });
 }
 
-function swapInnerVersePreservingHeight(verseBox, verseInner, buildHtml, dir) {
-  if (!verseInner) return;
-  if (verseBox) verseBox.style.minHeight = `${verseBox.offsetHeight}px`;
-  swapPanelSmoothly(
-    verseInner,
-    buildHtml,
-    () => {
-      if (verseBox) requestAnimationFrame(() => { verseBox.style.minHeight = ''; });
-    },
-    dir
-  );
-}
-
 function bindSingleWordEvents(readerMain, container, shloka, state, actions) {
   readerMain.querySelectorAll('.word-chip-bar [data-word-idx], .word-glossary-grid [data-word-idx]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1652,134 +1625,6 @@ function bindShlokaPronSwitch(scopeEl, container, shloka, state, actions) {
       document.removeEventListener('keydown', onDocKey);
     };
   }
-
-  const pronSwitch = scopeEl.querySelector('#shloka-pron-switch');
-  if (!pronSwitch) return;
-  initSegmentedBar(pronSwitch);
-
-  pronSwitch.querySelectorAll('[data-pron-style]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const nextStyle = btn.dataset.pronStyle;
-      const curStyle = state.settings.pronStyle || 'easy';
-      if (nextStyle === curStyle) return;
-      const dir = nextStyle === 'iast' ? 1 : -1;
-      stopSanskritAudio();
-      playChime('tap', state.settings.sound);
-      actions.updateSetting('pronStyle', nextStyle, { skipRender: true });
-
-      pronSwitch.querySelectorAll('[data-pron-style]').forEach(b => {
-        const isAct = b.dataset.pronStyle === nextStyle;
-        b.classList.toggle('active', isAct);
-        b.setAttribute('aria-selected', String(isAct));
-      });
-      positionSubtabSlider(pronSwitch, true);
-
-      const showIast = state.settings.showIast;
-      if (!shloka.isMultiVerse) {
-        const modePanel = scopeEl.querySelector('#shloka-mode-panel');
-        const verseBox = scopeEl.querySelector('#active-verse-display');
-        const verseInner = scopeEl.querySelector('#active-verse-inner');
-        if (viewMode === 'verse' && verseInner) {
-          swapInnerVersePreservingHeight(
-            verseBox,
-            verseInner,
-            () => renderSyncedVerseHtml(shloka.verseLines, nextStyle, showIast, false),
-            dir
-          );
-        } else if (modePanel) {
-          swapPanelSmoothly(
-            modePanel,
-            () => renderSingleShlokaModeBody(shloka, showIast, nextStyle),
-            () => {
-              modePanel.querySelectorAll('[data-word-idx]').forEach(wBtn => {
-                wBtn.addEventListener('click', () => {
-                  selectedWordIdx = Number(wBtn.dataset.wordIdx);
-                  const w = shloka.words[selectedWordIdx];
-                  speakSanskrit(w.surface, state.settings.sound);
-                  renderShlokaView(container, state, actions);
-                });
-              });
-            },
-            dir
-          );
-        }
-        const wordsSec = scopeEl.querySelector('#single-words-section');
-        if (wordsSec) wordsSec.innerHTML = renderSingleWordDissectorHtml(shloka, showIast, nextStyle);
-        const glossGrid = scopeEl.querySelector('#single-glossary-grid');
-        if (glossGrid) glossGrid.innerHTML = renderSingleGlossaryRowsHtml(shloka, showIast, nextStyle);
-        bindSingleWordEvents(scopeEl, container, shloka, state, actions);
-      } else if (stotraViewMode === 'study' || stotraViewMode === 'recite') {
-        const activeVerse = shloka.verses[stotraVerseNum - 1];
-        if (!activeVerse) return;
-        const verseBox = scopeEl.querySelector('#active-verse-display');
-        const verseInner = scopeEl.querySelector('#active-verse-inner');
-        if (stotraViewMode === 'recite') {
-          if (verseInner) verseInner.innerHTML = renderSyncedVerseHtml(activeVerse.lines, nextStyle, showIast, false);
-          const upNextBtn = scopeEl.querySelector('#recite-up-next');
-          if (upNextBtn) {
-            const nextNum = Number(upNextBtn.dataset.nextVerse) || 0;
-            const nextV = nextNum ? shloka.verses[nextNum - 1] : null;
-            upNextBtn.innerHTML = formatUpNextHtml(shloka, nextV, showIast, nextStyle);
-          }
-          if (isSanskritPlaying() && isYtMasterActive(shloka, state)) {
-            const activeYt = getActiveYtMaster(shloka, state);
-            const omitLeadingOm = Array.isArray(activeYt?.omitLeadingOmVerses)
-              && activeYt.omitLeadingOmVerses.includes(Number(activeVerse.num));
-            rebindActiveWordSync(verseBox, { startPad: 0, endPad: 0, omitLeadingOm, visualLead: 0.10 });
-          }
-        } else {
-          swapInnerVersePreservingHeight(
-            verseBox,
-            verseInner,
-            () => renderSyncedVerseHtml(activeVerse.lines, nextStyle, showIast, false),
-            dir
-          );
-          const glossGrid = scopeEl.querySelector('#stotra-glossary-grid');
-          if (glossGrid) {
-            glossGrid.innerHTML = renderMultiVerseGlossaryHtml(activeVerse, showIast, nextStyle);
-            glossGrid.querySelectorAll('[data-speak-direct]').forEach(gBtn => {
-              gBtn.addEventListener('click', () => {
-                speakSanskrit(gBtn.dataset.speakDirect, state.settings.sound);
-              });
-            });
-          }
-        }
-      } else {
-        const p = (dev, iast = '') => formatPronunciation(dev, nextStyle, iast);
-        const listEl = scopeEl.querySelector('#stotra-full-list');
-        let anchorCard = null;
-        let anchorPrevTop = 0;
-        if (listEl) {
-          const listTop = listEl.getBoundingClientRect().top;
-          anchorCard = [...listEl.querySelectorAll('.stotra-all-card')]
-            .find(c => c.getBoundingClientRect().bottom > listTop + 8) || null;
-          if (anchorCard) {
-            anchorPrevTop = anchorCard.getBoundingClientRect().top - listTop;
-          }
-        }
-        scopeEl.querySelectorAll('.stotra-all-card').forEach(card => {
-          const vNum = Number(card.dataset.verseNum);
-          const v = shloka.verses.find(x => x.num === vNum);
-          if (!v) return;
-          const linesEl = card.querySelector('.sac-verse-lines');
-          if (linesEl) linesEl.innerHTML = renderSyncedVerseHtml(v.lines, nextStyle, showIast, true);
-          const wordsEl = card.querySelector('.sac-words-inline');
-          if (wordsEl) {
-            wordsEl.innerHTML = v.words.map(w => {
-              const pron = p(w.surface, w.iast);
-              return `<span class="sac-word-chip">${showIast ? `<strong>${pron}</strong> <span class="devanagari-inline sac-w-dev">${w.surface}</span>` : `<strong class="devanagari-inline">${w.surface}</strong>`}: ${w.meaning}</span>`;
-            }).join('');
-          }
-        });
-        if (listEl && anchorCard) {
-          const listTop = listEl.getBoundingClientRect().top;
-          const anchorNextTop = anchorCard.getBoundingClientRect().top - listTop;
-          listEl.scrollTop += (anchorNextTop - anchorPrevTop);
-          saveStotraScrollPos(shloka.id, listEl.scrollTop);
-        }
-      }
-    });
-  });
 }
 
 function bindShlokaReaderEvents(readerMain, container, shloka, isMastered, state, actions) {

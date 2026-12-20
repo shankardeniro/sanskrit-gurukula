@@ -116,11 +116,6 @@ export function renderWordsView(container, state, actions) {
         <h1 class="view-title">Words, Meaning &amp; Usage</h1>
         <p class="view-sub">Explore essential everyday, philosophical, and classical Sanskrit words with roots, real sentences, and authentic Indian pronunciation.</p>
       </div>
-      <div class="pron-style-switch segmented-tabs segmented-sm" id="words-pron-switch" role="tablist" aria-label="Pronunciation display style">
-        <span class="subtab-slider" aria-hidden="true"></span>
-        <button class="subtab-btn ${pronStyle === 'easy' ? 'active' : ''}" role="tab" aria-selected="${pronStyle === 'easy'}" data-pron-style="easy" title="Simple phonetic English spelling">Easy English</button>
-        <button class="subtab-btn ${pronStyle === 'iast' ? 'active' : ''}" role="tab" aria-selected="${pronStyle === 'iast'}" data-pron-style="iast" title="Academic IAST diacritics">Scholarly IAST</button>
-      </div>
     </section>
 
     <section class="words-toolbar" id="words-toolbar" aria-label="Filter Sanskrit words">
@@ -187,8 +182,6 @@ function bindWordsEvents(container, state, actions) {
   const showIast = state.settings.showIast;
   const mount = container.querySelector('#words-results-mount');
   const countBadge = container.querySelector('#words-count-badge');
-  const pronSwitch = container.querySelector('#words-pron-switch');
-  if (pronSwitch) initSegmentedBar(pronSwitch);
   const catBar = container.querySelector('#words-cat-bar');
   if (catBar) initSegmentedBar(catBar);
 
@@ -212,24 +205,6 @@ function bindWordsEvents(container, state, actions) {
   };
 
   if (mount) bindCardAudioEvents(mount, container, state, actions);
-
-  container.querySelectorAll('[data-pron-style]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const nextStyle = btn.dataset.pronStyle;
-      const curStyle = state.settings.pronStyle || 'easy';
-      if (nextStyle === curStyle) return;
-      const dir = nextStyle === 'iast' ? 1 : -1;
-      playChime('tap', state.settings.sound);
-      actions.updateSetting('pronStyle', nextStyle, { skipRender: true });
-      container.querySelectorAll('[data-pron-style]').forEach(b => {
-        const isAct = b.dataset.pronStyle === nextStyle;
-        b.classList.toggle('active', isAct);
-        b.setAttribute('aria-selected', String(isAct));
-      });
-      positionSubtabSlider(pronSwitch, true);
-      refreshResults(true, dir);
-    });
-  });
 
   container.querySelectorAll('[data-word-cat]').forEach(btn => {
     btn.addEventListener('click', () => {

@@ -1429,9 +1429,12 @@ html[data-ui="editorial"] .vp-trigger {
   cursor: pointer;
   white-space: nowrap;
 }
-html[data-ui="editorial"] #shloka-pron-switch.segmented-sm .subtab-btn {
-  padding: 5px 9px;
-  font-size: 0.74rem;
+html[data-ui="editorial"] #pref-pron-switch {
+  align-self: flex-start;
+}
+html[data-ui="editorial"] #pref-pron-switch.segmented-sm .subtab-btn {
+  padding: 6px 12px;
+  font-size: 0.78rem;
 }
 html[data-ui="editorial"] .vp-trigger:hover {
   background: var(--bg-soft);
