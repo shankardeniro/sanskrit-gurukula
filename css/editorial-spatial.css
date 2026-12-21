@@ -2082,8 +2082,27 @@ html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary:hover {
   transform: scale(1.04);
 }
 html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary.is-speaking {
-  background: #3AA06F;
-  box-shadow: 0 4px 14px rgba(58, 160, 111, 0.40);
+  background: #2E9B68 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(46, 155, 104, 0.45);
+}
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary.is-speaking:hover {
+  background: #36AE76 !important;
+  color: #FFFFFF !important;
+}
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary.is-paused,
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary.is-speaking.is-paused {
+  background: #CF5729 !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  box-shadow: 0 4px 14px rgba(207, 87, 41, 0.42);
+}
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary.is-paused:hover,
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary.is-speaking.is-paused:hover {
+  background: #DC6132 !important;
+  color: #FFFFFF !important;
 }
 html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-slow {
   width: auto;
@@ -2100,6 +2119,18 @@ html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-slow {
 }
 html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-slow.is-speaking .rd-slow-txt {
   display: none;
+}
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-slow.is-speaking {
+  background: #2E9B68 !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+}
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-slow.is-paused,
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-slow.is-speaking.is-paused {
+  background: rgba(217, 160, 68, 0.28) !important;
+  border-color: rgba(242, 198, 114, 0.65) !important;
+  color: #FFF7E6 !important;
+  opacity: 1 !important;
 }
 html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-icon-only {
   width: 28px;
@@ -2137,8 +2168,10 @@ html[data-ui="editorial"] .ytm-play-btn:hover {
   transform: scale(1.04);
 }
 html[data-ui="editorial"] .ytm-play-btn.is-playing {
-  background: #3AA06F;
-  box-shadow: 0 4px 14px rgba(58, 160, 111, 0.40);
+  background: #2E9B68 !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 4px 14px rgba(46, 155, 104, 0.45);
 }
 
 html[data-ui="editorial"] .ytm-vsep {
