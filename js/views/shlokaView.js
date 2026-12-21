@@ -654,12 +654,9 @@ function renderSingleShlokaReader(shloka, isMastered, showIast, pronStyle, chant
   return `
     <article class="card shloka-card">
       <div class="shloka-card-header">
-        <div>
+        <div class="shloka-title-block">
           <div class="shloka-source-tag">${shloka.source} · ${shloka.meter}</div>
           <h2 class="shloka-title">${shloka.title}</h2>
-        </div>
-        <div class="shloka-header-actions">
-          ${renderMasterShlokaBtn(isMastered, shloka.xpReward)}
         </div>
       </div>
 
@@ -1014,7 +1011,6 @@ function renderMultiVerseReader(stotra, isMastered, showIast, pronStyle, state) 
             <div class="shloka-source-tag">${stotra.source}</div>
             <h2 class="shloka-title">${stotra.title} <span class="devanagari-inline stotra-title-dev">(${stotra.sanskritTitle})</span></h2>
           </div>
-          ${renderMasterShlokaBtn(isMastered, stotra.xpReward)}
         </div>
         <div class="shloka-header-actions">
           <div class="subtab-bar segmented-tabs segmented-sm" id="stotra-subtab-bar" role="tablist">
@@ -1766,7 +1762,13 @@ function bindShlokaPronSwitch(scopeEl, container, shloka, state, actions) {
 function bindShlokaReaderEvents(readerMain, container, shloka, isMastered, state, actions) {
   detachPopoverListeners();
 
-  readerMain.querySelector('#master-shloka-btn')?.addEventListener('click', () => {
+  const topbarSlot = document.getElementById('ed-topbar-shloka-slot');
+  if (topbarSlot) {
+    topbarSlot.innerHTML = renderMasterShlokaBtn(isMastered, shloka.xpReward);
+    topbarSlot.hidden = false;
+  }
+  const masterBtn = topbarSlot?.querySelector('#master-shloka-btn') || readerMain.querySelector('#master-shloka-btn');
+  masterBtn?.addEventListener('click', () => {
     if (!isMastered) {
       playChime('complete', state.settings.sound);
       actions.masterShloka(shloka.id, shloka.xpReward);

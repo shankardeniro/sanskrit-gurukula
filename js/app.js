@@ -1005,6 +1005,11 @@ function updateEditorialTopbar() {
     }
     crumbEl.innerHTML = `<span>${meta.label}</span><span class="ed-crumb-sep">/</span><strong>${sub}</strong>`;
   }
+  const shlokaSlot = document.getElementById('ed-topbar-shloka-slot');
+  if (shlokaSlot && currentView !== 'shlokas') {
+    shlokaSlot.innerHTML = '';
+    shlokaSlot.hidden = true;
+  }
   const themeBtn = document.getElementById('ed-theme-btn');
   if (themeBtn) {
     const isDarkSurface = Boolean(state.settings.darkMode || state.settings.theme === 'tamrapatra');
