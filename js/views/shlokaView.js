@@ -1561,6 +1561,8 @@ function bindShlokaPronSwitch(scopeEl, container, shloka, state, actions) {
     voiceBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (voicePopover.hidden) {
+        const alignLeft = voiceBtn.getBoundingClientRect().right < 300;
+        voicePopover.classList.toggle('align-left', alignLeft);
         voicePopover.hidden = false;
         voiceBtn.setAttribute('aria-expanded', 'true');
       } else {
