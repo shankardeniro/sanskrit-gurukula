@@ -2055,7 +2055,7 @@ html[data-ui="editorial"] .ytm-bar-left {
   min-width: 210px;
   max-width: 100%;
   flex: 1 1 220px;
-  overflow: hidden;
+  overflow: visible;
 }
 
 html[data-ui="editorial"] .ytm-bar-left .recite-dock.recite-dock-icons {
@@ -2080,6 +2080,15 @@ html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary:hover {
   background: #DC6132;
   filter: none;
   transform: scale(1.04);
+}
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-btn:focus:not(:focus-visible),
+html[data-ui="editorial"] .ytm-play-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-btn:focus-visible,
+html[data-ui="editorial"] .ytm-play-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.78);
+  outline-offset: 2px;
 }
 html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary.is-speaking {
   background: #2E9B68 !important;
@@ -2183,6 +2192,7 @@ html[data-ui="editorial"] .ytm-vsep {
 
 html[data-ui="editorial"] .ytm-meta-stack {
   min-width: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 1px;

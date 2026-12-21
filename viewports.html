@@ -616,9 +616,10 @@
         return Math.max(0.42, s);
       }
 
-      function frameUrl() {
-        if (!studio.route) return './index.html';
-        return studio.route.startsWith('#') ? `./index.html${studio.route}` : `./index.html#${studio.route}`;
+      function frameUrl(bustCache = false) {
+        const base = bustCache ? `./index.html?r=${Date.now()}` : './index.html';
+        if (!studio.route) return base;
+        return studio.route.startsWith('#') ? `${base}${studio.route}` : `${base}#${studio.route}`;
       }
 
       function syncToolbar() {
@@ -865,12 +866,9 @@
       });
 
       reloadBtn.addEventListener('click', () => {
+        const nextUrl = frameUrl(true);
         gridEl.querySelectorAll('iframe').forEach(frame => {
-          try {
-            frame.contentWindow?.location.reload();
-          } catch {
-            frame.src = frameUrl();
-          }
+          frame.src = nextUrl;
         });
       });
 
