@@ -518,6 +518,8 @@ html[data-ui="editorial"] .ts-nav-btn.active .ts-icon {
 }
 
 html[data-ui="editorial"] .ts-footer {
+  display: flex;
+  flex-direction: column;
   padding-top: 12px;
   border-top: 1px solid var(--border);
   gap: 8px;
@@ -531,10 +533,34 @@ html[data-ui="editorial"] .ts-rank-box {
 }
 
 html[data-ui="editorial"] .ts-hud-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+  display: none;
+  flex-wrap: nowrap;
+  gap: 6px;
   align-items: center;
+  width: 100%;
+}
+html[data-ui="editorial"] .ts-hud-row .hud-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+html[data-ui="editorial"] .ts-hud-row .hud-pill .ui-ico {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
 }
 
 /* Main Workspace Column */
@@ -2767,8 +2793,12 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
     display: inline-grid;
   }
   html[data-ui="editorial"] #rail-collapse-btn,
-  html[data-ui="editorial"] .ed-topbar-sep {
+  html[data-ui="editorial"] .ed-topbar-sep,
+  html[data-ui="editorial"] .ed-topbar-hud {
     display: none;
+  }
+  html[data-ui="editorial"] .ts-hud-row {
+    display: flex;
   }
   html[data-ui="editorial"] {
     --dock-clearance: calc(132px + env(safe-area-inset-bottom, 0px));

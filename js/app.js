@@ -737,7 +737,7 @@ function renderHeaderHud() {
   if (edHud) {
     edHud.innerHTML = `
       <span class="hud-pill hud-streak" title="Current Study Streak (${state.dailyCheckInDate === todayKey() ? 'Logged in today' : 'Chant a shloka to log in today'})">${ICONS.flame} ${state.streak}d</span>
-      <span class="hud-pill hud-time ${isSanskritPlaying() ? 'is-counting' : ''}" id="ts-time-pill" title="Chanting &amp; listening time today (+5 XP/min)">${ICONS.clock} ${studyShort}</span>
+      <span class="hud-pill hud-time ${isSanskritPlaying() ? 'is-counting' : ''}" id="ts-time-pill" data-study-time-pill title="Chanting &amp; listening time today (+5 XP/min)">${ICONS.clock} ${studyShort}</span>
       <span class="hud-pill hud-xp" title="Total Experience Points (${state.dailyXp}/${state.dailyGoal} XP today)">${ICONS.spark} ${state.xp} XP</span>
     `;
   }
@@ -747,6 +747,11 @@ function renderHeaderHud() {
   if (tsHud) {
     const isPopOpen = Boolean(sidebarPopoverEl && !sidebarPopoverEl.hidden);
     tsHud.innerHTML = `
+      <div class="ts-hud-row" id="ts-menu-hud" aria-label="Study telemetry">
+        <span class="hud-pill hud-streak" title="Current Study Streak (${state.dailyCheckInDate === todayKey() ? 'Logged in today' : 'Chant a shloka to log in today'})">${ICONS.flame} ${state.streak}d</span>
+        <span class="hud-pill hud-time ${isSanskritPlaying() ? 'is-counting' : ''}" data-study-time-pill title="Chanting &amp; listening time today (+5 XP/min)">${ICONS.clock} ${studyShort}</span>
+        <span class="hud-pill hud-xp" title="Total Experience Points (${state.dailyXp}/${state.dailyGoal} XP today)">${ICONS.spark} ${state.xp} XP</span>
+      </div>
       <button type="button" class="ts-rank-box ts-player-btn" id="sidebar-player-btn" aria-haspopup="dialog" aria-expanded="${isPopOpen}" aria-label="${escapeHtml(activeProfile.name)} — Switch Learner" data-tip-title="${escapeHtml(activeProfile.name)}" data-tip-desc="LVL ${rank.level} · ${escapeHtml(rank.iast)} · Switch learner">
         <span class="ts-player-top">
           <span class="learner-avatar learner-avatar-sm" style="--avatar-bg:${activeProfile.color}">${getInitials(activeProfile.name)}</span>
@@ -786,11 +791,10 @@ function startStudyTimer() {
       hudTime.innerHTML = `${ICONS.clock} ${label}`;
       hudTime.classList.toggle('is-counting', playing);
     }
-    const tsTime = document.getElementById('ts-time-pill');
-    if (tsTime) {
-      tsTime.innerHTML = `${ICONS.clock} ${label}`;
-      tsTime.classList.toggle('is-counting', playing);
-    }
+    document.querySelectorAll('[data-study-time-pill]').forEach((el) => {
+      el.innerHTML = `${ICONS.clock} ${label}`;
+      el.classList.toggle('is-counting', playing);
+    });
   };
 
   // Sync indicator and persist immediately whenever playback starts, pauses, or stops
