@@ -3774,7 +3774,7 @@ html[data-ui="editorial"] .ts-nav-sep {
   height: 100%;
   border-radius: 999px;
   background: var(--accent);
-  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 480ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .recite-stage-meta {
@@ -3844,12 +3844,108 @@ html[data-ui="editorial"] #active-verse-display.recite-verse-card .verse-dev-sup
   font-size: clamp(1.22rem, 2.3vw, 1.54rem);
   line-height: 1.72;
 }
+.recite-verse-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.recite-ghost-out {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity, filter;
+}
+.recite-ghost-out.dir-next {
+  animation: reciteGlideOutUp 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.recite-ghost-out.dir-prev {
+  animation: reciteGlideOutDown 440ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes reciteGlideOutUp {
+  0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-36px) scale(0.96); filter: blur(3px); }
+}
+@keyframes reciteGlideOutDown {
+  0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: translateY(36px) scale(0.96); filter: blur(3px); }
+}
+@keyframes reciteGlideInUp {
+  0% { opacity: 0; transform: translateY(38px) scale(0.975); filter: blur(2.5px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes reciteGlideInDown {
+  0% { opacity: 0; transform: translateY(-38px) scale(0.975); filter: blur(2.5px); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+#active-verse-inner.recite-enter-next {
+  animation: reciteGlideInUp 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+#active-verse-inner.recite-enter-prev {
+  animation: reciteGlideInDown 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity, filter;
+}
+@keyframes reciteCardGlow {
+  0% { border-color: color-mix(in srgb, var(--accent) 55%, var(--border)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent), var(--ed-shadow-sm), inset 0 1px 0 var(--ed-glass-border); }
+  100% { border-color: var(--border); box-shadow: var(--ed-shadow-sm), inset 0 1px 0 var(--ed-glass-border); }
+}
+html[data-ui="editorial"] #active-verse-display.recite-verse-card.is-advancing {
+  animation: reciteCardGlow 650ms ease-out;
+}
+@keyframes reciteNumPop {
+  0% { transform: scale(0.72); opacity: 0.45; }
+  60% { transform: scale(1.16); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.recite-num-pop {
+  display: inline-block;
+  animation: reciteNumPop 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes reciteMetaSwap {
+  0% { opacity: 0; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.recite-meta-swap {
+  animation: reciteMetaSwap 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
 @keyframes reciteSwapIn {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
 .recite-swap-in {
   animation: reciteSwapIn 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  @keyframes reciteFadeOnlyOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+  @keyframes reciteFadeOnlyIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .recite-ghost-out.dir-next,
+  .recite-ghost-out.dir-prev {
+    animation: reciteFadeOnlyOut 180ms ease forwards;
+  }
+  #active-verse-inner.recite-enter-next,
+  #active-verse-inner.recite-enter-prev {
+    animation: reciteFadeOnlyIn 180ms ease;
+  }
+  html[data-ui="editorial"] #active-verse-display.recite-verse-card.is-advancing,
+  .recite-num-pop,
+  .recite-meta-swap {
+    animation: none;
+  }
 }
 
 .recite-meaning-box {
