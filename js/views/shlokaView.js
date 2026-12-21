@@ -733,6 +733,46 @@ function formatUpNextHtml(stotra, nextVerse, showIast, pronStyle) {
   return `<span class="run-label">Up Next · Verse ${nLabel}</span><span class="run-line ${showIast ? '' : 'devanagari-inline'}">${lineText}</span>`;
 }
 
+function getNextFiveVerses(stotra, currentNum) {
+  const total = stotra.verses.length;
+  const nextStart = total <= 5 ? 1 : Math.min(currentNum + 1, Math.max(1, total - 4));
+  return stotra.verses.filter(v => v.num >= nextStart && v.num <= Math.min(total, nextStart + 4));
+}
+
+function renderVerseBtnHtml(stotra, v, currentNum, chantedKeys) {
+  const isChantedToday = chantedKeys.has(`${stotra.id}:${v.num}`);
+  const alt = v.label && String(v.label) !== String(v.num) ? ` (${v.label})` : '';
+  return `<button class="vnum-btn ${v.num === currentNum ? 'active' : ''} ${isChantedToday ? 'chanted-today' : ''}" data-jump-verse="${v.num}" title="Verse ${v.num}${alt}${isChantedToday ? ' · Chanted today' : ''}">${v.num}</button>`;
+}
+
+function renderVersePickerPopoverHtml(stotra, currentNum, chantedKeys) {
+  const total = stotra.verses.length;
+  const nextFive = getNextFiveVerses(stotra, currentNum);
+  const showSeeAll = total > nextFive.length;
+  return `
+    <div class="verse-picker-popover" id="verse-picker-popover" role="dialog" aria-label="Select verse number" hidden>
+      <div class="vp-quick-row" id="vp-quick-row">
+        <div class="vp-quick-nums" id="vp-quick-nums" aria-label="Next ${nextFive.length} verses">
+          ${nextFive.map(v => renderVerseBtnHtml(stotra, v, currentNum, chantedKeys)).join('')}
+        </div>
+        ${showSeeAll ? `<button type="button" class="vp-see-all-btn" id="vp-see-all-btn" aria-expanded="false" aria-controls="vp-all-panel">See all ↑</button>` : ''}
+      </div>
+      ${showSeeAll ? `
+        <div class="vp-all-panel" id="vp-all-panel" hidden>
+          <div class="vp-pop-head">
+            <span class="vp-pop-title">All Verses</span>
+            <span class="vp-pop-count">${total} verses</span>
+            <button type="button" class="vp-collapse-btn" id="vp-collapse-btn">Less ↓</button>
+          </div>
+          <div class="verse-num-strip" aria-label="Select verse number">
+            ${stotra.verses.map(v => renderVerseBtnHtml(stotra, v, currentNum, chantedKeys)).join('')}
+          </div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
 function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
   if (stotraVerseNum < 1 || stotraVerseNum > stotra.verses.length) stotraVerseNum = 1;
   const verse = stotra.verses[stotraVerseNum - 1];
@@ -793,19 +833,7 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
               <span class="vp-num">${stotraVerseNum}</span>
             </button>
             <button type="button" class="vp-step-btn" id="zen-next-verse" ${!nextVerse ? 'disabled' : ''} aria-label="Next verse" title="Next verse (→)">›</button>
-            <div class="verse-picker-popover" id="verse-picker-popover" role="dialog" aria-label="Select verse number" hidden>
-              <div class="vp-pop-head">
-                <span class="vp-pop-title">All Verses</span>
-                <span class="vp-pop-count">${stotra.verses.length} verses</span>
-              </div>
-              <div class="verse-num-strip" aria-label="Select verse number">
-                ${stotra.verses.map(v => {
-                  const isChantedToday = chantedKeys.has(`${stotra.id}:${v.num}`);
-                  const alt = v.label && String(v.label) !== String(v.num) ? ` (${v.label})` : '';
-                  return `<button class="vnum-btn ${v.num === stotraVerseNum ? 'active' : ''} ${isChantedToday ? 'chanted-today' : ''}" data-jump-verse="${v.num}" title="Verse ${v.num}${alt}${isChantedToday ? ' · Chanted today' : ''}">${v.num}</button>`;
-                }).join('')}
-              </div>
-            </div>
+            ${renderVersePickerPopoverHtml(stotra, stotraVerseNum, chantedKeys)}
           </div>
         </div>
 
@@ -856,19 +884,7 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
             <button type="button" class="vp-trigger" id="verse-picker-btn" aria-expanded="false" aria-haspopup="dialog" aria-label="Verse ${stotraVerseNum} of ${stotra.verses.length} — jump to any verse" title="Jump to any verse">
               <span class="vp-num">${stotraVerseNum}</span>
             </button>
-            <div class="verse-picker-popover" id="verse-picker-popover" role="dialog" aria-label="Select verse number" hidden>
-              <div class="vp-pop-head">
-                <span class="vp-pop-title">All Verses</span>
-                <span class="vp-pop-count">${stotra.verses.length} verses</span>
-              </div>
-              <div class="verse-num-strip" aria-label="Select verse number">
-                ${stotra.verses.map(v => {
-                  const isChantedToday = chantedKeys.has(`${stotra.id}:${v.num}`);
-                  const alt = v.label && String(v.label) !== String(v.num) ? ` (${v.label})` : '';
-                  return `<button class="vnum-btn ${v.num === stotraVerseNum ? 'active' : ''} ${isChantedToday ? 'chanted-today' : ''}" data-jump-verse="${v.num}" title="Verse ${v.num}${alt}${isChantedToday ? ' · Chanted today' : ''}">${v.num}</button>`;
-                }).join('')}
-              </div>
-            </div>
+            ${renderVersePickerPopoverHtml(stotra, stotraVerseNum, chantedKeys)}
           </div>
         </div>
 
@@ -1128,9 +1144,23 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     popover.hidden = true;
     pickerBtn.setAttribute('aria-expanded', 'false');
   };
+  const setVersePopoverExpanded = (expanded) => {
+    if (!vPopover) return;
+    const quickRow = vPopover.querySelector('#vp-quick-row');
+    const allPanel = vPopover.querySelector('#vp-all-panel');
+    const seeAllBtn = vPopover.querySelector('#vp-see-all-btn');
+    vPopover.classList.toggle('is-expanded', expanded);
+    if (quickRow) quickRow.hidden = expanded;
+    if (allPanel) allPanel.hidden = !expanded;
+    if (seeAllBtn) seeAllBtn.setAttribute('aria-expanded', String(expanded));
+    if (expanded) {
+      allPanel?.querySelector('.vnum-btn.active')?.scrollIntoView({ block: 'nearest' });
+    }
+  };
   const closeVersePopover = () => {
     if (!vPopover || !vPickerBtn) return;
     vPopover.classList.remove('open');
+    setVersePopoverExpanded(false);
     vPopover.hidden = true;
     vPickerBtn.setAttribute('aria-expanded', 'false');
     panel.querySelector('#active-verse-display')?.classList.remove('has-open-popover');
@@ -1156,14 +1186,22 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
       e.stopPropagation();
       if (vPopover.hidden) {
         closeSectionPopover();
+        setVersePopoverExpanded(false);
         vPopover.hidden = false;
         requestAnimationFrame(() => vPopover.classList.add('open'));
         vPickerBtn.setAttribute('aria-expanded', 'true');
         panel.querySelector('#active-verse-display')?.classList.add('has-open-popover');
-        vPopover.querySelector('.vnum-btn.active')?.scrollIntoView({ block: 'nearest' });
       } else {
         closeVersePopover();
       }
+    });
+    vPopover.querySelector('#vp-see-all-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setVersePopoverExpanded(true);
+    });
+    vPopover.querySelector('#vp-collapse-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setVersePopoverExpanded(false);
     });
   }
 
@@ -1247,7 +1285,28 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
       if (numEl) numEl.textContent = String(stotraVerseNum);
       vBtn.setAttribute('aria-label', `Verse ${stotraVerseNum} of ${total} — jump to any verse`);
     }
-    panel.querySelectorAll('#verse-picker-popover .vnum-btn').forEach(b => {
+    const chantedKeysNow = new Set((state?.dailyChants?.keys) || []);
+    const quickNums = panel.querySelector('#vp-quick-nums');
+    if (quickNums) {
+      const nextFive = getNextFiveVerses(shloka, stotraVerseNum);
+      quickNums.innerHTML = nextFive.map(v => renderVerseBtnHtml(shloka, v, stotraVerseNum, chantedKeysNow)).join('');
+      quickNums.querySelectorAll('[data-jump-verse]').forEach(b => {
+        b.addEventListener('click', () => {
+          const target = Number(b.dataset.jumpVerse);
+          if (!target) return;
+          const wasPlaying = stotraViewMode === 'recite' && isSanskritPlaying();
+          cancelContinuousRecite();
+          stopSanskritAudio();
+          stotraVerseNum = target;
+          playChime('tap', state.settings.sound);
+          renderShlokaView(container, state, actions);
+          if (wasPlaying && stotraViewMode === 'recite') {
+            container.querySelector('#recite-stotra-verse')?.click();
+          }
+        });
+      });
+    }
+    panel.querySelectorAll('#vp-all-panel .vnum-btn').forEach(b => {
       b.classList.toggle('active', Number(b.dataset.jumpVerse) === stotraVerseNum);
     });
     const prevBtn = panel.querySelector('#zen-prev-verse');

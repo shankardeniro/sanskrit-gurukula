@@ -1420,10 +1420,73 @@ html[data-ui="editorial"] .verse-corner-picker .vp-step-btn {
   font-size: 0.96rem;
 }
 html[data-ui="editorial"] .verse-corner-picker .verse-picker-popover {
+  top: auto;
+  bottom: calc(100% + 8px);
   left: auto;
   right: 0;
-  top: calc(100% + 8px);
-  width: min(340px, calc(100vw - 48px));
+  width: auto;
+  max-width: min(340px, calc(100vw - 40px));
+  max-height: none;
+  padding: 6px 7px;
+  overflow: visible;
+  transform: translateY(4px);
+}
+html[data-ui="editorial"] .verse-corner-picker .verse-picker-popover.open {
+  transform: translateY(0);
+}
+html[data-ui="editorial"] .verse-corner-picker .verse-picker-popover.is-expanded {
+  width: min(340px, calc(100vw - 40px));
+  max-height: min(58vh, 380px);
+  padding: 12px;
+  overflow-y: auto;
+}
+html[data-ui="editorial"] .vp-quick-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html[data-ui="editorial"] .vp-quick-row[hidden],
+html[data-ui="editorial"] .vp-all-panel[hidden] {
+  display: none !important;
+}
+html[data-ui="editorial"] .vp-quick-nums {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+html[data-ui="editorial"] .verse-corner-picker .vp-quick-nums .vnum-btn {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 6px;
+  font-size: 0.75rem;
+}
+html[data-ui="editorial"] .vp-see-all-btn,
+html[data-ui="editorial"] .vp-collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--accent);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+html[data-ui="editorial"] .vp-see-all-btn:hover,
+html[data-ui="editorial"] .vp-collapse-btn:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-soft));
+}
+html[data-ui="editorial"] .vp-collapse-btn {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 0.69rem;
 }
 
 html[data-ui="editorial"] .vp-step-btn {
@@ -1565,7 +1628,10 @@ html[data-ui="editorial"] #active-verse-display.verse-display {
   margin: 12px 0 10px;
 }
 html[data-ui="editorial"] #active-verse-display.verse-display.has-open-popover {
-  z-index: 40;
+  z-index: 44;
+}
+html[data-ui="editorial"] #active-verse-display.has-open-popover .verse-corner-picker {
+  z-index: 54;
 }
 html[data-ui="editorial"] #active-verse-display .verse-display-inner {
   width: 100%;
