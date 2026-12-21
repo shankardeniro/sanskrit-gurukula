@@ -14,37 +14,64 @@ export function formatMasterTime(sec) {
   return h > 0 ? `${h}:${mm}:${rr}` : `${mm}:${rr}`;
 }
 
-function interpolateAnchor(anchors, num) {
-  if (!Array.isArray(anchors) || !anchors.length) return 0;
-  const sorted = anchors;
-  if (num <= sorted[0][0]) return Number(sorted[0][1]) || 0;
-  for (let i = 0; i < sorted.length; i++) {
-    if (sorted[i][0] === num) return Number(sorted[i][1]) || 0;
-    if (i < sorted.length - 1 && num > sorted[i][0] && num < sorted[i + 1][0]) {
-      const [n0, t0] = sorted[i];
-      const [n1, t1] = sorted[i + 1];
-      const frac = (num - n0) / Math.max(1e-6, n1 - n0);
-      return Number(t0) + frac * (Number(t1) - Number(t0));
-    }
-  }
-  return Number(sorted[sorted.length - 1][1]) || 0;
-}
-
 export function getMasterVerseWindow(config, verseNum) {
+  const rawAnchors = Array.isArray(config?.anchors) ? config.anchors : [];
   const maxSec = Number(config?.durationSec) || 391;
-  const num = Math.max(1, Number(verseNum) || 1);
-  const anchors = Array.isArray(config?.anchors) ? config.anchors : [];
-  const startSec = Math.max(0, Math.min(maxSec - 1.0, interpolateAnchor(anchors, num)));
-  let endSec;
-  if (config?.verseEnds && Number.isFinite(Number(config.verseEnds[num]))) {
-    endSec = Number(config.verseEnds[num]);
-  } else {
-    endSec = interpolateAnchor(anchors, num + 1);
-    if (endSec <= startSec + 0.5) endSec = maxSec;
+  if (!rawAnchors.length) return { startSec: 0, endSec: Math.min(maxSec, 10), midSec: null };
+
+  // Line-aware position axis: verse v (may be fractional, e.g. 51.5 = second half-line of v51)
+  // maps to cumulative chanted lines, so 1-line, 3-line, 4-line, and 9-line verses scale proportionally.
+  const lineCounts = Array.isArray(config?.lineCounts) ? config.lineCounts : null;
+  const skips = new Set(config?.skipVerses || []);
+  let toPos = (v) => v;
+  if (lineCounts && lineCounts.length) {
+    const cum = [0];
+    for (let i = 0; i < lineCounts.length; i++) cum.push(cum[i] + (Number(lineCounts[i]) || 0));
+    toPos = (v) => {
+      const whole = Math.floor(v);
+      const frac = v - whole;
+      const idx = Math.max(0, Math.min(lineCounts.length, whole - 1));
+      const base = cum[idx];
+      const lc = idx < lineCounts.length ? (Number(lineCounts[idx]) || 0) : 0;
+      return base + frac * lc;
+    };
   }
-  endSec = Math.min(maxSec, Math.max(startSec + 1.0, endSec));
-  const midRaw = config?.verseMidpoints?.[num];
-  const midSec = Number.isFinite(Number(midRaw)) ? Number(midRaw) : null;
+
+  const anchors = rawAnchors
+    .filter(([v]) => !(lineCounts && skips.has(Math.floor(v))))
+    .map(([v, t]) => [toPos(v), Number(t)]);
+
+  const interpolate = (p) => {
+    if (p <= anchors[0][0]) return anchors[0][1];
+    const last = anchors[anchors.length - 1];
+    if (p >= last[0]) return last[1];
+    for (let i = 0; i < anchors.length - 1; i++) {
+      const [p0, t0] = anchors[i];
+      const [p1, t1] = anchors[i + 1];
+      if (p >= p0 && p <= p1) {
+        if (p1 - p0 <= 1e-6) return t1;
+        const frac = (p - p0) / (p1 - p0);
+        return t0 + frac * (t1 - t0);
+      }
+    }
+    return anchors[0][1];
+  };
+
+  const n = Math.max(1, Number(verseNum) || 1);
+  const startSec = Math.max(0, Math.min(maxSec - 2.0, interpolate(toPos(n))));
+  const explicitEnd = config?.verseEnds?.[String(n)] ?? config?.verseEnds?.[n];
+  const hasExplicitEnd = explicitEnd !== null && explicitEnd !== undefined && explicitEnd !== '' && Number.isFinite(Number(explicitEnd));
+  const rawEnd = hasExplicitEnd ? Number(explicitEnd) : interpolate(toPos(n + 1));
+  const endSec = Math.min(maxSec, Math.max(startSec + 2.0, rawEnd));
+
+  const explicitMid = config?.verseMidpoints?.[String(n)] ?? config?.verseMidpoints?.[n];
+  let midSec = null;
+  if (explicitMid !== null && explicitMid !== undefined && Number.isFinite(Number(explicitMid))) {
+    midSec = Number(explicitMid);
+  } else if (lineCounts && lineCounts[n - 1] === 2) {
+    const rawMid = interpolate(toPos(n + 0.5));
+    if (rawMid > startSec + 1.0 && rawMid < endSec - 1.0) midSec = rawMid;
+  }
   return { startSec, endSec, midSec };
 }
 
@@ -150,8 +177,12 @@ class LocalMasterVersePlayer {
       if (this.continuous && typeof this.onVerseBoundary === 'function' && !this.audio.ended) {
         const nextWin = this.onVerseBoundary();
         if (nextWin && Number.isFinite(nextWin.endSec)) {
-          this.startSec = Math.max(0, Number(nextWin.startSec) || cur);
+          const nextStart = Math.max(0, Number(nextWin.startSec) || cur);
+          this.startSec = nextStart;
           this.endSec = Math.max(this.startSec + 0.5, Number(nextWin.endSec));
+          if (nextStart > cur + 1.5) {
+            try { this.audio.currentTime = nextStart; } catch {}
+          }
           return;
         }
       }

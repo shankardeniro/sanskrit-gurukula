@@ -93,9 +93,13 @@ function cancelContinuousRecite() {
   releaseWakeLock();
 }
 
-function getNextReciteVerseNum(stotra, currentNum) {
+function getNextReciteVerseNum(stotra, currentNum, master = null) {
   const total = stotra?.verses?.length || 0;
-  return currentNum + 1 <= total ? currentNum + 1 : null;
+  const skips = new Set(master?.skipVerses || []);
+  for (let n = currentNum + 1; n <= total; n++) {
+    if (!skips.has(n)) return n;
+  }
+  return null;
 }
 
 function saveShlokaPosition({ silent = false } = {}) {
@@ -430,8 +434,11 @@ function renderUnifiedAudioBar(shloka, {
 } = {}) {
   const master = getLocalMaster(shloka);
   const useMaster = isLocalMasterActive(shloka, state);
-  const win = master ? getMasterVerseWindow(master, verseNum) : { startSec: 0 };
-  const timeText = master ? `${formatMasterTime(win.startSec)} / ${formatMasterTime(master.durationSec)}` : '';
+  const isSkipped = master && Array.isArray(master.skipVerses) && master.skipVerses.includes(verseNum);
+  const win = master && !isSkipped ? getMasterVerseWindow(master, verseNum) : { startSec: 0 };
+  const timeText = master
+    ? (isSkipped ? 'Neural TTS' : `${formatMasterTime(win.startSec)} / ${formatMasterTime(master.durationSec)}`)
+    : '';
   const shortTitle = shloka.title.split('—')[0].trim();
   const cleanBarTitle = shortTitle
     .replace(/^Śrīmad\s+/i, '')
@@ -1010,7 +1017,8 @@ function renderMultiVerseReader(stotra, isMastered, showIast, pronStyle, state) 
 
 function playVerseAudio(scopeRoot, shloka, state, { text, verseNum = 0, triggerEl, trackKey, syncContainer, slow = false }) {
   const master = getLocalMaster(shloka);
-  if (isLocalMasterActive(shloka, state) && master && verseNum) {
+  const isSkipped = master && Array.isArray(master.skipVerses) && master.skipVerses.includes(verseNum);
+  if (isLocalMasterActive(shloka, state) && master && verseNum && !isSkipped) {
     const win = getMasterVerseWindow(master, verseNum);
     updateMasterStripClock(shloka, win.startSec);
     speakLocalMasterVerse(master, verseNum, state.settings.sound, {
@@ -1254,7 +1262,7 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     const trackTitle = panel.querySelector('.ytm-track-title') || document.querySelector('.ytm-track-title');
     if (trackTitle) trackTitle.textContent = `${shortTitle} · ${vLabel}`;
 
-    const nextAfterNum = getNextReciteVerseNum(shloka, stotraVerseNum);
+    const nextAfterNum = getNextReciteVerseNum(shloka, stotraVerseNum, isLocalMasterActive(shloka, state) ? getLocalMaster(shloka) : null);
     const nextAfterVerse = nextAfterNum ? shloka.verses[nextAfterNum - 1] : null;
     const upNextBtn = panel.querySelector('#recite-up-next');
     if (upNextBtn) {
@@ -1282,6 +1290,15 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
 
     const master = getLocalMaster(shloka);
     if (isLocalMasterActive(shloka, state) && master) {
+      if (Array.isArray(master.skipVerses) && master.skipVerses.includes(stotraVerseNum)) {
+        const skipTo = getNextReciteVerseNum(shloka, stotraVerseNum, master);
+        if (!skipTo) {
+          cancelContinuousRecite();
+          stage?.classList.remove('is-reciting');
+          return;
+        }
+        updateReciteStageInPlace(skipTo);
+      }
       const startVerse = shloka.verses[stotraVerseNum - 1];
       if (!startVerse) return;
       logVerseChant(startVerse);
@@ -1298,15 +1315,18 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
         onTimeTick: (raw) => updateMasterStripClock(shloka, raw),
         onVerseBoundary: () => {
           if (myTok !== continuousToken || stotraViewMode !== 'recite') return null;
-          const nextNum = getNextReciteVerseNum(shloka, stotraVerseNum);
+          const nextNum = getNextReciteVerseNum(shloka, stotraVerseNum, master);
           if (!nextNum) return null;
           const nextWin = getMasterVerseWindow(master, nextNum);
           const midOffset = Number.isFinite(nextWin.midSec) ? nextWin.midSec - nextWin.startSec : null;
+          const omitLeadingOm = Array.isArray(master.omitLeadingOmVerses)
+            && master.omitLeadingOmVerses.includes(Number(nextNum));
           updateReciteStageInPlace(nextNum);
           logVerseChant(shloka.verses[nextNum - 1]);
           rebindActiveWordSync(panel.querySelector('#active-verse-display'), {
             startPad: 0,
             endPad: 0,
+            omitLeadingOm,
             visualLead: slow ? 0.06 : 0.09,
             midOffset
           });
@@ -1578,8 +1598,13 @@ function bindShlokaPronSwitch(scopeEl, container, shloka, state, actions) {
             }
             if (srcNameEl) srcNameEl.textContent = master.artist;
             if (stateBadgeEl) stateBadgeEl.textContent = 'Ad-Free Local';
-            const win = getMasterVerseWindow(master, stotraVerseNum);
-            if (timeBadgeEl) timeBadgeEl.textContent = `${formatMasterTime(win.startSec)} / ${formatMasterTime(master.durationSec)}`;
+            const isSkipped = Array.isArray(master.skipVerses) && master.skipVerses.includes(stotraVerseNum);
+            if (isSkipped) {
+              if (timeBadgeEl) timeBadgeEl.textContent = 'Neural TTS';
+            } else {
+              const win = getMasterVerseWindow(master, stotraVerseNum);
+              if (timeBadgeEl) timeBadgeEl.textContent = `${formatMasterTime(win.startSec)} / ${formatMasterTime(master.durationSec)}`;
+            }
             preloadLocalMaster(master.src);
             playChime('tap', state.settings.sound);
             return;

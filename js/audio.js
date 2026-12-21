@@ -890,6 +890,8 @@ export async function speakLocalMasterVerse(masterConfig, verseNum, enabled = tr
 
   const { startSec, endSec, midSec } = getMasterVerseWindow(masterConfig, verseNum);
   const midOffset = Number.isFinite(midSec) ? midSec - startSec : null;
+  const omitLeadingOm = Array.isArray(masterConfig.omitLeadingOmVerses)
+    && masterConfig.omitLeadingOmVerses.includes(Number(verseNum));
 
   try {
     currentAudioMeta = {
@@ -943,6 +945,7 @@ export async function speakLocalMasterVerse(masterConfig, verseNum, enabled = tr
       startWordSync(player, syncContainer, {
         startPad: 0,
         endPad: 0,
+        omitLeadingOm,
         visualLead: slow ? 0.06 : 0.09,
         midOffset
       });

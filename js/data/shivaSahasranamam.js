@@ -6548,3 +6548,19 @@ for (const yt of SHIVA_SAHASRANAMAM.youtubeMasters) {
     (yt.skipVerses || []).includes(v.num) ? 0 : Math.max(1, (v.lines || []).length)
   );
 }
+
+SHIVA_SAHASRANAMAM.localMaster = {
+  id: 'shiva-rajshri-local',
+  src: 'audio/masters/shiva-sahasranamam.mp3',
+  artist: 'Rajalakshmee Sanjay · Rajshri Soul',
+  shortLabel: 'Rajalakshmee',
+  subLabel: '27:30 · Ad-Free Local',
+  durationSec: 1650,
+  skipVerses: [31],
+  omitLeadingOmVerses: [32],
+  verseEnds: { 1: 30.5, 30: 290.0 },
+  anchors: SHIVA_SAHASRANAMAM.youtubeMaster.anchors,
+  lineCounts: SHIVA_SAHASRANAMAM.verses.map(v =>
+    [31].includes(v.num) ? 0 : Math.max(1, (v.lines || []).length)
+  )
+};

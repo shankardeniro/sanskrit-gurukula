@@ -5465,3 +5465,63 @@ export const VISHNU_SAHASRANAMAM = {
 VISHNU_SAHASRANAMAM.youtubeMaster.lineCounts = VISHNU_SAHASRANAMAM.verses.map(v =>
   (VISHNU_SAHASRANAMAM.youtubeMaster.skipVerses || []).includes(v.num) ? 0 : Math.max(1, (v.lines || []).length)
 );
+
+VISHNU_SAHASRANAMAM.localMaster = {
+  id: 'vishnu-ms-local',
+  src: 'audio/masters/vishnu-sahasranamam.mp3',
+  artist: 'M. S. Subbulakshmi',
+  shortLabel: 'M. S. Subbulakshmi',
+  subLabel: '29:59 · Ad-Free Local',
+  durationSec: 1798,
+  skipVerses: [2],
+  verseEnds: {
+    1: 16.0,
+    6: 56.5,
+    9: 91.0,
+    23: 273.5,
+    24: 346.5,
+    25: 361.0,
+    26: 370.0,
+    27: 382.5,
+    28: 403.5,
+    135: 1384.0,
+    136: 1397.5
+  },
+  anchors: [
+    [1, 6.5],
+    [3, 16.5],
+    [4, 25.5],
+    [5, 35.0],
+    [6, 44.0],
+    [7, 58.0],
+    [10, 92.0],
+    [20, 186.0],
+    [21, 195.5],
+    [22, 205.0],
+    [23, 214.5],
+    [24, 323.0],
+    [25, 347.5],
+    [26, 361.5],
+    [27, 370.5],
+    [28, 383.0],
+    [29, 413.0],
+    [30, 423.0],
+    [31, 432.5],
+    [36, 478.0],
+    [37, 487.5],
+    [56, 663.0],
+    [57, 671.0],
+    [76, 843.0],
+    [77, 852.0],
+    [96, 1024.5],
+    [97, 1033.0],
+    [116, 1204.0],
+    [117, 1213.0],
+    [135, 1371.5],
+    [136, 1385.0],
+    [137, 1397.5]
+  ]
+};
+VISHNU_SAHASRANAMAM.localMaster.lineCounts = VISHNU_SAHASRANAMAM.verses.map(v =>
+  (VISHNU_SAHASRANAMAM.localMaster.skipVerses || []).includes(v.num) ? 0 : Math.max(1, (v.lines || []).length)
+);
