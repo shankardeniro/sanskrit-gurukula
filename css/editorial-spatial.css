@@ -216,6 +216,7 @@ html[data-ui="editorial"] .app-frame {
   z-index: 1;
   display: block;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 html[data-ui="editorial"] .trail-sidebar {
@@ -226,6 +227,7 @@ html[data-ui="editorial"] .trail-sidebar {
   inset: 0 auto 0 0;
   width: 224px;
   height: 100vh;
+  height: 100dvh;
   padding: calc(16px + env(safe-area-inset-top, 0px)) 12px calc(16px + env(safe-area-inset-bottom, 0px));
   background: var(--ed-rail-glass);
   backdrop-filter: blur(18px) saturate(1.16);
@@ -478,6 +480,7 @@ html[data-ui="editorial"] .app-body-shell {
   width: calc(100% - 224px);
   min-width: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   padding: calc(52px + env(safe-area-inset-top, 0px)) 0 0;
@@ -741,11 +744,14 @@ html[data-ui="editorial"] .library-picker-btn[aria-expanded="true"] {
   box-shadow: none;
 }
 
+html[data-ui="editorial"] {
+  --dock-clearance: calc(108px + env(safe-area-inset-bottom, 0px));
+}
 html[data-ui="editorial"] .app-main {
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: 28px 36px 132px;
+  padding: 28px 36px var(--dock-clearance);
 }
 
 /* ---------- 3. SLIDE-OVER LIVE GURUKULA DESK DRAWER ---------- */
@@ -788,7 +794,7 @@ html[data-ui="editorial"] .grantha-drawer .gd-card.card {
   border: none;
   box-shadow: none;
   border-radius: 0;
-  padding: 20px 20px 28px;
+  padding: 20px 20px calc(28px + env(safe-area-inset-bottom, 0px));
 }
 html[data-ui="editorial"] .gd-close-btn {
   width: 28px;
@@ -1189,7 +1195,7 @@ html[data-ui="editorial"] .card.shloka-card {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: 0 0 96px;
+  padding: 0 0 var(--dock-clearance);
 }
 
 html[data-ui="editorial"] .shloka-card-header {
@@ -1869,7 +1875,7 @@ html[data-ui="editorial"] .stotra-full-list {
   padding: 4px 0 28px;
   border-top: none;
   gap: 18px;
-  max-height: clamp(460px, calc(100vh - 280px), 780px);
+  max-height: clamp(320px, calc(100dvh - 280px), 780px);
 }
 
 html[data-ui="editorial"] .stotra-sec-block {
@@ -1964,7 +1970,7 @@ html[data-ui="editorial"] .ytm-scrim {
   left: 224px;
   right: 0;
   bottom: 0;
-  height: 54px;
+  height: calc(64px + env(safe-area-inset-bottom, 0px));
   opacity: 0.32;
   pointer-events: none;
   z-index: 42;
@@ -2679,8 +2685,16 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
   html[data-ui="editorial"] .ed-topbar-sep {
     display: none;
   }
+  html[data-ui="editorial"] {
+    --dock-clearance: calc(132px + env(safe-area-inset-bottom, 0px));
+  }
   html[data-ui="editorial"] .app-main {
-    padding: 18px 18px 136px;
+    padding: 18px 18px var(--dock-clearance);
+  }
+  html[data-ui="editorial"] .stotra-full-list {
+    max-height: none;
+    overflow-y: visible;
+    padding-bottom: 16px;
   }
   html[data-ui="editorial"] .library-picker-popover {
     position: fixed;
@@ -2705,8 +2719,8 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
     left: 0;
   }
   html[data-ui="editorial"] .yt-master-strip.ytm-card {
-    left: 12px;
-    right: 12px;
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
     bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     width: auto;
     min-width: 0;
@@ -2743,8 +2757,50 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
     padding: 0 7px;
     font-size: 0.71rem;
   }
+  html[data-ui="editorial"] {
+    --dock-clearance: calc(136px + env(safe-area-inset-bottom, 0px));
+  }
   html[data-ui="editorial"] .app-main {
-    padding: 16px 14px 144px;
+    padding: 14px 14px var(--dock-clearance);
+  }
+  html[data-ui="editorial"] .shloka-card-header {
+    gap: 8px 12px;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+  }
+  html[data-ui="editorial"] .shloka-title-bar {
+    gap: 8px 10px;
+  }
+  html[data-ui="editorial"] .shloka-source-tag {
+    font-size: 0.72rem;
+    margin-bottom: 4px;
+  }
+  html[data-ui="editorial"] .shloka-title {
+    font-size: clamp(1.16rem, 4.6vw, 1.40rem);
+    line-height: 1.26;
+  }
+  html[data-ui="editorial"] #stotra-subtab-bar.segmented-tabs {
+    flex-wrap: nowrap;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  html[data-ui="editorial"] #stotra-subtab-bar.segmented-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  html[data-ui="editorial"] #stotra-subtab-bar .subtab-btn {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  html[data-ui="editorial"] .stotra-section-heading {
+    margin: 6px 0 4px;
+    font-size: 0.85rem;
+  }
+  html[data-ui="editorial"] .stotra-pager {
+    margin: 8px 0 12px;
   }
   html[data-ui="editorial"] .grantha-header-folio {
     padding: 20px 18px;
@@ -2763,7 +2819,8 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
     gap: 6px 10px;
   }
   html[data-ui="editorial"] #active-verse-display.verse-display {
-    padding: 22px 14px 48px;
+    margin: 8px 0 8px;
+    padding: 18px 14px 44px;
   }
   html[data-ui="editorial"] #active-verse-display .verse-pron-lines {
     font-size: clamp(1.02rem, 4.3vw, 1.26rem);
@@ -2778,14 +2835,51 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
     font-size: 0.8rem;
   }
   html[data-ui="editorial"] .card.shloka-card {
-    padding-bottom: 136px;
+    padding-bottom: var(--dock-clearance);
+  }
+  html[data-ui="editorial"] .ytm-scrim {
+    height: calc(96px + env(safe-area-inset-bottom, 0px));
   }
   html[data-ui="editorial"] .yt-master-strip.ytm-card {
-    padding: 8px 10px;
+    padding: 7px 10px;
     border-radius: 13px;
-    left: 10px;
-    right: 10px;
+    left: calc(8px + env(safe-area-inset-left, 0px));
+    right: calc(8px + env(safe-area-inset-right, 0px));
     bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-ui="editorial"] .yt-master-strip .ytm-body {
+    gap: 6px 8px;
+  }
+  html[data-ui="editorial"] .ytm-bar-left {
+    min-width: 0;
+    flex: 1 1 100%;
+    gap: 8px;
+  }
+  html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-primary,
+  html[data-ui="editorial"] .ytm-play-btn {
+    width: 34px;
+    height: 34px;
+  }
+  html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-slow {
+    height: 26px;
+    min-width: 34px;
+    padding: 0 7px;
+    font-size: 0.68rem;
+  }
+  html[data-ui="editorial"] .ytm-bar-left .recite-dock-icons .rd-icon-only {
+    width: 26px;
+    height: 26px;
+  }
+  html[data-ui="editorial"] .ytm-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  html[data-ui="editorial"] .ytm-voice-btn {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 0.71rem;
+    max-width: 155px;
   }
   html[data-ui="editorial"] .ytm-voice-popover {
     left: 0;
@@ -2805,6 +2899,45 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
   }
   html[data-ui="editorial"] .yt-master-strip .ytm-nudge-group,
   html[data-ui="editorial"] .yt-master-strip .ytm-pip-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  html[data-ui="editorial"] {
+    --dock-clearance: calc(148px + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-ui="editorial"] .app-main {
+    padding: 12px 12px var(--dock-clearance);
+  }
+  html[data-ui="editorial"] .ytm-dot-sep,
+  html[data-ui="editorial"] .ytm-state-inline {
+    display: none;
+  }
+  html[data-ui="editorial"] .ytm-voice-btn {
+    max-width: 134px;
+  }
+  html[data-ui="editorial"] .stotra-pager .btn {
+    padding: 7px 9px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-height: 500px) and (max-width: 920px) {
+  html[data-ui="editorial"] {
+    --dock-clearance: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-ui="editorial"] .yt-master-strip.ytm-card {
+    padding: 5px 10px;
+    bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-ui="editorial"] .ytm-bar-left {
+    flex: 1 1 auto;
+  }
+  html[data-ui="editorial"] .ytm-controls {
+    width: auto;
+  }
+  html[data-ui="editorial"] .ytm-artist-line {
     display: none;
   }
 }
@@ -3788,7 +3921,7 @@ html[data-ui="editorial"] #active-verse-display.recite-verse-card .verse-dev-sup
 @media (max-width: 640px) {
   .recite-stage {
     gap: 11px;
-    padding-bottom: 128px;
+    padding-bottom: var(--dock-clearance);
   }
   html[data-ui="editorial"] #active-verse-display.recite-verse-card {
     min-height: 170px;
