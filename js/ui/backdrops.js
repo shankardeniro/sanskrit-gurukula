@@ -64,10 +64,14 @@ export function applyBackdropPreference({
   if (opt.id === 'none' || !opt.file) {
     root.setAttribute('data-backdrop', 'none');
     root.style.setProperty('--ed-bg-image', 'none');
+    root.style.setProperty('--ed-bg-image-mobile', 'none');
   } else {
     root.removeAttribute('data-backdrop');
     const resolvedUrl = new URL(`../../assets/bg/${opt.file}`, import.meta.url).href;
+    const resolvedMobileUrl = new URL(`../../assets/bg/mobile/${opt.file}`, import.meta.url).href;
     root.style.setProperty('--ed-bg-image', `url("${resolvedUrl}")`);
+    root.style.setProperty('--ed-bg-image-mobile', `url("${resolvedMobileUrl}")`);
+    root.style.setProperty('--ed-bg-pos-mobile', opt.mobilePos || 'center center');
   }
 
   const rawPx = Number(backdropBlurPx);
