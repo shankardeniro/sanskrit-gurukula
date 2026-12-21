@@ -364,7 +364,8 @@ html[data-ui="editorial"] .ed-topbar-sep {
   html[data-ui="editorial"][data-rail="compact"] .rail-cmd-btn .rail-cmd-left > span,
   html[data-ui="editorial"][data-rail="compact"] .rail-cmd-btn .ed-kbd,
   html[data-ui="editorial"][data-rail="compact"] .ts-rank-box,
-  html[data-ui="editorial"][data-rail="compact"] .ts-hud-row .hud-pill {
+  html[data-ui="editorial"][data-rail="compact"] .ts-hud-row .hud-pill,
+  html[data-ui="editorial"][data-rail="compact"] .ts-subnav {
     display: none;
   }
   html[data-ui="editorial"][data-rail="compact"] .rail-cmd-btn,
@@ -3876,6 +3877,41 @@ html[data-ui="editorial"] .ts-nav-sep {
   height: 1px;
   margin: 8px 6px;
   background: var(--border);
+}
+html[data-ui="editorial"] .ts-subnav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 2px 0 4px 18px;
+  padding-left: 10px;
+  border-left: 1px solid var(--border);
+}
+html[data-ui="editorial"] .ts-subnav-btn {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.79rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 130ms ease, color 130ms ease, border-color 130ms ease;
+}
+html[data-ui="editorial"] .ts-subnav-btn:hover {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+html[data-ui="editorial"] .ts-subnav-btn.active {
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-elev));
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
+  color: var(--accent);
+  font-weight: 600;
 }
 .spp-foot {
   display: flex;

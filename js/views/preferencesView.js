@@ -14,6 +14,16 @@ const PREFS_TABS = [
 let activePrefsTab = 'appearance';
 let activeBackdropCat = 'chola';
 
+export function getActivePrefsTab() {
+  return activePrefsTab;
+}
+
+export function setActivePrefsTab(tabId) {
+  if (PREFS_TABS.some(t => t.id === tabId)) {
+    activePrefsTab = tabId;
+  }
+}
+
 function renderBackdropGridHtml(activeId) {
   const list = activeBackdropCat === 'all'
     ? BACKDROP_OPTIONS
@@ -587,6 +597,7 @@ export function renderPreferencesView(container, state, actions) {
         b.setAttribute('aria-selected', String(isAct));
       });
       positionSubtabSlider(prefsBar, true);
+      window.dispatchEvent(new CustomEvent('prefs-tab-change', { detail: { tab: activePrefsTab } }));
       if (prefsPanel) {
         swapPanelSmoothly(
           prefsPanel,

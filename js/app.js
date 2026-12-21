@@ -9,7 +9,7 @@ import { renderWordsView } from './views/wordsView.js';
 import { renderShlokaView, openShlokaTarget, getSelectedShlokaInfo, getShlokaRouteState } from './views/shlokaView.js';
 import { renderReviewView } from './views/reviewView.js';
 import { renderProfileView } from './views/profileView.js';
-import { renderPreferencesView } from './views/preferencesView.js';
+import { renderPreferencesView, getActivePrefsTab, setActivePrefsTab } from './views/preferencesView.js';
 import { renderGranthaDrawer } from './views/granthaDrawer.js';
 import { configureAudioPrefs, preloadAudioManifest, stopSanskritAudio, isSanskritPlaying, onAudioStateChange, playChime } from './audio.js';
 import { ICONS } from './icons.js';
@@ -175,6 +175,9 @@ function formatRouteHash() {
     const r = getShlokaRouteState();
     return `#shlokas/${encodeURIComponent(r.shlokaId)}/${r.verseNum}/${r.mode}`;
   }
+  if (currentView === 'preferences') {
+    return `#preferences/${getActivePrefsTab()}`;
+  }
   const safeView = VALID_VIEWS.has(currentView) && currentView !== 'lesson' ? currentView : 'journey';
   return `#${safeView}`;
 }
@@ -221,6 +224,8 @@ function restoreRouteFromHashOrStorage(rawHash = window.location.hash) {
   activeLessonId = null;
   if (view === 'shlokas' && parts[1]) {
     openShlokaTarget(parts[1], parts[2] || 1, parts[3] || 'study', { silent: true });
+  } else if (view === 'preferences' && parts[1]) {
+    setActivePrefsTab(parts[1]);
   }
 }
 
@@ -1503,8 +1508,19 @@ function renderApp({ animateNav = false } = {}) {
   }
 
   syncRailState();
+  syncPrefsSubnav();
   updateEditorialTopbar();
   syncUrlRoute();
+}
+
+function syncPrefsSubnav() {
+  const activeTab = getActivePrefsTab();
+  document.querySelectorAll('[data-nav-prefs]').forEach(btn => {
+    const isAct = currentView === 'preferences' && btn.dataset.navPrefs === activeTab;
+    btn.classList.toggle('active', isAct);
+    if (isAct) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -1519,6 +1535,26 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       actions.navigate(btn.dataset.nav);
     });
+  });
+
+  document.querySelectorAll('[data-nav-prefs]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabId = btn.dataset.navPrefs;
+      toggleMobileRail(false);
+      setActivePrefsTab(tabId);
+      if (currentView === 'preferences') {
+        const tabBtn = document.querySelector(`#prefs-subtab-bar [data-prefs-tab="${tabId}"]`);
+        if (tabBtn) tabBtn.click();
+        else renderApp();
+      } else {
+        actions.navigate('preferences');
+      }
+    });
+  });
+
+  window.addEventListener('prefs-tab-change', () => {
+    syncPrefsSubnav();
+    syncUrlRoute();
   });
 
   document.getElementById('rail-cmd-btn')?.addEventListener('click', () => {
