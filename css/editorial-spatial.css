@@ -1344,16 +1344,25 @@ html[data-ui="editorial"] .segmented-tabs {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
-html[data-ui="editorial"] #stotra-subtab-bar.segmented-tabs {
+html[data-ui="editorial"] #stotra-subtab-bar.segmented-tabs,
+html[data-ui="editorial"] #prefs-subtab-bar.segmented-tabs {
   display: flex;
   width: 100%;
   flex-wrap: nowrap;
 }
-html[data-ui="editorial"] #stotra-subtab-bar .subtab-btn {
+html[data-ui="editorial"] #prefs-subtab-bar.segmented-tabs {
+  margin-bottom: 16px;
+}
+html[data-ui="editorial"] #stotra-subtab-bar .subtab-btn,
+html[data-ui="editorial"] #prefs-subtab-bar .subtab-btn {
   flex: 1 1 auto;
   justify-content: center;
   text-align: center;
   white-space: nowrap;
+}
+html[data-ui="editorial"] .prefs-tab-panel > .card {
+  width: 100%;
+  max-width: 100%;
 }
 html[data-ui="editorial"] .vg-seg-slider,
 html[data-ui="editorial"] .subtab-slider {
@@ -2935,6 +2944,12 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
     font-size: 0.74rem;
     white-space: nowrap;
     flex: 1 0 auto;
+  }
+  html[data-ui="editorial"] #prefs-subtab-bar .subtab-btn {
+    padding: 6px 8px;
+    font-size: 0.74rem;
+    white-space: nowrap;
+    flex: 1 1 0;
   }
   html[data-ui="editorial"] .stotra-section-heading {
     margin: 6px 0 4px;

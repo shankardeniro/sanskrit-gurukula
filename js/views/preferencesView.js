@@ -1,9 +1,17 @@
-// Dedicated Studio Preferences View — Themes, Backdrops, Audio, Typography & Study Options
+// Dedicated Studio Preferences View — Tabbed Categories for Zero-Scroll Navigation
 import { VOICE_OPTIONS, CHANT_STYLE_OPTIONS, speakSanskrit } from '../audio.js';
 import { MOTION_PRESETS, initSegmentedBar, positionSubtabSlider, swapPanelSmoothly } from '../ui/components.js';
 import { BACKDROP_CATEGORIES, BACKDROP_OPTIONS, getBackdropOption, applyBackdropPreference } from '../ui/backdrops.js';
 import { escapeHtml } from '../ui/profiles.js';
 
+const PREFS_TABS = [
+  { id: 'appearance', label: 'Appearance' },
+  { id: 'backdrop', label: 'Backdrop' },
+  { id: 'audio', label: 'Audio' },
+  { id: 'reading', label: 'Reading' }
+];
+
+let activePrefsTab = 'appearance';
 let activeBackdropCat = 'chola';
 
 function renderBackdropGridHtml(activeId) {
@@ -16,7 +24,7 @@ function renderBackdropGridHtml(activeId) {
       <button type="button" class="bg-thumb-card ${isAct ? 'active' : ''}" data-backdrop-id="${opt.id}" aria-pressed="${isAct}">
         <div class="bg-thumb-media">
           ${opt.file
-            ? `<img src="assets/bg/${opt.file}" alt="${opt.label}" loading="lazy" />`
+            ? `<img src="assets/bg/mobile/${opt.file}" alt="${opt.label}" loading="lazy" />`
             : `<div class="bg-thumb-wash"></div>`}
         </div>
         <div class="bg-thumb-foot">
@@ -28,29 +36,9 @@ function renderBackdropGridHtml(activeId) {
   }).join('');
 }
 
-export function renderPreferencesView(container, state, actions) {
-  const profilesInfo = actions.getProfilesMeta();
-  const activeProfile = profilesInfo.activeProfile;
-  const activeBackdrop = getBackdropOption(state.settings.backdrop || 'chola-darasuram').id;
-  const blurEnabled = state.settings.backdropBlurEnabled !== false;
-  const blurPx = Number.isFinite(Number(state.settings.backdropBlurPx))
-    ? Math.max(0, Math.min(24, Math.round(Number(state.settings.backdropBlurPx))))
-    : 7;
-
-  container.innerHTML = `
-    <section class="view-header">
-      <div>
-        <div class="view-eyebrow"><span class="devanagari-inline">व्यवस्था</span><span class="eyebrow-sep">/</span><span>Studio Preferences</span></div>
-        <h1 class="view-title">Preferences</h1>
-        <p class="view-sub">Customize themes, sanctuary backdrops, recitation audio, typography, and study options.</p>
-      </div>
-      <div class="view-header-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="open-profile-btn">← Sādhaka Profile</button>
-      </div>
-    </section>
-
+function renderAppearanceTabHtml(state) {
+  return `
     <div class="prefs-two-col">
-      <!-- Left Column: Visual Studio -->
       <div class="prefs-col">
         <section class="card profile-panel" aria-label="Color Theme and Night Mode">
           <h2 class="panel-heading">Color Theme &amp; Night Mode</h2>
@@ -107,50 +95,9 @@ export function renderPreferencesView(container, state, actions) {
             </label>
           </div>
         </section>
+      </div>
 
-        <section class="card profile-panel backdrop-studio" aria-label="Sanctuary Backdrop and Depth Blur">
-          <div class="bs-head">
-            <div>
-              <h2 class="panel-heading">Sanctuary Backdrop &amp; Depth</h2>
-              <p class="bs-sub">Choose Chola, Marble, Hampi, Diya, or Manuscript art and tune background lens blur.</p>
-            </div>
-          </div>
-
-          <div class="bg-cat-bar segmented-tabs segmented-sm" id="bg-cat-bar" role="tablist" aria-label="Backdrop collection">
-            <span class="subtab-slider" aria-hidden="true"></span>
-            ${BACKDROP_CATEGORIES.map(c => `
-              <button type="button" class="subtab-btn ${activeBackdropCat === c.id ? 'active' : ''}" role="tab" aria-selected="${activeBackdropCat === c.id}" data-bg-cat="${c.id}">${c.label}</button>
-            `).join('')}
-          </div>
-
-          <div class="mode-panel bg-thumb-grid" id="bg-thumb-grid">
-            ${renderBackdropGridHtml(activeBackdrop)}
-          </div>
-
-          <div class="bg-blur-controls">
-            <label class="setting-row">
-              <div>
-                <div class="sr-title">Background Lens Blur</div>
-                <div class="sr-desc">Soften stone details so foreground cards and verses lead cleanly.</div>
-              </div>
-              <input type="checkbox" id="set-bg-blur-enabled" ${blurEnabled ? 'checked' : ''} />
-            </label>
-
-            <div class="bg-blur-slider-row ${blurEnabled ? '' : 'is-disabled'}" id="bg-blur-slider-row">
-              <div class="bg-blur-slider-head">
-                <label class="sr-title" for="set-bg-blur-px">Blur Depth</label>
-                <span class="bg-blur-readout" id="bg-blur-readout">${blurEnabled ? `${blurPx}px` : 'Off'}</span>
-              </div>
-              <input type="range" class="bg-blur-slider" id="set-bg-blur-px" min="0" max="24" step="1" value="${blurPx}" ${blurEnabled ? '' : 'disabled'} />
-              <div class="bg-blur-scale">
-                <span>0px Crisp</span>
-                <span>7px Balanced</span>
-                <span>24px Dreamy</span>
-              </div>
-            </div>
-          </div>
-        </section>
-
+      <div class="prefs-col">
         <section class="card profile-panel" aria-label="Layout, Typography and Motion">
           <h2 class="panel-heading">Layout, Typography &amp; Motion</h2>
           <div class="settings-list">
@@ -199,68 +146,130 @@ export function renderPreferencesView(container, state, actions) {
           </div>
         </section>
       </div>
+    </div>
+  `;
+}
 
-      <!-- Right Column: Audio, Study & Data -->
-      <div class="prefs-col">
-        <section class="card profile-panel" aria-label="Audio and Recitation Preferences">
-          <h2 class="panel-heading">Audio &amp; Recitation</h2>
-          <div class="settings-list">
-            <label class="setting-row">
-              <div>
-                <div class="sr-title">Audio Chimes &amp; Authentic Sanskrit Voice</div>
-                <div class="sr-desc">Play temple-bell feedback and Neural Indian Sanskrit recitation.</div>
-              </div>
-              <input type="checkbox" id="set-sound" ${state.settings.sound ? 'checked' : ''} />
-            </label>
+function renderBackdropTabHtml(state) {
+  const activeBackdrop = getBackdropOption(state.settings.backdrop || 'chola-darasuram').id;
+  const blurEnabled = state.settings.backdropBlurEnabled !== false;
+  const blurPx = Number.isFinite(Number(state.settings.backdropBlurPx))
+    ? Math.max(0, Math.min(24, Math.round(Number(state.settings.backdropBlurPx))))
+    : 7;
 
-            <div class="setting-row setting-col">
-              <div class="sr-top-line">
-                <div>
-                  <div class="sr-title">Recitation Voice (Indian Scholar Neural TTS)</div>
-                  <div class="sr-desc">Preserves pure Sanskrit endings with zero schwa-deletion.</div>
-                </div>
-                <button class="btn btn-ghost btn-sm" id="test-voice-btn" type="button">🔊 Preview</button>
-              </div>
-              <select class="voice-select" id="set-voice">
-                ${VOICE_OPTIONS.map(v => `
-                  <option value="${v.id}" ${state.settings.voice === v.id ? 'selected' : ''}>${v.label}</option>
-                `).join('')}
-              </select>
-            </div>
+  return `
+    <section class="card profile-panel backdrop-studio" aria-label="Sanctuary Backdrop and Depth Blur">
+      <div class="bs-head">
+        <div>
+          <h2 class="panel-heading">Sanctuary Backdrop &amp; Depth</h2>
+          <p class="bs-sub">Choose Chola, Marble, Hampi, Diya, or Manuscript art and tune background lens blur.</p>
+        </div>
+      </div>
 
-            <div class="setting-row setting-col">
-              <div class="sr-top-line">
-                <div>
-                  <div class="sr-title">Recitation Style (True Sanskrit Chanting)</div>
-                  <div class="sr-desc">Transforms vocal pitch contour and vowel cadence into authentic Sanskrit chanting — zero echo or background music.</div>
-                </div>
-                <button class="btn btn-ghost btn-sm" id="test-chant-btn" type="button">ॐ Preview Chant</button>
-              </div>
-              <select class="voice-select" id="set-chant-style">
-                ${CHANT_STYLE_OPTIONS.map(opt => `
-                  <option value="${opt.id}" ${(state.settings.chantStyle || 'anushtubh') === opt.id ? 'selected' : ''}>${opt.label}</option>
-                `).join('')}
-              </select>
-            </div>
+      <div class="bg-cat-bar segmented-tabs segmented-sm" id="bg-cat-bar" role="tablist" aria-label="Backdrop collection">
+        <span class="subtab-slider" aria-hidden="true"></span>
+        ${BACKDROP_CATEGORIES.map(c => `
+          <button type="button" class="subtab-btn ${activeBackdropCat === c.id ? 'active' : ''}" role="tab" aria-selected="${activeBackdropCat === c.id}" data-bg-cat="${c.id}">${c.label}</button>
+        `).join('')}
+      </div>
 
-            <label class="setting-row">
-              <div>
-                <div class="sr-title">Optional Tanpura Śruti Drone</div>
-                <div class="sr-desc">Add a whisper-soft harmonic Sa–Pa drone tuned to the chanted tonic (off by default for pure voice).</div>
-              </div>
-              <input type="checkbox" id="set-tanpura" ${state.settings.tanpura ? 'checked' : ''} />
-            </label>
+      <div class="mode-panel bg-thumb-grid" id="bg-thumb-grid">
+        ${renderBackdropGridHtml(activeBackdrop)}
+      </div>
 
-            <label class="setting-row">
-              <div>
-                <div class="sr-title">🐢 Extra-Slow Learner Pronunciation</div>
-                <div class="sr-desc">Speak slowly and clearly syllable-by-syllable.</div>
-              </div>
-              <input type="checkbox" id="set-slow" ${state.settings.slowAudio ? 'checked' : ''} />
-            </label>
+      <div class="bg-blur-controls">
+        <label class="setting-row">
+          <div>
+            <div class="sr-title">Background Lens Blur</div>
+            <div class="sr-desc">Soften stone details so foreground cards and verses lead cleanly.</div>
           </div>
-        </section>
+          <input type="checkbox" id="set-bg-blur-enabled" ${blurEnabled ? 'checked' : ''} />
+        </label>
 
+        <div class="bg-blur-slider-row ${blurEnabled ? '' : 'is-disabled'}" id="bg-blur-slider-row">
+          <div class="bg-blur-slider-head">
+            <label class="sr-title" for="set-bg-blur-px">Blur Depth</label>
+            <span class="bg-blur-readout" id="bg-blur-readout">${blurEnabled ? `${blurPx}px` : 'Off'}</span>
+          </div>
+          <input type="range" class="bg-blur-slider" id="set-bg-blur-px" min="0" max="24" step="1" value="${blurPx}" ${blurEnabled ? '' : 'disabled'} />
+          <div class="bg-blur-scale">
+            <span>0px Crisp</span>
+            <span>7px Balanced</span>
+            <span>24px Dreamy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderAudioTabHtml(state) {
+  return `
+    <section class="card profile-panel" aria-label="Audio and Recitation Preferences">
+      <h2 class="panel-heading">Audio &amp; Recitation</h2>
+      <div class="settings-list">
+        <label class="setting-row">
+          <div>
+            <div class="sr-title">Audio Chimes &amp; Authentic Sanskrit Voice</div>
+            <div class="sr-desc">Play temple-bell feedback and Neural Indian Sanskrit recitation.</div>
+          </div>
+          <input type="checkbox" id="set-sound" ${state.settings.sound ? 'checked' : ''} />
+        </label>
+
+        <div class="setting-row setting-col">
+          <div class="sr-top-line">
+            <div>
+              <div class="sr-title">Recitation Voice (Indian Scholar Neural TTS)</div>
+              <div class="sr-desc">Preserves pure Sanskrit endings with zero schwa-deletion.</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="test-voice-btn" type="button">🔊 Preview</button>
+          </div>
+          <select class="voice-select" id="set-voice">
+            ${VOICE_OPTIONS.map(v => `
+              <option value="${v.id}" ${state.settings.voice === v.id ? 'selected' : ''}>${v.label}</option>
+            `).join('')}
+          </select>
+        </div>
+
+        <div class="setting-row setting-col">
+          <div class="sr-top-line">
+            <div>
+              <div class="sr-title">Recitation Style (True Sanskrit Chanting)</div>
+              <div class="sr-desc">Transforms vocal pitch contour and vowel cadence into authentic Sanskrit chanting — zero echo or background music.</div>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="test-chant-btn" type="button">ॐ Preview Chant</button>
+          </div>
+          <select class="voice-select" id="set-chant-style">
+            ${CHANT_STYLE_OPTIONS.map(opt => `
+              <option value="${opt.id}" ${(state.settings.chantStyle || 'anushtubh') === opt.id ? 'selected' : ''}>${opt.label}</option>
+            `).join('')}
+          </select>
+        </div>
+
+        <label class="setting-row">
+          <div>
+            <div class="sr-title">Optional Tanpura Śruti Drone</div>
+            <div class="sr-desc">Add a whisper-soft harmonic Sa–Pa drone tuned to the chanted tonic (off by default for pure voice).</div>
+          </div>
+          <input type="checkbox" id="set-tanpura" ${state.settings.tanpura ? 'checked' : ''} />
+        </label>
+
+        <label class="setting-row">
+          <div>
+            <div class="sr-title">🐢 Extra-Slow Learner Pronunciation</div>
+            <div class="sr-desc">Speak slowly and clearly syllable-by-syllable.</div>
+          </div>
+          <input type="checkbox" id="set-slow" ${state.settings.slowAudio ? 'checked' : ''} />
+        </label>
+      </div>
+    </section>
+  `;
+}
+
+function renderReadingTabHtml(state, activeProfile) {
+  return `
+    <div class="prefs-two-col">
+      <div class="prefs-col">
         <section class="card profile-panel" aria-label="Reading, Accessibility and Study Options">
           <h2 class="panel-heading">Reading, Accessibility &amp; Study</h2>
           <div class="settings-list">
@@ -301,7 +310,9 @@ export function renderPreferencesView(container, state, actions) {
             </label>
           </div>
         </section>
+      </div>
 
+      <div class="prefs-col">
         <section class="card profile-panel" aria-label="Data and Design Catalog">
           <h2 class="panel-heading">Data &amp; Design Catalog</h2>
           <div class="danger-zone">
@@ -313,13 +324,58 @@ export function renderPreferencesView(container, state, actions) {
       </div>
     </div>
   `;
+}
 
-  container.querySelector('#open-profile-btn')?.addEventListener('click', () => {
-    actions.navigate('profile');
+function renderActivePrefsTabHtml(state, activeProfile) {
+  if (activePrefsTab === 'backdrop') return renderBackdropTabHtml(state);
+  if (activePrefsTab === 'audio') return renderAudioTabHtml(state);
+  if (activePrefsTab === 'reading') return renderReadingTabHtml(state, activeProfile);
+  return renderAppearanceTabHtml(state);
+}
+
+function bindActivePrefsTab(panel, state, actions, activeProfile) {
+  // Appearance tab
+  const applySelectedTheme = (val) => {
+    if (val === 'indigo' || val === 'akasa-dark') {
+      state.settings.lastDarkTheme = 'akasa-dark';
+      actions.updateSetting('darkMode', true);
+    } else if (val === 'tamrapatra') {
+      state.settings.darkMode = false;
+      state.settings.lastDarkTheme = 'tamrapatra';
+      actions.updateSetting('theme', 'tamrapatra');
+    } else {
+      state.settings.darkMode = false;
+      actions.updateSetting('theme', val);
+    }
+  };
+  panel.querySelector('#set-theme')?.addEventListener('change', e => applySelectedTheme(e.target.value));
+  panel.querySelectorAll('[data-theme-swatch]').forEach(btn => {
+    btn.addEventListener('click', () => applySelectedTheme(btn.dataset.themeSwatch));
+  });
+  panel.querySelector('#set-dark')?.addEventListener('change', e => actions.updateSetting('darkMode', e.target.checked));
+  panel.querySelector('#set-layout')?.addEventListener('change', e => {
+    const val = e.target.value;
+    const pairedType = {
+      trail: 'humanist',
+      grantha: 'editorial',
+      sutra: 'contrast',
+      mandala: 'swiss'
+    }[val];
+    if (pairedType) state.settings.typography = pairedType;
+    actions.updateSetting('layout', val);
+  });
+  panel.querySelector('#set-typography')?.addEventListener('change', e => {
+    actions.updateSetting('typography', e.target.value);
+  });
+  panel.querySelector('#set-motion')?.addEventListener('change', e => {
+    if (e.target.value !== '__custom') {
+      actions.updateSetting('motion', e.target.value);
+    }
   });
 
-  const bgCatBar = container.querySelector('#bg-cat-bar');
-  const bgGrid = container.querySelector('#bg-thumb-grid');
+  // Backdrop tab
+  const bgCatBar = panel.querySelector('#bg-cat-bar');
+  const bgGrid = panel.querySelector('#bg-thumb-grid');
   if (bgCatBar) initSegmentedBar(bgCatBar);
 
   const bindBackdropThumbClicks = () => {
@@ -351,7 +407,7 @@ export function renderPreferencesView(container, state, actions) {
   };
   bindBackdropThumbClicks();
 
-  const catBtns = Array.from(container.querySelectorAll('[data-bg-cat]'));
+  const catBtns = Array.from(panel.querySelectorAll('[data-bg-cat]'));
   catBtns.forEach((btn, idx) => {
     btn.addEventListener('click', () => {
       const nextCat = btn.dataset.bgCat;
@@ -376,10 +432,10 @@ export function renderPreferencesView(container, state, actions) {
     });
   });
 
-  const blurCheck = container.querySelector('#set-bg-blur-enabled');
-  const blurSlider = container.querySelector('#set-bg-blur-px');
-  const blurRow = container.querySelector('#bg-blur-slider-row');
-  const blurReadout = container.querySelector('#bg-blur-readout');
+  const blurCheck = panel.querySelector('#set-bg-blur-enabled');
+  const blurSlider = panel.querySelector('#set-bg-blur-px');
+  const blurRow = panel.querySelector('#bg-blur-slider-row');
+  const blurReadout = panel.querySelector('#bg-blur-readout');
 
   const syncBlurLive = (enabled, px, persist = false) => {
     if (blurRow) blurRow.classList.toggle('is-disabled', !enabled);
@@ -404,7 +460,6 @@ export function renderPreferencesView(container, state, actions) {
     syncBlurLive(enabled, px, false);
     actions.updateSetting('backdropBlurEnabled', enabled, { skipRender: true });
   });
-
   blurSlider?.addEventListener('input', (e) => {
     const px = Number(e.target.value);
     syncBlurLive(blurCheck ? blurCheck.checked : true, px, false);
@@ -414,8 +469,35 @@ export function renderPreferencesView(container, state, actions) {
     syncBlurLive(blurCheck ? blurCheck.checked : true, px, true);
   });
 
-  container.querySelector('#set-iast').addEventListener('change', e => actions.updateSetting('showIast', e.target.checked));
-  const pronBar = container.querySelector('#pref-pron-switch');
+  // Audio tab
+  panel.querySelector('#set-sound')?.addEventListener('change', e => actions.updateSetting('sound', e.target.checked));
+  panel.querySelector('#set-voice')?.addEventListener('change', e => actions.updateSetting('voice', e.target.value));
+  panel.querySelector('#set-chant-style')?.addEventListener('change', e => actions.updateSetting('chantStyle', e.target.value));
+  panel.querySelector('#set-tanpura')?.addEventListener('change', e => actions.updateSetting('tanpura', e.target.checked));
+  panel.querySelector('#set-slow')?.addEventListener('change', e => actions.updateSetting('slowAudio', e.target.checked));
+  panel.querySelector('#test-chant-btn')?.addEventListener('click', (e) => {
+    const selectedVoice = panel.querySelector('#set-voice')?.value || state.settings.voice;
+    const selectedStyle = panel.querySelector('#set-chant-style')?.value || state.settings.chantStyle || 'anushtubh';
+    speakSanskrit('गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः । गुरुः साक्षात् परब्रह्म तस्मै श्रीगुरवे नमः ।', true, {
+      voice: selectedVoice,
+      slow: state.settings.slowAudio,
+      chantStyle: selectedStyle,
+      isMantra: true,
+      triggerEl: e.currentTarget
+    });
+  });
+  panel.querySelector('#test-voice-btn')?.addEventListener('click', (e) => {
+    const selectedVoice = panel.querySelector('#set-voice')?.value || state.settings.voice;
+    speakSanskrit('संस्कृतम्। गुरुर्ब्रह्मा गुरुर्विष्णुः।', true, {
+      voice: selectedVoice,
+      slow: state.settings.slowAudio,
+      triggerEl: e.currentTarget
+    });
+  });
+
+  // Reading & Data tab
+  panel.querySelector('#set-iast')?.addEventListener('change', e => actions.updateSetting('showIast', e.target.checked));
+  const pronBar = panel.querySelector('#pref-pron-switch');
   if (pronBar) {
     initSegmentedBar(pronBar);
     pronBar.querySelectorAll('[data-pron-style]').forEach(btn => {
@@ -433,71 +515,10 @@ export function renderPreferencesView(container, state, actions) {
       });
     });
   }
-  container.querySelector('#set-sound').addEventListener('change', e => actions.updateSetting('sound', e.target.checked));
-  container.querySelector('#set-voice').addEventListener('change', e => actions.updateSetting('voice', e.target.value));
-  container.querySelector('#set-chant-style').addEventListener('change', e => actions.updateSetting('chantStyle', e.target.value));
-  container.querySelector('#set-tanpura').addEventListener('change', e => actions.updateSetting('tanpura', e.target.checked));
-  container.querySelector('#test-chant-btn').addEventListener('click', (e) => {
-    const selectedVoice = container.querySelector('#set-voice')?.value || state.settings.voice;
-    const selectedStyle = container.querySelector('#set-chant-style')?.value || state.settings.chantStyle || 'anushtubh';
-    speakSanskrit('गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः । गुरुः साक्षात् परब्रह्म तस्मै श्रीगुरवे नमः ।', true, {
-      voice: selectedVoice,
-      slow: state.settings.slowAudio,
-      chantStyle: selectedStyle,
-      isMantra: true,
-      triggerEl: e.currentTarget
-    });
-  });
-  container.querySelector('#set-slow').addEventListener('change', e => actions.updateSetting('slowAudio', e.target.checked));
-  container.querySelector('#test-voice-btn').addEventListener('click', (e) => {
-    const selectedVoice = container.querySelector('#set-voice')?.value || state.settings.voice;
-    speakSanskrit('संस्कृतम्। गुरुर्ब्रह्मा गुरुर्विष्णुः।', true, {
-      voice: selectedVoice,
-      slow: state.settings.slowAudio,
-      triggerEl: e.currentTarget
-    });
-  });
-  container.querySelector('#set-zen').addEventListener('change', e => actions.updateSetting('zenMode', e.target.checked));
-  container.querySelector('#set-layout').addEventListener('change', e => {
-    const val = e.target.value;
-    const pairedType = {
-      trail: 'humanist',
-      grantha: 'editorial',
-      sutra: 'contrast',
-      mandala: 'swiss'
-    }[val];
-    if (pairedType) state.settings.typography = pairedType;
-    actions.updateSetting('layout', val);
-  });
-  container.querySelector('#set-typography').addEventListener('change', e => {
-    actions.updateSetting('typography', e.target.value);
-  });
-  container.querySelector('#set-motion').addEventListener('change', e => {
-    if (e.target.value !== '__custom') {
-      actions.updateSetting('motion', e.target.value);
-    }
-  });
-  const applySelectedTheme = (val) => {
-    if (val === 'indigo' || val === 'akasa-dark') {
-      state.settings.lastDarkTheme = 'akasa-dark';
-      actions.updateSetting('darkMode', true);
-    } else if (val === 'tamrapatra') {
-      state.settings.darkMode = false;
-      state.settings.lastDarkTheme = 'tamrapatra';
-      actions.updateSetting('theme', 'tamrapatra');
-    } else {
-      state.settings.darkMode = false;
-      actions.updateSetting('theme', val);
-    }
-  };
-  container.querySelector('#set-theme').addEventListener('change', e => applySelectedTheme(e.target.value));
-  container.querySelectorAll('[data-theme-swatch]').forEach(btn => {
-    btn.addEventListener('click', () => applySelectedTheme(btn.dataset.themeSwatch));
-  });
-  container.querySelector('#set-dark').addEventListener('change', e => actions.updateSetting('darkMode', e.target.checked));
-  container.querySelector('#set-unlock').addEventListener('change', e => actions.updateSetting('unlockAll', e.target.checked));
+  panel.querySelector('#set-zen')?.addEventListener('change', e => actions.updateSetting('zenMode', e.target.checked));
+  panel.querySelector('#set-unlock')?.addEventListener('change', e => actions.updateSetting('unlockAll', e.target.checked));
 
-  container.querySelector('#export-progress-btn').addEventListener('click', () => {
+  panel.querySelector('#export-progress-btn')?.addEventListener('click', () => {
     const slug = activeProfile.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'learner';
     const blob = new Blob([JSON.stringify({ profile: activeProfile, state }, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -508,9 +529,72 @@ export function renderPreferencesView(container, state, actions) {
     URL.revokeObjectURL(url);
   });
 
-  container.querySelector('#reset-progress-btn').addEventListener('click', () => {
+  panel.querySelector('#reset-progress-btn')?.addEventListener('click', () => {
     if (confirm(`Reset all XP, completed lessons, and badges for ${activeProfile.name}? Other learners are unaffected.`)) {
       actions.resetProgress();
     }
+  });
+}
+
+export function renderPreferencesView(container, state, actions) {
+  const profilesInfo = actions.getProfilesMeta();
+  const activeProfile = profilesInfo.activeProfile;
+
+  container.innerHTML = `
+    <section class="view-header">
+      <div>
+        <div class="view-eyebrow"><span class="devanagari-inline">व्यवस्था</span><span class="eyebrow-sep">/</span><span>Studio Preferences</span></div>
+        <h1 class="view-title">Preferences</h1>
+        <p class="view-sub">Jump directly to themes, sanctuary backdrops, audio, or reading settings.</p>
+      </div>
+      <div class="view-header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="open-profile-btn">← Sādhaka Profile</button>
+      </div>
+    </section>
+
+    <div class="subtab-bar segmented-tabs" id="prefs-subtab-bar" role="tablist" aria-label="Preference categories">
+      <span class="subtab-slider" aria-hidden="true"></span>
+      ${PREFS_TABS.map(tab => `
+        <button type="button" class="subtab-btn ${activePrefsTab === tab.id ? 'active' : ''}" role="tab" aria-selected="${activePrefsTab === tab.id}" data-prefs-tab="${tab.id}">${tab.label}</button>
+      `).join('')}
+    </div>
+
+    <div class="mode-panel prefs-tab-panel" id="prefs-tab-panel">
+      ${renderActivePrefsTabHtml(state, activeProfile)}
+    </div>
+  `;
+
+  container.querySelector('#open-profile-btn')?.addEventListener('click', () => {
+    actions.navigate('profile');
+  });
+
+  const prefsBar = container.querySelector('#prefs-subtab-bar');
+  const prefsPanel = container.querySelector('#prefs-tab-panel');
+  if (prefsBar) initSegmentedBar(prefsBar);
+  if (prefsPanel) bindActivePrefsTab(prefsPanel, state, actions, activeProfile);
+
+  const tabBtns = Array.from(container.querySelectorAll('[data-prefs-tab]'));
+  tabBtns.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      const nextTab = btn.dataset.prefsTab;
+      if (nextTab === activePrefsTab) return;
+      const prevIdx = tabBtns.findIndex(b => b.dataset.prefsTab === activePrefsTab);
+      const dir = idx >= prevIdx ? 1 : -1;
+      activePrefsTab = nextTab;
+      tabBtns.forEach(b => {
+        const isAct = b.dataset.prefsTab === activePrefsTab;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', String(isAct));
+      });
+      positionSubtabSlider(prefsBar, true);
+      if (prefsPanel) {
+        swapPanelSmoothly(
+          prefsPanel,
+          () => renderActivePrefsTabHtml(state, activeProfile),
+          () => bindActivePrefsTab(prefsPanel, state, actions, activeProfile),
+          dir
+        );
+      }
+    });
   });
 }
