@@ -1451,16 +1451,12 @@ html[data-ui="editorial"] .segmented-tabs {
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
-html[data-ui="editorial"] #stotra-subtab-bar.segmented-tabs,
 html[data-ui="editorial"] #prefs-subtab-bar.segmented-tabs {
   display: flex;
   width: 100%;
   flex-wrap: nowrap;
-}
-html[data-ui="editorial"] #prefs-subtab-bar.segmented-tabs {
   margin-bottom: 16px;
 }
-html[data-ui="editorial"] #stotra-subtab-bar .subtab-btn,
 html[data-ui="editorial"] #prefs-subtab-bar .subtab-btn {
   flex: 1 1 auto;
   justify-content: center;
@@ -1559,9 +1555,9 @@ html[data-ui="editorial"] .zen-single-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 html[data-ui="editorial"] .zen-nav-left {
@@ -1571,6 +1567,81 @@ html[data-ui="editorial"] .zen-nav-left {
   gap: 8px;
   flex: 0 1 auto;
   min-width: 0;
+}
+
+html[data-ui="editorial"] .zen-nav-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* Compact 3-Icon Reading-Mode Switcher (Study / All Verses / Continuous) */
+html[data-ui="editorial"] .stotra-mode-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 32px;
+  padding: 2px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--ed-shadow-sm), inset 0 1px 0 var(--ed-glass-border);
+  flex-shrink: 0;
+}
+
+html[data-ui="editorial"] .stotra-mode-icons .smi-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 26px;
+  padding: 0;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+html[data-ui="editorial"] .stotra-mode-icons .smi-btn:hover {
+  color: var(--text);
+  background: var(--bg-hover);
+}
+
+html[data-ui="editorial"] .stotra-mode-icons .smi-btn.active {
+  background: var(--seg-pill);
+  color: var(--seg-pill-fg);
+  border-color: var(--seg-pill-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+@media (hover: hover) {
+  html[data-ui="editorial"] .stotra-mode-icons .smi-btn[data-tip]:hover::after,
+  html[data-ui="editorial"] .stotra-mode-icons .smi-btn[data-tip]:focus-visible::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 7px);
+    right: 0;
+    white-space: nowrap;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.25;
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: var(--ed-glass-strong);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--ed-shadow-sm);
+    pointer-events: none;
+    z-index: 60;
+  }
 }
 
 html[data-ui="editorial"] .zen-nav-row .section-nav-bar {
@@ -3045,22 +3116,6 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
     font-size: clamp(1.18rem, 4.6vw, 1.38rem);
     line-height: 1.36;
   }
-  html[data-ui="editorial"] #stotra-subtab-bar.segmented-tabs {
-    flex-wrap: nowrap;
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-  html[data-ui="editorial"] #stotra-subtab-bar.segmented-tabs::-webkit-scrollbar {
-    display: none;
-  }
-  html[data-ui="editorial"] #stotra-subtab-bar .subtab-btn {
-    padding: 6px 10px;
-    font-size: 0.74rem;
-    white-space: nowrap;
-    flex: 1 0 auto;
-  }
   html[data-ui="editorial"] #prefs-subtab-bar .subtab-btn {
     padding: 6px 8px;
     font-size: 0.74rem;
@@ -3075,7 +3130,18 @@ html[data-ui="editorial"] .rail-backdrop[hidden] {
     margin: 8px 0 12px;
   }
   html[data-ui="editorial"] .zen-nav-left {
-    flex: 1 1 240px;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  html[data-ui="editorial"] .zen-nav-right {
+    gap: 6px;
+  }
+  html[data-ui="editorial"] .stotra-mode-icons .smi-btn {
+    width: 28px;
+  }
+  html[data-ui="editorial"] .recite-meaning-toggle {
+    padding: 0 9px;
+    font-size: 0.72rem;
   }
   html[data-ui="editorial"] .zen-nav-row .section-nav-bar {
     flex: 1 1 auto;
@@ -4093,16 +4159,17 @@ html[data-ui="editorial"] .ts-subnav-btn.active {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex-shrink: 0;
 }
 .recite-meaning-toggle {
   appearance: none;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 30px;
+  height: 32px;
   padding: 0 11px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--bg-elev);
   color: var(--text-muted);

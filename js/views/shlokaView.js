@@ -770,6 +770,26 @@ function renderVersePickerPopoverHtml(stotra, currentNum, chantedKeys) {
   `;
 }
 
+function renderStotraModeSwitcher(stotra, vLabel) {
+  const total = stotra.verses.length;
+  const studyTip = `Study · ${vLabel} (${stotraVerseNum}/${total})`;
+  const allTip = `All ${total} Verses`;
+  const reciteTip = 'Continuous Recitation';
+  return `
+    <div class="stotra-mode-icons" id="stotra-mode-switcher" role="tablist" aria-label="Reading mode">
+      <button type="button" class="smi-btn ${stotraViewMode === 'study' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'study'}" data-stotra-mode="study" data-tip="${studyTip}" aria-label="Study verse ${vLabel} (${stotraVerseNum} of ${total})">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10h10M7 14h6"/></svg>
+      </button>
+      <button type="button" class="smi-btn ${stotraViewMode === 'all' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'all'}" data-stotra-mode="all" data-tip="${allTip}" aria-label="${allTip}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      </button>
+      <button type="button" class="smi-btn ${stotraViewMode === 'recite' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'recite'}" data-stotra-mode="recite" data-tip="${reciteTip}" aria-label="Continuous hands-free recitation">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 8v8M16 8v8M4 11v2M20 11v2"/></svg>
+      </button>
+    </div>
+  `;
+}
+
 function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
   if (stotraVerseNum < 1 || stotraVerseNum > stotra.verses.length) stotraVerseNum = 1;
   const verse = stotra.verses[stotraVerseNum - 1];
@@ -803,8 +823,9 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
             chantedCountBySec
           })}
         </div>
-        <div class="recite-nav-right">
+        <div class="zen-nav-right recite-nav-right">
           <button type="button" class="recite-meaning-toggle ${reciteShowMeaning ? 'active' : ''}" id="recite-meaning-toggle" aria-pressed="${reciteShowMeaning}" title="Toggle verse meaning">Meaning</button>
+          ${renderStotraModeSwitcher(stotra, vLabel)}
         </div>
       </div>
 
@@ -860,7 +881,7 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
 
   if (stotraViewMode === 'study') {
     return `
-      <!-- Zen Single-Row Navigator: Chapter Picker -->
+      <!-- Zen Single-Row Navigator: Chapter Picker + Compact Mode Icons -->
       <div class="zen-nav-row">
         <div class="zen-nav-left">
           ${renderSectionPicker({
@@ -868,6 +889,9 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
             activeSecIdx,
             chantedCountBySec
           })}
+        </div>
+        <div class="zen-nav-right">
+          ${renderStotraModeSwitcher(stotra, vLabel)}
         </div>
       </div>
 
@@ -931,6 +955,9 @@ function renderMultiVerseModeBody(stotra, showIast, pronStyle, state) {
           activeSecIdx,
           chantedCountBySec
         }) : `<span class="all-verses-summary">${stotra.sections.length} ${stotra.sections.length === 1 ? 'Section' : 'Sections'} · ${stotra.verses.length} Verses</span>`}
+      </div>
+      <div class="zen-nav-right">
+        ${renderStotraModeSwitcher(stotra, vLabel)}
       </div>
     </div>
     <div class="stotra-full-list" id="stotra-full-list" tabindex="0" aria-label="All ${stotra.verses.length} verses and meanings">
@@ -1010,14 +1037,6 @@ function renderMultiVerseReader(stotra, isMastered, showIast, pronStyle, state) 
           <div class="shloka-title-block">
             <div class="shloka-source-tag">${stotra.source}</div>
             <h2 class="shloka-title">${stotra.title} <span class="devanagari-inline stotra-title-dev">(${stotra.sanskritTitle})</span></h2>
-          </div>
-        </div>
-        <div class="shloka-header-actions">
-          <div class="subtab-bar segmented-tabs segmented-sm" id="stotra-subtab-bar" role="tablist">
-            <span class="subtab-slider" aria-hidden="true"></span>
-            <button class="subtab-btn ${stotraViewMode === 'study' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'study'}" data-stotra-mode="study">Study · ${vLabel} (${stotraVerseNum}/${stotra.verses.length})</button>
-            <button class="subtab-btn ${stotraViewMode === 'all' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'all'}" data-stotra-mode="all">All ${stotra.verses.length} Verses</button>
-            <button class="subtab-btn ${stotraViewMode === 'recite' ? 'active' : ''}" role="tab" aria-selected="${stotraViewMode === 'recite'}" data-stotra-mode="recite" title="Hands-free continuous recitation — auto-advances verses with zero scrolling">Continuous</button>
           </div>
         </div>
       </div>
@@ -1129,6 +1148,34 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
   detachPopoverListeners();
   bindPanelAudioAndDirectSpeak(panel, shloka, state, actions);
   restoreAndTrackAllListScroll(panel, shloka.id);
+
+  // Compact Layout-Icon Mode Switcher (Study / All Verses / Continuous Recitation)
+  const stotraOrder = ['study', 'all', 'recite'];
+  panel.querySelectorAll('[data-stotra-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const nextMode = btn.dataset.stotraMode;
+      if (nextMode === stotraViewMode) return;
+      if (stotraViewMode === 'all') captureCurrentAllListScroll(panel, shloka.id);
+      const dir = stotraOrder.indexOf(nextMode) >= stotraOrder.indexOf(stotraViewMode) ? 1 : -1;
+      cancelContinuousRecite();
+      stopSanskritAudio();
+      stotraViewMode = nextMode;
+      saveShlokaPosition();
+      playChime('tap', state.settings.sound);
+
+      const showIast = state.settings.showIast;
+      const pronStyle = state.settings.pronStyle || 'easy';
+      swapPanelSmoothly(
+        panel,
+        () => renderMultiVerseModeBody(shloka, showIast, pronStyle, state),
+        () => {
+          bindMultiVersePanelEvents(panel, container, shloka, state, actions);
+          bindShlokaPronSwitch(panel, container, shloka, state, actions);
+        },
+        dir
+      );
+    });
+  });
 
   // Section Picker & Verse Picker Popovers
   const pickerBtn = panel.querySelector('#section-picker-btn');
@@ -1352,8 +1399,11 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
     const nextBtn = panel.querySelector('#zen-next-verse');
     if (nextBtn) nextBtn.disabled = stotraVerseNum >= total;
 
-    const studyTab = document.querySelector('#stotra-subtab-bar [data-stotra-mode="study"]');
-    if (studyTab) studyTab.textContent = `Study · ${vLabel} (${stotraVerseNum}/${total})`;
+    const studyTab = document.querySelector('#stotra-mode-switcher [data-stotra-mode="study"]');
+    if (studyTab) {
+      studyTab.setAttribute('data-tip', `Study · ${vLabel} (${stotraVerseNum}/${total})`);
+      studyTab.setAttribute('aria-label', `Study verse ${vLabel} (${stotraVerseNum} of ${total})`);
+    }
 
     const shortTitle = shloka.title.split('—')[0].trim().replace(/^Śrīmad\s+/i, '').replace(/^Śrī\s+/i, '');
     const trackTitle = panel.querySelector('.ytm-track-title') || document.querySelector('.ytm-track-title');
@@ -1778,8 +1828,8 @@ function bindShlokaReaderEvents(readerMain, container, shloka, isMastered, state
     }
   });
 
-  // Initialize smooth sliding segmented indicator
-  const segBar = readerMain.querySelector('#single-subtab-bar, #stotra-subtab-bar');
+  // Initialize smooth sliding segmented indicator (single-verse shlokas only)
+  const segBar = readerMain.querySelector('#single-subtab-bar');
   if (segBar) initSegmentedBar(segBar);
 
   if (!shloka.isMultiVerse) {
@@ -1870,41 +1920,6 @@ function bindShlokaReaderEvents(readerMain, container, shloka, isMastered, state
       bindMultiVersePanelEvents(modePanel, container, shloka, state, actions);
       bindShlokaPronSwitch(modePanel, container, shloka, state, actions);
     }
-
-    const stotraOrder = ['study', 'all', 'recite'];
-    readerMain.querySelectorAll('[data-stotra-mode]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const nextMode = btn.dataset.stotraMode;
-        if (nextMode === stotraViewMode) return;
-        if (stotraViewMode === 'all') captureCurrentAllListScroll(modePanel, shloka.id);
-        const dir = stotraOrder.indexOf(nextMode) >= stotraOrder.indexOf(stotraViewMode) ? 1 : -1;
-        cancelContinuousRecite();
-        stopSanskritAudio();
-        stotraViewMode = nextMode;
-        saveShlokaPosition();
-        playChime('tap', state.settings.sound);
-
-        // Smoothly glide sliding tab pill without rebuilding the tab bar
-        readerMain.querySelectorAll('[data-stotra-mode]').forEach(b => {
-          const isAct = b.dataset.stotraMode === stotraViewMode;
-          b.classList.toggle('active', isAct);
-          b.setAttribute('aria-selected', String(isAct));
-        });
-        positionSubtabSlider(readerMain.querySelector('#stotra-subtab-bar'), true);
-
-        const showIast = state.settings.showIast;
-        const pronStyle = state.settings.pronStyle || 'easy';
-        swapPanelSmoothly(
-          modePanel,
-          () => renderMultiVerseModeBody(shloka, showIast, pronStyle, state),
-          () => {
-            bindMultiVersePanelEvents(modePanel, container, shloka, state, actions);
-            bindShlokaPronSwitch(modePanel, container, shloka, state, actions);
-          },
-          dir
-        );
-      });
-    });
   }
 }
 
