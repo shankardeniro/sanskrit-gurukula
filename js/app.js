@@ -942,7 +942,9 @@ function renderTopbarLibraryPicker() {
           ? 'Complete Stotra'
           : (s.id === 'narasimha-kavacham' || s.id === 'narayana-kavacham')
             ? 'Complete Kavacam'
-            : s.difficulty;
+            : s.id === 'hanuman-chalisa'
+              ? 'Complete Cālīsā'
+              : s.difficulty;
     return `
       <button type="button" class="shloka-nav-item ${s.id === activeId ? 'active' : ''}" data-shloka-id="${s.id}">
         <div class="sni-top">
@@ -1323,8 +1325,8 @@ function getCommandItems(query = '') {
     }
   }
 
-  // Direct Vishnu / Shiva / Aditya / Narasimha / Narayana verse number jump
-  const stotraMatch = ql.match(/(vishnu|shiva|aditya|narasimha|narashima|nrisimha|nrsimha|narayana|narayan|kavacham|kavacam)\s+(\d{1,3})/);
+  // Direct Vishnu / Shiva / Aditya / Narasimha / Narayana / Hanuman verse number jump
+  const stotraMatch = ql.match(/(vishnu|shiva|aditya|narasimha|narashima|nrisimha|nrsimha|narayana|narayan|kavacham|kavacam|hanuman|hanumaan|chalisa|calisa)\s+(d[1-3]|\d{1,3})/);
   if (stotraMatch) {
     const key = stotraMatch[1];
     const id = key === 'vishnu'
@@ -1335,10 +1337,13 @@ function getCommandItems(query = '') {
           ? 'aditya-hridayam'
           : (key === 'narayana' || key === 'narayan')
             ? 'narayana-kavacham'
-            : 'narasimha-kavacham';
+            : (key === 'hanuman' || key === 'hanumaan' || key === 'chalisa' || key === 'calisa')
+              ? 'hanuman-chalisa'
+              : 'narasimha-kavacham';
     const st = SHLOKAS.find(s => s.id === id);
     const vLbl = stotraMatch[2];
-    const found = st?.verses?.find(v => v.label === vLbl || String(v.num) === vLbl);
+    const found = st?.verses?.find(v => v.label?.toUpperCase() === vLbl.toUpperCase())
+      || st?.verses?.find(v => String(v.num) === vLbl);
     if (found) {
       const lbl = found.label || String(found.num);
       items.push({
@@ -1361,7 +1366,9 @@ function getCommandItems(query = '') {
       ? ' narasimha narashima nrisimha nrsimha kavacham kavacam'
       : s.id === 'narayana-kavacham'
         ? ' narayana narayan kavacham kavacam bhagavatam'
-        : '';
+        : s.id === 'hanuman-chalisa'
+          ? ' hanuman hanumaan chalisa calisa tulasidasa tulsi bajrangbali doha chaupai'
+          : '';
     return {
       group: 'Scriptures',
       title: s.title.split('—')[0].trim(),

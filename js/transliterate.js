@@ -18,7 +18,11 @@ const CONSONANTS_IAST = {
   'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
   'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm',
   'य': 'y', 'र': 'r', 'ल': 'l', 'ळ': 'ḷ', 'व': 'v',
-  'श': 'ś', 'ष': 'ṣ', 'स': 's', 'ह': 'h'
+  'श': 'ś', 'ष': 'ṣ', 'स': 's', 'ह': 'h',
+  'क़': 'q', 'ख़': 'k̲h̲', 'ग़': 'ġ', 'ज़': 'z', 'ड़': 'ṛ', 'ढ़': 'ṛh', 'फ़': 'f'
+};
+const NUKTA_IAST = {
+  'क': 'q', 'ख': 'k̲h̲', 'ग': 'ġ', 'ज': 'z', 'ड': 'ṛ', 'ढ': 'ṛh', 'फ': 'f'
 };
 
 const VOWELS_EASY = {
@@ -36,7 +40,11 @@ const CONSONANTS_EASY = {
   'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
   'प': 'p', 'फ': 'ph', 'ब': 'b', 'भ': 'bh', 'म': 'm',
   'य': 'y', 'र': 'r', 'ल': 'l', 'ळ': 'l', 'व': 'v',
-  'श': 'sh', 'ष': 'sh', 'स': 's', 'ह': 'h'
+  'श': 'sh', 'ष': 'sh', 'स': 's', 'ह': 'h',
+  'क़': 'q', 'ख़': 'kh', 'ग़': 'g', 'ज़': 'z', 'ड़': 'r', 'ढ़': 'rh', 'फ़': 'f'
+};
+const NUKTA_EASY = {
+  'क': 'q', 'ख': 'kh', 'ग': 'g', 'ज': 'z', 'ड': 'r', 'ढ': 'rh', 'फ': 'f'
 };
 
 export function devToIast(text) {
@@ -45,7 +53,12 @@ export function devToIast(text) {
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     if (CONSONANTS_IAST[ch]) {
-      out += CONSONANTS_IAST[ch];
+      if (text[i + 1] === '़') {
+        out += NUKTA_IAST[ch] || CONSONANTS_IAST[ch];
+        i += 1;
+      } else {
+        out += CONSONANTS_IAST[ch];
+      }
       const nxt = text[i + 1];
       if (nxt === '्') {
         i += 1;
@@ -84,7 +97,12 @@ export function devToEasyEnglish(text) {
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     if (CONSONANTS_EASY[ch]) {
-      out += CONSONANTS_EASY[ch];
+      if (text[i + 1] === '़') {
+        out += NUKTA_EASY[ch] || CONSONANTS_EASY[ch];
+        i += 1;
+      } else {
+        out += CONSONANTS_EASY[ch];
+      }
       const nxt = text[i + 1];
       if (nxt === '्') {
         i += 1;
