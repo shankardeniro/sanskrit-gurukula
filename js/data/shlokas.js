@@ -13,6 +13,7 @@ import { SHIVA_SAHASRANAMAM } from './shivaSahasranamam.js';
 import { BHAGAVAD_GITA } from './bhagavadGita.js';
 import { ADITYA_HRIDAYAM } from './adityaHridayam.js';
 import { NARASIMHA_KAVACHAM } from './narasimhaKavacham.js';
+import { NARAYANA_KAVACHAM } from './narayanaKavacham.js';
 
 export const SHLOKAS = [
   VISHNU_SAHASRANAMAM,
@@ -20,6 +21,7 @@ export const SHLOKAS = [
   BHAGAVAD_GITA,
   ADITYA_HRIDAYAM,
   NARASIMHA_KAVACHAM,
+  NARAYANA_KAVACHAM,
   {
     id: 'guru-vandana',
     title: 'Gurur Brahmā — Invocation to the Teacher',

@@ -940,7 +940,7 @@ function renderTopbarLibraryPicker() {
         ? '18 Chapters · 700 Verses'
         : s.id === 'aditya-hridayam'
           ? 'Complete Stotra'
-          : s.id === 'narasimha-kavacham'
+          : (s.id === 'narasimha-kavacham' || s.id === 'narayana-kavacham')
             ? 'Complete Kavacam'
             : s.difficulty;
     return `
@@ -1323,8 +1323,8 @@ function getCommandItems(query = '') {
     }
   }
 
-  // Direct Vishnu / Shiva / Aditya / Narasimha verse number jump
-  const stotraMatch = ql.match(/(vishnu|shiva|aditya|narasimha|narashima|nrisimha|nrsimha|kavacham|kavacam)\s+(\d{1,3})/);
+  // Direct Vishnu / Shiva / Aditya / Narasimha / Narayana verse number jump
+  const stotraMatch = ql.match(/(vishnu|shiva|aditya|narasimha|narashima|nrisimha|nrsimha|narayana|narayan|kavacham|kavacam)\s+(\d{1,3})/);
   if (stotraMatch) {
     const key = stotraMatch[1];
     const id = key === 'vishnu'
@@ -1333,7 +1333,9 @@ function getCommandItems(query = '') {
         ? 'shiva-sahasranamam'
         : key === 'aditya'
           ? 'aditya-hridayam'
-          : 'narasimha-kavacham';
+          : (key === 'narayana' || key === 'narayan')
+            ? 'narayana-kavacham'
+            : 'narasimha-kavacham';
     const st = SHLOKAS.find(s => s.id === id);
     const vLbl = stotraMatch[2];
     const found = st?.verses?.find(v => v.label === vLbl || String(v.num) === vLbl);
@@ -1355,7 +1357,11 @@ function getCommandItems(query = '') {
     const cleanSource = s.source
       .replace(/\s*·\s*All\s+\d+\s+Verses/i, '')
       .replace(/\s*·\s*\d+\s+Verses/i, '');
-    const aliasText = s.id === 'narasimha-kavacham' ? ' narasimha narashima nrisimha nrsimha kavacham kavacam' : '';
+    const aliasText = s.id === 'narasimha-kavacham'
+      ? ' narasimha narashima nrisimha nrsimha kavacham kavacam'
+      : s.id === 'narayana-kavacham'
+        ? ' narayana narayan kavacham kavacam bhagavatam'
+        : '';
     return {
       group: 'Scriptures',
       title: s.title.split('—')[0].trim(),
