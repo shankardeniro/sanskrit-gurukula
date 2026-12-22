@@ -1,4 +1,4 @@
-// Complete Śrī Viṣṇu Sahasranāma Stotram (Pūrva Pīṭhikā + Dhyānam + All 108 Canonical Verses · 1,000 Names)
+// Complete Śrī Viṣṇu Sahasranāma Stotram (Pūrva P1–P22 + Nyāsa & Dhyānam N1, D1–D7 + 108 Verses + Uttara U1–U33)
 // Source: Mahābhārata, Anuśāsana Parva (Ch. 149) · Meanings grounded in Śaṅkara's Bhāṣya
 
 export const VISHNU_SAHASRANAMAM = {
@@ -6,8 +6,8 @@ export const VISHNU_SAHASRANAMAM = {
   "isMultiVerse": true,
   "title": "Śrī Viṣṇu Sahasranāmam — The 1,000 Sacred Names",
   "sanskritTitle": "श्रीविष्णुसहस्रनामस्तोत्रम्",
-  "source": "Mahābhārata (Anuśāsana Parva · Ch. 149 · Pūrva Pīṭhikā + 108 Verses)",
-  "difficulty": "Pūrva Pīṭhikā + 1,000 Sacred Names",
+  "source": "Mahābhārata (Anuśāsana Parva · Ch. 149 · Pūrva, Dhyānam, 108 Verses & Phalaśruti)",
+  "difficulty": "Complete Stotra · 1,000 Sacred Names",
   "moduleRequired": 1,
   "meter": "Anuṣṭubh (Śloka)",
   "xpReward": 200,
@@ -18,111 +18,398 @@ export const VISHNU_SAHASRANAMAM = {
     "shortLabel": "Rajalakshmee",
     "channel": "Rajshri Soul",
     "durationSec": 2022,
-    "skipVerses": [2],
+    "skipVerses": [
+      2
+    ],
     "verseEnds": {
       "1": 27.3,
       "7": 87.5,
-      "9": 111.0,
-      "23": 315.0,
-      "28": 459.5,
-      "135": 1541.5
+      "9": 111,
+      "23": 315,
+      "30": 459.5,
+      "137": 1541.5
     },
     "anchors": [
-      [1.0, 17.0],
-      [3.0, 27.5],
-      [4.5, 44.1],
-      [5.5, 54.0],
-      [6.0, 59.4],
-      [6.33, 64.8],
-      [7.0, 76.0],
-      [8.0, 89.5],
-      [9.0, 101.0],
-      [10.0, 113.5],
-      [11.0, 123.0],
-      [12.0, 132.4],
-      [13.0, 143.4],
-      [14.5, 158.9],
-      [16.0, 174.4],
-      [17.0, 186.0],
-      [18.0, 195.6],
-      [19.0, 206.5],
-      [20.0, 216.2],
-      [23.0, 245.5],
-      [24.0, 372.5],
-      [25.0, 399.0],
-      [26.0, 415.0],
-      [27.0, 423.5],
-      [28.0, 439.0],
-      [29.0, 464.5],
-      [30.0, 475.5],
-      [31.0, 486.0],
-      [32.0, 495.9],
-      [33.0, 506.5],
-      [35.5, 533.0],
-      [36.5, 544.0],
-      [37.0, 549.0],
-      [38.5, 564.0],
-      [40.5, 585.0],
-      [42.0, 600.0],
-      [44.0, 619.1],
-      [45.0, 629.9],
-      [47.0, 649.8],
-      [48.0, 660.0],
-      [50.5, 685.4],
-      [52.0, 701.0],
-      [53.5, 718.0],
-      [54.5, 728.1],
-      [55.5, 736.9],
-      [57.0, 752.2],
-      [58.0, 762.4],
-      [59.5, 777.0],
-      [61.0, 791.5],
-      [62.0, 800.1],
-      [63.0, 809.9],
-      [64.0, 820.0],
-      [65.5, 836.0],
-      [67.0, 851.0],
-      [69.0, 870.5],
-      [71.5, 897.0],
-      [72.5, 906.8],
-      [73.5, 917.1],
-      [76.0, 942.8],
-      [79.0, 972.6],
-      [80.5, 988.0],
-      [81.0, 993.0],
-      [84.0, 1023.6],
-      [86.5, 1049.0],
-      [88.5, 1068.4],
-      [89.5, 1080.0],
-      [91.0, 1094.8],
-      [92.5, 1111.1],
-      [93.5, 1121.5],
-      [95.0, 1136.5],
-      [98.0, 1166.0],
-      [100.0, 1186.7],
-      [101.0, 1195.5],
-      [102.5, 1210.0],
-      [105.5, 1240.0],
-      [106.5, 1249.8],
-      [107.5, 1258.9],
-      [108.5, 1269.6],
-      [110.5, 1289.7],
-      [111.5, 1300.0],
-      [112.5, 1311.0],
-      [115.0, 1336.0],
-      [116.0, 1345.4],
-      [120.5, 1391.0],
-      [123.0, 1414.8],
-      [125.5, 1438.3],
-      [126.5, 1448.7],
-      [129.0, 1470.7],
-      [131.0, 1491.0],
-      [132.0, 1500.6],
-      [134.5, 1526.0],
-      [135.0, 1530.8],
-      [136.0, 1544.5],
-      [136.5, 1550.0],
-      [137.0, 1556.0]
+      [
+        1,
+        17
+      ],
+      [
+        3,
+        27.5
+      ],
+      [
+        4.5,
+        44.1
+      ],
+      [
+        5.5,
+        54
+      ],
+      [
+        6,
+        59.4
+      ],
+      [
+        6.33,
+        64.8
+      ],
+      [
+        7,
+        76
+      ],
+      [
+        8,
+        89.5
+      ],
+      [
+        9,
+        101
+      ],
+      [
+        10,
+        113.5
+      ],
+      [
+        11,
+        123
+      ],
+      [
+        12,
+        132.4
+      ],
+      [
+        13,
+        143.4
+      ],
+      [
+        14.5,
+        158.9
+      ],
+      [
+        16,
+        174.4
+      ],
+      [
+        17,
+        186
+      ],
+      [
+        18,
+        195.6
+      ],
+      [
+        19,
+        206.5
+      ],
+      [
+        20,
+        216.2
+      ],
+      [
+        23,
+        245.5
+      ],
+      [
+        26,
+        372.5
+      ],
+      [
+        27,
+        399
+      ],
+      [
+        28,
+        415
+      ],
+      [
+        29,
+        423.5
+      ],
+      [
+        30,
+        439
+      ],
+      [
+        31,
+        464.5
+      ],
+      [
+        32,
+        475.5
+      ],
+      [
+        33,
+        486
+      ],
+      [
+        34,
+        495.9
+      ],
+      [
+        35,
+        506.5
+      ],
+      [
+        37.5,
+        533
+      ],
+      [
+        38.5,
+        544
+      ],
+      [
+        39,
+        549
+      ],
+      [
+        40.5,
+        564
+      ],
+      [
+        42.5,
+        585
+      ],
+      [
+        44,
+        600
+      ],
+      [
+        46,
+        619.1
+      ],
+      [
+        47,
+        629.9
+      ],
+      [
+        49,
+        649.8
+      ],
+      [
+        50,
+        660
+      ],
+      [
+        52.5,
+        685.4
+      ],
+      [
+        54,
+        701
+      ],
+      [
+        55.5,
+        718
+      ],
+      [
+        56.5,
+        728.1
+      ],
+      [
+        57.5,
+        736.9
+      ],
+      [
+        59,
+        752.2
+      ],
+      [
+        60,
+        762.4
+      ],
+      [
+        61.5,
+        777
+      ],
+      [
+        63,
+        791.5
+      ],
+      [
+        64,
+        800.1
+      ],
+      [
+        65,
+        809.9
+      ],
+      [
+        66,
+        820
+      ],
+      [
+        67.5,
+        836
+      ],
+      [
+        69,
+        851
+      ],
+      [
+        71,
+        870.5
+      ],
+      [
+        73.5,
+        897
+      ],
+      [
+        74.5,
+        906.8
+      ],
+      [
+        75.5,
+        917.1
+      ],
+      [
+        78,
+        942.8
+      ],
+      [
+        81,
+        972.6
+      ],
+      [
+        82.5,
+        988
+      ],
+      [
+        83,
+        993
+      ],
+      [
+        86,
+        1023.6
+      ],
+      [
+        88.5,
+        1049
+      ],
+      [
+        90.5,
+        1068.4
+      ],
+      [
+        91.5,
+        1080
+      ],
+      [
+        93,
+        1094.8
+      ],
+      [
+        94.5,
+        1111.1
+      ],
+      [
+        95.5,
+        1121.5
+      ],
+      [
+        97,
+        1136.5
+      ],
+      [
+        100,
+        1166
+      ],
+      [
+        102,
+        1186.7
+      ],
+      [
+        103,
+        1195.5
+      ],
+      [
+        104.5,
+        1210
+      ],
+      [
+        107.5,
+        1240
+      ],
+      [
+        108.5,
+        1249.8
+      ],
+      [
+        109.5,
+        1258.9
+      ],
+      [
+        110.5,
+        1269.6
+      ],
+      [
+        112.5,
+        1289.7
+      ],
+      [
+        113.5,
+        1300
+      ],
+      [
+        114.5,
+        1311
+      ],
+      [
+        117,
+        1336
+      ],
+      [
+        118,
+        1345.4
+      ],
+      [
+        122.5,
+        1391
+      ],
+      [
+        125,
+        1414.8
+      ],
+      [
+        127.5,
+        1438.3
+      ],
+      [
+        128.5,
+        1448.7
+      ],
+      [
+        131,
+        1470.7
+      ],
+      [
+        133,
+        1491
+      ],
+      [
+        134,
+        1500.6
+      ],
+      [
+        136.5,
+        1526
+      ],
+      [
+        137,
+        1530.8
+      ],
+      [
+        138,
+        1544.5
+      ],
+      [
+        138.5,
+        1550
+      ],
+      [
+        139,
+        1556
+      ]
     ]
   },
   "verseLines": [
@@ -133,7 +420,7 @@ export const VISHNU_SAHASRANAMAM = {
     "viśvaṃ viṣṇur vaṣaṭkāro bhūta-bhavya-bhavat-prabhuḥ |",
     "bhūta-kṛd bhūta-bhṛd bhāvo bhūtātmā bhūta-bhāvanaḥ ||"
   ],
-  "intro": "Begins with the traditional Opening Invocations, the immortal Mahābhārata dialogue (Śrī Vaiśampāyana Uvāca, Yudhiṣṭhira Uvāca, and Śrī Bhīṣma Uvāca), and Dhyānam meditation verses—followed by all 108 canonical verses (1,000 Sacred Names) with complete meanings and recitation.",
+  "intro": "Aligned with the complete Śaṅkara Bhāṣya & M. S. Subbulakshmi recension: opens with the 22-verse Pūrvapīṭhikā (P1–P22), Nyāsa & 7-verse Dhyānam (N1, D1–D7, including Kṣīrodanvat-pradeśe & Bhūḥ pādau), all 108 canonical Stotram verses (1,000 Sacred Names), and the complete 33-verse Uttarapīṭhikā / Phalaśruti & concluding prayers (U1–U33, through Kāyena Vācā).",
   "sections": [
     {
       "id": "p1",
@@ -158,16 +445,16 @@ export const VISHNU_SAHASRANAMAM = {
       "title": "Nyāsa & Dhyānam",
       "range": [
         23,
-        28
+        30
       ],
-      "displayRange": "N1, D1–D5"
+      "displayRange": "N1, D1–D7"
     },
     {
       "id": "s1",
       "title": "I. Primal Glory",
       "range": [
-        29,
-        40
+        31,
+        42
       ],
       "displayRange": "1–12"
     },
@@ -175,8 +462,8 @@ export const VISHNU_SAHASRANAMAM = {
       "id": "s2",
       "title": "II. Cosmic Forms",
       "range": [
-        41,
-        52
+        43,
+        54
       ],
       "displayRange": "13–24"
     },
@@ -184,8 +471,8 @@ export const VISHNU_SAHASRANAMAM = {
       "id": "s3",
       "title": "III. Light & Grace",
       "range": [
-        53,
-        64
+        55,
+        66
       ],
       "displayRange": "25–36"
     },
@@ -193,8 +480,8 @@ export const VISHNU_SAHASRANAMAM = {
       "id": "s4",
       "title": "IV. Dharma & Refuge",
       "range": [
-        65,
-        76
+        67,
+        78
       ],
       "displayRange": "37–48"
     },
@@ -202,8 +489,8 @@ export const VISHNU_SAHASRANAMAM = {
       "id": "s5",
       "title": "V. Bliss & Avatars",
       "range": [
-        77,
-        88
+        79,
+        90
       ],
       "displayRange": "49–60"
     },
@@ -211,8 +498,8 @@ export const VISHNU_SAHASRANAMAM = {
       "id": "s6",
       "title": "VI. Garland of Śrī & Brahman",
       "range": [
-        89,
-        100
+        91,
+        102
       ],
       "displayRange": "61–72"
     },
@@ -220,8 +507,8 @@ export const VISHNU_SAHASRANAMAM = {
       "id": "s7",
       "title": "VII. Infinite & Beloved",
       "range": [
-        101,
-        112
+        103,
+        114
       ],
       "displayRange": "73–84"
     },
@@ -229,8 +516,8 @@ export const VISHNU_SAHASRANAMAM = {
       "id": "s8",
       "title": "VIII. Subtle & Sovereign",
       "range": [
-        113,
-        124
+        115,
+        126
       ],
       "displayRange": "85–96"
     },
@@ -238,10 +525,28 @@ export const VISHNU_SAHASRANAMAM = {
       "id": "s9",
       "title": "IX. Yajña & Protection",
       "range": [
-        125,
-        136
+        127,
+        138
       ],
       "displayRange": "97–108"
+    },
+    {
+      "id": "u1",
+      "title": "Uttara · Phalaśruti (Fruits of Recitation)",
+      "range": [
+        139,
+        160
+      ],
+      "displayRange": "U1–U22"
+    },
+    {
+      "id": "u2",
+      "title": "Uttara · Concluding Stutis & Samarpaṇam",
+      "range": [
+        161,
+        171
+      ],
+      "displayRange": "U23–U33"
     }
   ],
   "verses": [
@@ -1154,7 +1459,101 @@ export const VISHNU_SAHASRANAMAM = {
       "num": 24,
       "label": "D1",
       "section": "dhyana",
-      "speaker": "Dhyānam · Om Namo Bhagavate Vasudevaya · ॐ नमो भगवते वासुदेवाय",
+      "speaker": "Dhyānam · ध्यानम्",
+      "lines": [
+        "क्षीरोदन्वत्प्रदेशे शुचिमणिविलसत्सैकते मौक्तिकानां",
+        "मालाक्लृप्तासनस्थः स्फटिकमणिनिभैर्मौक्तिकैर्मण्डिताङ्गः ।",
+        "शुभ्रैरभ्रैरदभ्रैरुपरि विरचितैर्मुक्तपीयूषवर्षैः",
+        "आनन्दी नः पुनीयादरिनलिनगदाशङ्खपाणिर्मुकुन्दः ॥"
+      ],
+      "iast": [
+        "kṣīrodanvatpradeśe śucimaṇivilasatsaikate mauktikānāṃ",
+        "mālāklṛptāsanasthaḥ sphaṭikamaṇinibhairmauktikairmaṇḍitāṅgaḥ |",
+        "śubhrairabhrairadabhrairupari viracitairmuktapīyūṣavarṣaiḥ",
+        "ānandī naḥ punīyādarinalinagadāśaṅkhapāṇirmukundaḥ ||"
+      ],
+      "meaning": "May the blissful Lord Mukunda—seated on a throne woven of pearl garlands upon the jewel-gleaming shores of the Milky Ocean, adorned with crystal-pure pearls, bathed by abundant white clouds showering nectar from above, and holding the discus, lotus, mace, and conch—purify us all.",
+      "words": [
+        {
+          "surface": "क्षीरोदन्वत्प्रदेशे",
+          "split": "क्षीर + उदन्वत् + प्रदेशे",
+          "meaning": "in the region of the Ocean of Milk"
+        },
+        {
+          "surface": "मौक्तिकैर्मण्डिताङ्गः",
+          "split": "मौक्तिकैः + मण्डित + अङ्गः",
+          "meaning": "whose limbs are adorned with luminous pearls"
+        },
+        {
+          "surface": "मुक्तपीयूषवर्षैः",
+          "split": "मुक्त + पीयूष + वर्षैः",
+          "meaning": "by showers of released divine nectar"
+        },
+        {
+          "surface": "अरिनलिनगदाशङ्खपाणिः",
+          "split": "अरि + नलिन + गदा + शङ्ख + पाणिः",
+          "meaning": "holding discus, lotus, mace, and conch in His hands"
+        },
+        {
+          "surface": "पुनीयान्मुकुन्दः",
+          "split": "पुनीयात् + मुकुन्दः",
+          "meaning": "may Mukunda (giver of liberation) purify us"
+        }
+      ],
+      "note": "Classic opening Dhyāna śloka in the grand 21-syllable Sragdharā meter, visualizing Lord Mukunda beside the Kṣīra Sāgara."
+    },
+    {
+      "num": 25,
+      "label": "D2",
+      "section": "dhyana",
+      "speaker": "",
+      "lines": [
+        "भूः पादौ यस्य नाभिर्वियदसुरनिलश्चन्द्रसूर्यौ च नेत्रे",
+        "कर्णावाशाः शिरो द्यौर्मुखमपि दहनो यस्य वास्तेयमब्धिः ।",
+        "अन्तःस्थं यस्य विश्वं सुरनरखगगोभोगिगन्धर्वदैत्यैः",
+        "चित्रं रंरम्यते तं त्रिभुवनवपुषं विष्णुमीशं नमामि ॥"
+      ],
+      "iast": [
+        "bhūḥ pādau yasya nābhirviyadasuranilaścandra-sūryau ca netre",
+        "karṇāvāśāḥ śiro dyaurmukhamapi dahano yasya vāsteyamabdhiḥ |",
+        "antaḥsthaṃ yasya viśvaṃ suranarakhagagobhogigandharvadaityaiḥ",
+        "citraṃ raṃramyate taṃ tribhuvanavapuṣaṃ viṣṇumīśaṃ namāmi ||"
+      ],
+      "meaning": "I bow to Lord Viṣṇu, whose very body is the three worlds—whose feet are the earth, navel the sky, breath the wind, eyes the sun and moon, ears the directions, head the heavens, mouth the sacred fire, abdomen the vast ocean, and within whom this wondrous universe of gods, humans, birds, kine, serpents, celestials, and titans sports eternally.",
+      "words": [
+        {
+          "surface": "भूः पादौ यस्य",
+          "split": "भूः + पादौ + यस्य",
+          "meaning": "whose feet are the Earth"
+        },
+        {
+          "surface": "नाभिर्वियत्",
+          "split": "नाभिः + वियत्",
+          "meaning": "whose navel is the sky / space"
+        },
+        {
+          "surface": "चन्द्रसूर्यौ च नेत्रे",
+          "split": "चन्द्रसूर्यौ + च + नेत्रे",
+          "meaning": "and whose two eyes are the Moon and Sun"
+        },
+        {
+          "surface": "त्रिभुवनवपुषं",
+          "split": "त्रिभुवन + वपुषम्",
+          "meaning": "having the three worlds as His cosmic form (Viśvarūpa)"
+        },
+        {
+          "surface": "रंरम्यते",
+          "split": "रंरम्यते (√रम् intensive)",
+          "meaning": "sports / delights continuously"
+        }
+      ],
+      "note": "Sragdharā meter — cosmic Viśvarūpa meditation echoing the Puruṣa Sūkta and Bhagavad Gītā Ch. 11."
+    },
+    {
+      "num": 26,
+      "label": "D3",
+      "section": "dhyana",
+      "speaker": "",
       "lines": [
         "ॐ नमो भगवते वासुदेवाय ।",
         "शान्ताकारं भुजगशयनं पद्मनाभं सुरेशं",
@@ -1200,8 +1599,8 @@ export const VISHNU_SAHASRANAMAM = {
       "note": "Begins with the sacred 12-syllable Dvādaśākṣara Mantra (ॐ नमो भगवते वासुदेवाय) followed by the most beloved Viṣṇu meditation verse!"
     },
     {
-      "num": 25,
-      "label": "D2",
+      "num": 27,
+      "label": "D4",
       "section": "dhyana",
       "speaker": "",
       "lines": [
@@ -1242,8 +1641,8 @@ export const VISHNU_SAHASRANAMAM = {
       "note": "Rich visual imagery used in traditional Dhyāna (meditation) to steady the mind before chanting the 1,000 Sacred Names."
     },
     {
-      "num": 26,
-      "label": "D3",
+      "num": 28,
+      "label": "D5",
       "section": "dhyana",
       "speaker": "",
       "lines": [
@@ -1280,8 +1679,8 @@ export const VISHNU_SAHASRANAMAM = {
       "note": "Notice the 4th Case (Dative) endings -आय and -ए (आदिभूताय, भूभृते, रूपाय, विष्णवे, प्रभविष्णवे) all linked to नमः!"
     },
     {
-      "num": 27,
-      "label": "D4",
+      "num": 29,
+      "label": "D6",
       "section": "dhyana",
       "speaker": "",
       "lines": [
@@ -1322,8 +1721,8 @@ export const VISHNU_SAHASRANAMAM = {
       "note": "The prefix स- ('accompanied by / adorned with') repeats rhythmically: सशङ्खचक्रं, सकिरीटकुण्डलं, सपीतवस्त्रं, सहारवक्षःस्थल!"
     },
     {
-      "num": 28,
-      "label": "D5",
+      "num": 30,
+      "label": "D7",
       "section": "dhyana",
       "speaker": "",
       "lines": [
@@ -1374,7 +1773,7 @@ export const VISHNU_SAHASRANAMAM = {
       "note": "Spot the Sanskrit Dual Instrumental ending -भ्याम् in रुक्मिणीसत्यभामाभ्याम् ('together with the two—Rukmiṇī and Satyabhāmā')! This closes Dhyānam right before Verse 1."
     },
     {
-      "num": 29,
+      "num": 31,
       "section": "s1",
       "lines": [
         "विश्वं विष्णुर्वषट्कारो भूतभव्यभवत्प्रभुः ।",
@@ -1412,7 +1811,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": "Hariḥ Om · ॥ हरिः ॐ ॥ — The 1,000 Sacred Names"
     },
     {
-      "num": 30,
+      "num": 32,
       "section": "s1",
       "lines": [
         "पूतात्मा परमात्मा च मुक्तानां परमा गतिः ।",
@@ -1450,7 +1849,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 31,
+      "num": 33,
       "section": "s1",
       "lines": [
         "योगो योगविदां नेता प्रधानपुरुषेश्वरः ।",
@@ -1488,7 +1887,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 32,
+      "num": 34,
       "section": "s1",
       "lines": [
         "सर्वः शर्वः शिवः स्थाणुर्भूतादिर्निधिरव्ययः ।",
@@ -1526,7 +1925,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 33,
+      "num": 35,
       "section": "s1",
       "lines": [
         "स्वयंभूः शम्भुरादित्यः पुष्कराक्षो महास्वनः ।",
@@ -1564,7 +1963,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 34,
+      "num": 36,
       "section": "s1",
       "lines": [
         "अप्रमेयो हृषीकेशः पद्मनाभोऽमरप्रभुः ।",
@@ -1602,7 +2001,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 35,
+      "num": 37,
       "section": "s1",
       "lines": [
         "अग्राह्यः शाश्वतः कृष्णो लोहिताक्षः प्रतर्दनः ।",
@@ -1640,7 +2039,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 36,
+      "num": 38,
       "section": "s1",
       "lines": [
         "ईशानः प्राणदः प्राणो ज्येष्ठः श्रेष्ठः प्रजापतिः ।",
@@ -1678,7 +2077,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 37,
+      "num": 39,
       "section": "s1",
       "lines": [
         "ईश्वरो विक्रमी धन्वी मेधावी विक्रमः क्रमः ।",
@@ -1716,7 +2115,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 38,
+      "num": 40,
       "section": "s1",
       "lines": [
         "सुरेशः शरणं शर्म विश्वरेताः प्रजाभवः ।",
@@ -1754,7 +2153,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 39,
+      "num": 41,
       "section": "s1",
       "lines": [
         "अजः सर्वेश्वरः सिद्धः सिद्धिः सर्वादिरच्युतः ।",
@@ -1792,7 +2191,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 40,
+      "num": 42,
       "section": "s1",
       "lines": [
         "वसुर्वसुमनाः सत्यः समात्माऽसम्मितः समः ।",
@@ -1830,7 +2229,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 41,
+      "num": 43,
       "section": "s2",
       "lines": [
         "रुद्रो बहुशिरा बभ्रुर्विश्वयोनिः शुचिश्रवाः ।",
@@ -1868,7 +2267,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 42,
+      "num": 44,
       "section": "s2",
       "lines": [
         "सर्वगः सर्वविद्भानुर्विष्वक्सेनो जनार्दनः ।",
@@ -1906,7 +2305,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 43,
+      "num": 45,
       "section": "s2",
       "lines": [
         "लोकाध्यक्षः सुराध्यक्षो धर्माध्यक्षः कृताकृतः ।",
@@ -1944,7 +2343,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 44,
+      "num": 46,
       "section": "s2",
       "lines": [
         "भ्राजिष्णुर्भोजनं भोक्ता सहिष्णुर्जगदादिजः ।",
@@ -1982,7 +2381,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 45,
+      "num": 47,
       "section": "s2",
       "lines": [
         "उपेन्द्रो वामनः प्रांशुरमोघः शुचिरूर्जितः ।",
@@ -2020,7 +2419,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 46,
+      "num": 48,
       "section": "s2",
       "lines": [
         "वेद्यो वैद्यः सदायोगी वीरहा माधवो मधुः ।",
@@ -2058,7 +2457,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 47,
+      "num": 49,
       "section": "s2",
       "lines": [
         "महाबुद्धिर्महावीर्यो महाशक्तिर्महाद्युतिः ।",
@@ -2096,7 +2495,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 48,
+      "num": 50,
       "section": "s2",
       "lines": [
         "महेष्वासो महीभर्ता श्रीनिवासः सतां गतिः ।",
@@ -2134,7 +2533,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 49,
+      "num": 51,
       "section": "s2",
       "lines": [
         "मरीचिर्दमनो हंसः सुपर्णो भुजगोत्तमः ।",
@@ -2172,7 +2571,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 50,
+      "num": 52,
       "section": "s2",
       "lines": [
         "अमृत्युः सर्वदृक् सिंहः सन्धाता सन्धिमान् स्थिरः ।",
@@ -2210,7 +2609,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 51,
+      "num": 53,
       "section": "s2",
       "lines": [
         "गुरुर्गुरुतमो धाम सत्यः सत्यपराक्रमः ।",
@@ -2248,7 +2647,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 52,
+      "num": 54,
       "section": "s2",
       "lines": [
         "अग्रणीर्ग्रामणीः श्रीमान् न्यायो नेता समीरणः ।",
@@ -2286,7 +2685,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 53,
+      "num": 55,
       "section": "s3",
       "lines": [
         "आवर्तनो निवृत्तात्मा संवृतः संप्रमर्दनः ।",
@@ -2324,7 +2723,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 54,
+      "num": 56,
       "section": "s3",
       "lines": [
         "सुप्रसादः प्रसन्नात्मा विश्वधृग्विश्वभुग्विभुः ।",
@@ -2362,7 +2761,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 55,
+      "num": 57,
       "section": "s3",
       "lines": [
         "असंख्येयोऽप्रमेयात्मा विशिष्टः शिष्टकृच्छुचिः ।",
@@ -2400,7 +2799,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 56,
+      "num": 58,
       "section": "s3",
       "lines": [
         "वृषाही वृषभो विष्णुर्वृषपर्वा वृषोदरः ।",
@@ -2438,7 +2837,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 57,
+      "num": 59,
       "section": "s3",
       "lines": [
         "सुभुजो दुर्धरो वाग्मी महेन्द्रो वसुदो वसुः ।",
@@ -2476,7 +2875,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 58,
+      "num": 60,
       "section": "s3",
       "lines": [
         "ओजस्तेजोद्युतिधरः प्रकाशात्मा प्रतापनः ।",
@@ -2514,7 +2913,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 59,
+      "num": 61,
       "section": "s3",
       "lines": [
         "अमृतांशूद्भवो भानुः शशबिन्दुः सुरेश्वरः ।",
@@ -2552,7 +2951,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 60,
+      "num": 62,
       "section": "s3",
       "lines": [
         "भूतभव्यभवन्नाथः पवनः पावनोऽनलः ।",
@@ -2590,7 +2989,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 61,
+      "num": 63,
       "section": "s3",
       "lines": [
         "युगादिकृद्युगावर्तो नैकमायो महाशनः ।",
@@ -2628,7 +3027,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 62,
+      "num": 64,
       "section": "s3",
       "lines": [
         "इष्टोऽविशिष्टः शिष्टेष्टः शिखण्डी नहुषो वृषः ।",
@@ -2666,7 +3065,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 63,
+      "num": 65,
       "section": "s3",
       "lines": [
         "अच्युतः प्रथितः प्राणः प्राणदो वासवानुजः ।",
@@ -2704,7 +3103,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 64,
+      "num": 66,
       "section": "s3",
       "lines": [
         "स्कन्दः स्कन्दधरो धुर्यो वरदो वायुवाहनः ।",
@@ -2742,7 +3141,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 65,
+      "num": 67,
       "section": "s4",
       "lines": [
         "अशोकस्तारणस्तारः शूरः शौरिर्जनेश्वरः ।",
@@ -2780,7 +3179,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 66,
+      "num": 68,
       "section": "s4",
       "lines": [
         "पद्मनाभोऽरविन्दाक्षः पद्मगर्भः शरीरभृत् ।",
@@ -2818,7 +3217,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 67,
+      "num": 69,
       "section": "s4",
       "lines": [
         "अतुलः शरभो भीमः समयज्ञो हविर्हरिः ।",
@@ -2856,7 +3255,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 68,
+      "num": 70,
       "section": "s4",
       "lines": [
         "विक्षरो रोहितो मार्गो हेतुर्दामोदरः सहः ।",
@@ -2894,7 +3293,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 69,
+      "num": 71,
       "section": "s4",
       "lines": [
         "उद्भवः क्षोभणो देवः श्रीगर्भः परमेश्वरः ।",
@@ -2932,7 +3331,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 70,
+      "num": 72,
       "section": "s4",
       "lines": [
         "व्यवसायो व्यवस्थानः संस्थानः स्थानदो ध्रुवः ।",
@@ -2970,7 +3369,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 71,
+      "num": 73,
       "section": "s4",
       "lines": [
         "रामो विरामो विरजो मार्गो नेयो नयोऽनयः ।",
@@ -3008,7 +3407,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 72,
+      "num": 74,
       "section": "s4",
       "lines": [
         "वैकुण्ठः पुरुषः प्राणः प्राणदः प्रणवः पृथुः ।",
@@ -3046,7 +3445,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 73,
+      "num": 75,
       "section": "s4",
       "lines": [
         "ऋतुः सुदर्शनः कालः परमेष्ठी परिग्रहः ।",
@@ -3084,7 +3483,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 74,
+      "num": 76,
       "section": "s4",
       "lines": [
         "विस्तारः स्थावरस्थाणुः प्रमाणं बीजमव्ययम् ।",
@@ -3122,7 +3521,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 75,
+      "num": 77,
       "section": "s4",
       "lines": [
         "अनिर्विण्णः स्थविष्ठोऽभूर्धर्मयूपो महामखः ।",
@@ -3160,7 +3559,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 76,
+      "num": 78,
       "section": "s4",
       "lines": [
         "यज्ञ इज्यो महेज्यश्च क्रतुः सत्रं सतां गतिः ।",
@@ -3198,7 +3597,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 77,
+      "num": 79,
       "section": "s5",
       "lines": [
         "सुव्रतः सुमुखः सूक्ष्मः सुघोषः सुखदः सुहृत् ।",
@@ -3236,7 +3635,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 78,
+      "num": 80,
       "section": "s5",
       "lines": [
         "स्वापनः स्ववशो व्यापी नैकात्मा नैककर्मकृत् ।",
@@ -3274,7 +3673,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 79,
+      "num": 81,
       "section": "s5",
       "lines": [
         "धर्मगुब्धर्मकृद्धर्मी सदसत्क्षरमक्षरम् ।",
@@ -3312,7 +3711,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 80,
+      "num": 82,
       "section": "s5",
       "lines": [
         "गभस्तिनेमिः सत्त्वस्थः सिंहो भूतमहेश्वरः ।",
@@ -3350,7 +3749,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 81,
+      "num": 83,
       "section": "s5",
       "lines": [
         "उत्तरो गोपतिर्गोप्ता ज्ञानगम्यः पुरातनः ।",
@@ -3388,7 +3787,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 82,
+      "num": 84,
       "section": "s5",
       "lines": [
         "सोमपोऽमृतपः सोमः पुरुजित्पुरुसत्तमः ।",
@@ -3426,7 +3825,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 83,
+      "num": 85,
       "section": "s5",
       "lines": [
         "जीवो विनयिता साक्षी मुकुन्दोऽमितविक्रमः ।",
@@ -3464,7 +3863,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 84,
+      "num": 86,
       "section": "s5",
       "lines": [
         "अजो महार्हः स्वाभाव्यो जितामित्रः प्रमोदनः ।",
@@ -3502,7 +3901,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 85,
+      "num": 87,
       "section": "s5",
       "lines": [
         "महर्षिः कपिलाचार्यः कृतज्ञो मेदिनीपतिः ।",
@@ -3540,7 +3939,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 86,
+      "num": 88,
       "section": "s5",
       "lines": [
         "महावराहो गोविन्दः सुषेणः कनकाङ्गदी ।",
@@ -3578,7 +3977,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 87,
+      "num": 89,
       "section": "s5",
       "lines": [
         "वेधाः स्वाङ्गोऽजितः कृष्णो दृढः संकर्षणोऽच्युतः ।",
@@ -3616,7 +4015,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 88,
+      "num": 90,
       "section": "s5",
       "lines": [
         "भगवान् भगहाऽऽनन्दी वनमाली हलायुधः ।",
@@ -3654,7 +4053,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 89,
+      "num": 91,
       "section": "s6",
       "lines": [
         "सुधन्वा खण्डपरशुर्दारुणो द्रविणप्रदः ।",
@@ -3692,7 +4091,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 90,
+      "num": 92,
       "section": "s6",
       "lines": [
         "त्रिसामा सामगः साम निर्वाणं भेषजं भिषक् ।",
@@ -3730,7 +4129,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 91,
+      "num": 93,
       "section": "s6",
       "lines": [
         "शुभाङ्गः शान्तिदः स्रष्टा कुमुदः कुवलेशयः ।",
@@ -3768,7 +4167,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 92,
+      "num": 94,
       "section": "s6",
       "lines": [
         "अनिवर्ती निवृत्तात्मा संक्षेप्ता क्षेमकृच्छिवः ।",
@@ -3806,7 +4205,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 93,
+      "num": 95,
       "section": "s6",
       "lines": [
         "श्रीदः श्रीशः श्रीनिवासः श्रीनिधिः श्रीविभावनः ।",
@@ -3844,7 +4243,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 94,
+      "num": 96,
       "section": "s6",
       "lines": [
         "स्वक्षः स्वङ्गः शतानन्दो नन्दिर्ज्योतिर्गणेश्वरः ।",
@@ -3882,7 +4281,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 95,
+      "num": 97,
       "section": "s6",
       "lines": [
         "उदीर्णः सर्वतश्चक्षुरनीशः शाश्वतस्थिरः ।",
@@ -3920,7 +4319,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 96,
+      "num": 98,
       "section": "s6",
       "lines": [
         "अर्चिष्मानर्चितः कुम्भो विशुद्धात्मा विशोधनः ।",
@@ -3958,7 +4357,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 97,
+      "num": 99,
       "section": "s6",
       "lines": [
         "कालनेमिनिहा वीरः शौरिः शूरजनेश्वरः ।",
@@ -3996,7 +4395,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 98,
+      "num": 100,
       "section": "s6",
       "lines": [
         "कामदेवः कामपालः कामी कान्तः कृतागमः ।",
@@ -4034,7 +4433,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 99,
+      "num": 101,
       "section": "s6",
       "lines": [
         "ब्रह्मण्यो ब्रह्मकृद् ब्रह्मा ब्रह्म ब्रह्मविवर्धनः ।",
@@ -4072,7 +4471,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 100,
+      "num": 102,
       "section": "s6",
       "lines": [
         "महाक्रमो महाकर्मा महातेजा महोरगः ।",
@@ -4110,7 +4509,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 101,
+      "num": 103,
       "section": "s7",
       "lines": [
         "स्तव्यः स्तवप्रियः स्तोत्रं स्तुतिः स्तोता रणप्रियः ।",
@@ -4148,7 +4547,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 102,
+      "num": 104,
       "section": "s7",
       "lines": [
         "मनोजवस्तीर्थकरो वसुरेता वसुप्रदः ।",
@@ -4186,7 +4585,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 103,
+      "num": 105,
       "section": "s7",
       "lines": [
         "सद्गतिः सत्कृतिः सत्ता सद्भूतिः सत्परायणः ।",
@@ -4224,7 +4623,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 104,
+      "num": 106,
       "section": "s7",
       "lines": [
         "भूतावासो वासुदेवः सर्वासुनिलयोऽनलः ।",
@@ -4262,7 +4661,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 105,
+      "num": 107,
       "section": "s7",
       "lines": [
         "विश्वमूर्तिर्महामूर्तिर्दीप्तमूर्तिरमूर्तिमान् ।",
@@ -4300,7 +4699,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 106,
+      "num": 108,
       "section": "s7",
       "lines": [
         "एको नैकः सवः कः किं यत् तत्पदमनुत्तमम् ।",
@@ -4338,7 +4737,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 107,
+      "num": 109,
       "section": "s7",
       "lines": [
         "सुवर्णवर्णो हेमाङ्गो वराङ्गश्चन्दनाङ्गदी ।",
@@ -4371,7 +4770,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 108,
+      "num": 110,
       "section": "s7",
       "lines": [
         "अमानी मानदो मान्यो लोकस्वामी त्रिलोकधृक् ।",
@@ -4409,7 +4808,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 109,
+      "num": 111,
       "section": "s7",
       "lines": [
         "तेजोवृषो द्युतिधरः सर्वशस्त्रभृतां वरः ।",
@@ -4442,7 +4841,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 110,
+      "num": 112,
       "section": "s7",
       "lines": [
         "चतुर्मूर्तिश्चतुर्बाहुश्चतुर्व्यूहश्चतुर्गतिः ।",
@@ -4480,7 +4879,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 111,
+      "num": 113,
       "section": "s7",
       "lines": [
         "समावर्तोऽनिवृत्तात्मा दुर्जयो दुरतिक्रमः ।",
@@ -4518,7 +4917,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 112,
+      "num": 114,
       "section": "s7",
       "lines": [
         "शुभाङ्गो लोकसारङ्गः सुतन्तुस्तन्तुवर्धनः ।",
@@ -4556,7 +4955,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 113,
+      "num": 115,
       "section": "s8",
       "lines": [
         "उद्भवः सुन्दरः सुन्दो रत्ननाभः सुलोचनः ।",
@@ -4594,7 +4993,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 114,
+      "num": 116,
       "section": "s8",
       "lines": [
         "सुवर्णबिन्दुरक्षोभ्यः सर्ववागीश्वरेश्वरः ।",
@@ -4632,7 +5031,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 115,
+      "num": 117,
       "section": "s8",
       "lines": [
         "कुमुदः कुन्दरः कुन्दः पर्जन्यः पावनोऽनिलः ।",
@@ -4670,7 +5069,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 116,
+      "num": 118,
       "section": "s8",
       "lines": [
         "सुलभः सुव्रतः सिद्धः शत्रुजिच्छत्रुतापनः ।",
@@ -4708,7 +5107,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 117,
+      "num": 119,
       "section": "s8",
       "lines": [
         "सहस्रार्चिः सप्तजिह्वः सप्तैधाः सप्तवाहनः ।",
@@ -4746,7 +5145,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 118,
+      "num": 120,
       "section": "s8",
       "lines": [
         "अणुर्बृहत्कृशः स्थूलो गुणभृन्निर्गुणो महान् ।",
@@ -4784,7 +5183,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 119,
+      "num": 121,
       "section": "s8",
       "lines": [
         "भारभृत् कथितो योगी योगीशः सर्वकामदः ।",
@@ -4822,7 +5221,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 120,
+      "num": 122,
       "section": "s8",
       "lines": [
         "धनुर्धरो धनुर्वेदो दण्डो दमयिता दमः ।",
@@ -4860,7 +5259,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 121,
+      "num": 123,
       "section": "s8",
       "lines": [
         "सत्त्ववान् सात्त्विकः सत्यः सत्यधर्मपरायणः ।",
@@ -4898,7 +5297,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 122,
+      "num": 124,
       "section": "s8",
       "lines": [
         "विहायसगतिर्ज्योतिः सुरुचिर्हुतभुग्विभुः ।",
@@ -4936,7 +5335,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 123,
+      "num": 125,
       "section": "s8",
       "lines": [
         "अनन्तो हुतभुग्भोक्ता सुखदो नैकजोऽग्रजः ।",
@@ -4974,7 +5373,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 124,
+      "num": 126,
       "section": "s8",
       "lines": [
         "सनात्सनातनतमः कपिलः कपिरव्ययः ।",
@@ -5012,7 +5411,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 125,
+      "num": 127,
       "section": "s9",
       "lines": [
         "अरौद्रः कुण्डली चक्री विक्रम्यूर्जितशासनः ।",
@@ -5050,7 +5449,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 126,
+      "num": 128,
       "section": "s9",
       "lines": [
         "अक्रूरः पेशलो दक्षो दक्षिणः क्षमिणांवरः ।",
@@ -5088,7 +5487,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 127,
+      "num": 129,
       "section": "s9",
       "lines": [
         "उत्तारणो दुष्कृतिहा पुण्यो दुःस्वप्ननाशनः ।",
@@ -5126,7 +5525,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 128,
+      "num": 130,
       "section": "s9",
       "lines": [
         "अनन्तरूपोऽनन्तश्रीर्जितमन्युर्भयापहः ।",
@@ -5159,7 +5558,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 129,
+      "num": 131,
       "section": "s9",
       "lines": [
         "अनादिर्भूर्भुवो लक्ष्मीः सुवीरो रुचिराङ्गदः ।",
@@ -5197,7 +5596,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 130,
+      "num": 132,
       "section": "s9",
       "lines": [
         "आधारनिलयोऽधाता पुष्पहासः प्रजागरः ।",
@@ -5235,7 +5634,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 131,
+      "num": 133,
       "section": "s9",
       "lines": [
         "प्रमाणं प्राणनिलयः प्राणभृत्प्राणजीवनः ।",
@@ -5273,7 +5672,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 132,
+      "num": 134,
       "section": "s9",
       "lines": [
         "भूर्भुवःस्वस्तरुस्तारः सविता प्रपितामहः ।",
@@ -5306,7 +5705,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 133,
+      "num": 135,
       "section": "s9",
       "lines": [
         "यज्ञभृद् यज्ञकृद् यज्ञी यज्ञभुक् यज्ञसाधनः ।",
@@ -5344,7 +5743,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 134,
+      "num": 136,
       "section": "s9",
       "lines": [
         "आत्मयोनिः स्वयंजातो वैखानः सामगायनः ।",
@@ -5382,7 +5781,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 135,
+      "num": 137,
       "section": "s9",
       "lines": [
         "शङ्खभृन्नन्दकी चक्री शार्ङ्गधन्वा गदाधरः ।",
@@ -5420,7 +5819,7 @@ export const VISHNU_SAHASRANAMAM = {
       "speaker": ""
     },
     {
-      "num": 136,
+      "num": 138,
       "section": "s9",
       "lines": [
         "वनमाली गदी शार्ङ्गी शङ्खी चक्री च नन्दकी ।",
@@ -5456,12 +5855,1168 @@ export const VISHNU_SAHASRANAMAM = {
       "note": "The beloved protective benediction verse (अभिरक्षतु = Imperative 'may He protect!') traditionally chanted at the close of the 1,000 names.",
       "label": "108",
       "speaker": ""
+    },
+    {
+      "num": 139,
+      "label": "U1",
+      "section": "u1",
+      "speaker": "Śrī Bhīṣma Uvāca · उत्तरपीठिका (फलश्रुतिः)",
+      "lines": [
+        "इतीदं कीर्तनीयस्य केशवस्य महात्मनः ।",
+        "नाम्नां सहस्रं दिव्यानामशेषेण प्रकीर्तितम् ॥"
+      ],
+      "iast": [
+        "itīdaṃ kīrtanīyasya keśavasya mahātmanaḥ |",
+        "nāmnāṃ sahasraṃ divyānāmaśeṣeṇa prakīrtitam ||"
+      ],
+      "meaning": "Thus has this complete thousand of divine names of the great-souled Lord Keśava, who is ever worthy of praise, been recited in full.",
+      "words": [
+        {
+          "surface": "इतीदं कीर्तनीयस्य",
+          "split": "इति + इदम् + कीर्तनीयस्य",
+          "meaning": "thus this, of the One worthy to be praised"
+        },
+        {
+          "surface": "केशवस्य महात्मनः",
+          "split": "केशवस्य + महात्मनः",
+          "meaning": "of the supreme Lord Keśava"
+        },
+        {
+          "surface": "अशेषेण प्रकीर्तितम्",
+          "split": "अशेषेण + प्रकीर्तितम्",
+          "meaning": "has been completely proclaimed without remainder"
+        }
+      ],
+      "note": "Opening verse of the Phalaśruti (Uttarapīṭhikā) in Mahābhārata Anuśāsana Parva Ch. 149."
+    },
+    {
+      "num": 140,
+      "label": "U2",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "य इदं शृणुयान्नित्यं यश्चापि परिकीर्तयेत् ।",
+        "नाशुभं प्राप्नुयात्किञ्चित् सोऽमुत्रेह च मानवः ॥"
+      ],
+      "iast": [
+        "ya idaṃ śṛṇuyānnityaṃ yaścāpi parikīrtayet |",
+        "nāśubhaṃ prāpnuyātkiñcit so’mutreha ca mānavaḥ ||"
+      ],
+      "meaning": "Whoever listens to this hymn daily or recites it devoutly encounters nothing inauspicious—neither in this world nor in the hereafter.",
+      "words": [
+        {
+          "surface": "शृणुयान्नित्यं",
+          "split": "शृणुयात् + नित्यम्",
+          "meaning": "listens daily (Potential mood)"
+        },
+        {
+          "surface": "परिकीर्तयेत्",
+          "split": "परि + कीर्तयेत्",
+          "meaning": "recites wholeheartedly"
+        },
+        {
+          "surface": "नाशुभं प्राप्नुयात्",
+          "split": "न + अशुभम् + प्राप्नुयात्",
+          "meaning": "shall encounter nothing inauspicious"
+        },
+        {
+          "surface": "सोऽमुत्रेह च",
+          "split": "सः + अमुत्र + इह + च",
+          "meaning": "that person, both in the next world and here"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 141,
+      "label": "U3",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "वेदान्तगो ब्राह्मणः स्यात् क्षत्रियो विजयी भवेत् ।",
+        "वैश्यो धनसमृद्धः स्यात् शूद्रः सुखमवाप्नुयात् ॥"
+      ],
+      "iast": [
+        "vedāntago brāhmaṇaḥ syāt kṣatriyo vijayī bhavet |",
+        "vaiśyo dhanasamṛddhaḥ syāt śūdraḥ sukhamavāpnuyāt ||"
+      ],
+      "meaning": "Through this hymn a seeker of wisdom realizes Vedānta, a protector becomes victorious, a merchant prospers in wealth, and every earnest server attains true happiness and peace.",
+      "words": [
+        {
+          "surface": "वेदान्तगो",
+          "split": "वेदान्त + गः",
+          "meaning": "one who reaches the truth of Vedānta"
+        },
+        {
+          "surface": "विजयी भवेत्",
+          "split": "विजयी + भवेत्",
+          "meaning": "becomes victorious"
+        },
+        {
+          "surface": "धनसमृद्धः",
+          "split": "धन + समृद्धः",
+          "meaning": "prosperous in wholesome wealth"
+        },
+        {
+          "surface": "सुखमवाप्नुयात्",
+          "split": "सुखम् + अवाप्नुयात्",
+          "meaning": "attains genuine happiness"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 142,
+      "label": "U4",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "धर्मार्थी प्राप्नुयाद्धर्ममर्थार्थी चार्थमाप्नुयात् ।",
+        "कामानवाप्नुयात्कामी प्रजार्थी चाप्नुयात्प्रजाम् ॥"
+      ],
+      "iast": [
+        "dharmārthī prāpnuyāddharmamarthārthī cārthamāpnuyāt |",
+        "kāmānavāpnuyātkāmī prajārthī cāpnuyātprajām ||"
+      ],
+      "meaning": "The seeker of righteousness attains dharma, the seeker of livelihood attains prosperity, the one with noble wishes attains them, and the one longing for progeny is blessed with children.",
+      "words": [
+        {
+          "surface": "धर्मार्थी",
+          "split": "धर्म + अर्थी",
+          "meaning": "one who aspires for righteousness"
+        },
+        {
+          "surface": "अर्थार्थी",
+          "split": "अर्थ + अर्थी",
+          "meaning": "one seeking honest prosperity"
+        },
+        {
+          "surface": "कामानवाप्नुयात्",
+          "split": "कामान् + अवाप्नुयात्",
+          "meaning": "attains desired noble ends"
+        },
+        {
+          "surface": "प्रजार्थी",
+          "split": "प्रजा + अर्थी",
+          "meaning": "one wishing for noble progeny"
+        }
+      ],
+      "note": "Echoes the four Puruṣārthas (goals of human life) fulfilled through devotion."
+    },
+    {
+      "num": 143,
+      "label": "U5",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "भक्तिमान् यः सदोत्थाय शुचिस्तद्गतमानसः ।",
+        "सहस्रं वासुदेवस्य नाम्नामेतत्प्रकीर्तयेत् ॥"
+      ],
+      "iast": [
+        "bhaktimān yaḥ sadotthāya śucistadgatamānasaḥ |",
+        "sahasraṃ vāsudevasya nāmnāmetatprakīrtayet ||"
+      ],
+      "meaning": "Whoever, filled with devotion, rises steadfastly in purity with mind wholly absorbed in Him, and recites these thousand names of Vāsudeva—",
+      "words": [
+        {
+          "surface": "भक्तिमान्",
+          "split": "भक्ति + मत्",
+          "meaning": "endowed with true devotion"
+        },
+        {
+          "surface": "सदोत्थाय",
+          "split": "सदा + उत्थाय",
+          "meaning": "always rising earnestly (gerund)"
+        },
+        {
+          "surface": "शुचिस्तद्गतमानसः",
+          "split": "शुचिः + तत् + गत + मानसः",
+          "meaning": "pure, with mind absorbed in Him"
+        }
+      ],
+      "note": "Leads directly into the fruits proclaimed in U6–U7."
+    },
+    {
+      "num": 144,
+      "label": "U6",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "यशः प्राप्नोति विपुलं याति प्राधान्यमेव च ।",
+        "अचलां श्रियमाप्नोति श्रेयः प्राप्नोत्यनुत्तमम् ॥"
+      ],
+      "iast": [
+        "yaśaḥ prāpnoti vipulaṃ yāti prādhānyameva ca |",
+        "acalāṃ śriyamāpnoti śreyaḥ prāpnotyanuttamam ||"
+      ],
+      "meaning": "—attains far-reaching renown and eminence among peers, gains unwavering grace and abundance, and achieves the highest spiritual good (śreyas).",
+      "words": [
+        {
+          "surface": "यशः विपुलं",
+          "split": "यशः + विपुलम्",
+          "meaning": "abundant, lasting fame"
+        },
+        {
+          "surface": "प्राधान्यमेव",
+          "split": "प्राधान्यम् + एव",
+          "meaning": "foremost standing / excellence"
+        },
+        {
+          "surface": "अचलां श्रियं",
+          "split": "अचलाम् + श्रियम्",
+          "meaning": "steadfast auspicious prosperity"
+        },
+        {
+          "surface": "श्रेयः अनुत्तमम्",
+          "split": "श्रेयः + अनुत्तमम्",
+          "meaning": "the supreme, unsurpassed good"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 145,
+      "label": "U7",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "न भयं क्वचिदाप्नोति वीर्यं तेजश्च विन्दति ।",
+        "भवत्यरोगो द्युतिमान् बलरूपगुणान्वितः ॥"
+      ],
+      "iast": [
+        "na bhayaṃ kvacidāpnoti vīryaṃ tejaśca vindati |",
+        "bhavatyarogo dyutimān balarūpaguṇānvitaḥ ||"
+      ],
+      "meaning": "Such a devotee knows fear nowhere, gains courage and radiance, and becomes healthy, lustrous, strong, comely, and endowed with noble qualities.",
+      "words": [
+        {
+          "surface": "न भयं क्वचित्",
+          "split": "न + भयम् + क्वचित्",
+          "meaning": "no fear anywhere"
+        },
+        {
+          "surface": "वीर्यं तेजश्च",
+          "split": "वीर्यम् + तेजः + च",
+          "meaning": "valour and spiritual brilliance"
+        },
+        {
+          "surface": "भवत्यरोगो द्युतिमान्",
+          "split": "भवति + अरोगः + द्युतिमान्",
+          "meaning": "becomes free from disease and radiant"
+        },
+        {
+          "surface": "बलरूपगुणान्वितः",
+          "split": "बल + रूप + गुण + अन्वितः",
+          "meaning": "endowed with strength, grace, and virtue"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 146,
+      "label": "U8",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "रोगार्तो मुच्यते रोगाद्बद्धो मुच्येत बन्धनात् ।",
+        "भयान्मुच्येत भीतस्तु मुच्येतापन्न आपदः ॥"
+      ],
+      "iast": [
+        "rogārto mucyate rogādbaddho mucyeta bandhanāt |",
+        "bhayānmucyeta bhītastu mucyetāpanna āpadaḥ ||"
+      ],
+      "meaning": "The afflicted is freed from illness, the captive is freed from bondage, the fearful is released from dread, and one trapped in calamity emerges unharmed.",
+      "words": [
+        {
+          "surface": "रोगार्तो मुच्यते",
+          "split": "रोग + आर्तः + मुच्यते",
+          "meaning": "one afflicted by illness is freed"
+        },
+        {
+          "surface": "बद्धो बन्धनात्",
+          "split": "बद्धः + बन्धनात्",
+          "meaning": "the bound one from bondage"
+        },
+        {
+          "surface": "भीतस्तु भयात्",
+          "split": "भीतः + तु + भयात्",
+          "meaning": "the frightened one from fear"
+        },
+        {
+          "surface": "आपन्न आपदः",
+          "split": "आपन्नः + आपदः",
+          "meaning": "one in distress from calamity"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 147,
+      "label": "U9",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "दुर्गाण्यतितरत्याशु पुरुषः पुरुषोत्तमम् ।",
+        "स्तुवन्नामसहस्रेण नित्यं भक्तिसमन्वितः ॥"
+      ],
+      "iast": [
+        "durgāṇyatitaratyāśu puruṣaḥ puruṣottamam |",
+        "stuvannāmasahasreṇa nityaṃ bhaktisamanvitaḥ ||"
+      ],
+      "meaning": "The person who daily praises the Supreme Being (Puruṣottama) with these thousand names, filled with devotion, swiftly crosses over all insurmountable obstacles.",
+      "words": [
+        {
+          "surface": "दुर्गाण्यतितरत्याशु",
+          "split": "दुर्गाणि + अतितरति + आशु",
+          "meaning": "swiftly crosses over formidable trials"
+        },
+        {
+          "surface": "स्तुवन्",
+          "split": "स्तुवन् (√स्तु Pres. Part.)",
+          "meaning": "praising / hymning"
+        },
+        {
+          "surface": "भक्तिसमन्वितः",
+          "split": "भक्ति + समन्वितः",
+          "meaning": "imbued with wholehearted devotion"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 148,
+      "label": "U10",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "वासुदेवाश्रयो मर्त्यो वासुदेवपरायणः ।",
+        "सर्वपापविशुद्धात्मा याति ब्रह्म सनातनम् ॥"
+      ],
+      "iast": [
+        "vāsudevāśrayo martyo vāsudevaparāyaṇaḥ |",
+        "sarvapāpaviśuddhātmā yāti brahma sanātanam ||"
+      ],
+      "meaning": "A mortal who takes refuge in Vāsudeva and holds Him as the supreme goal becomes purified of all impurities and attains the eternal Brahman.",
+      "words": [
+        {
+          "surface": "वासुदेवाश्रयो",
+          "split": "वासुदेव + आश्रयः",
+          "meaning": "having Vāsudeva as sole refuge"
+        },
+        {
+          "surface": "वासुदेवपरायणः",
+          "split": "वासुदेव + परायणः",
+          "meaning": "supremely devoted to Vāsudeva"
+        },
+        {
+          "surface": "सर्वपापविशुद्धात्मा",
+          "split": "सर्व + पाप + विशुद्ध + आत्मा",
+          "meaning": "with soul cleansed of every sin"
+        },
+        {
+          "surface": "याति ब्रह्म सनातनम्",
+          "split": "याति + ब्रह्म + सनातनम्",
+          "meaning": "attains the eternal Brahman"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 149,
+      "label": "U11",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "न वासुदेवभक्तानामशुभं विद्यते क्वचित् ।",
+        "जन्ममृत्युजराव्याधिभयं नैवोपजायते ॥"
+      ],
+      "iast": [
+        "na vāsudevabhaktānāmaśubhaṃ vidyate kvacit |",
+        "janmamṛtyujarāvyādhibhayaṃ naivopajāyate ||"
+      ],
+      "meaning": "For devotees of Vāsudeva, evil never exists anywhere; nor does the dread of birth, death, old age, and disease ever arise in them.",
+      "words": [
+        {
+          "surface": "अशुभं न विद्यते",
+          "split": "अशुभम् + न + विद्यते",
+          "meaning": "inauspiciousness does not exist"
+        },
+        {
+          "surface": "जन्ममृत्युजराव्याधि",
+          "split": "जन्म + मृत्यु + जरा + व्याधि",
+          "meaning": "birth, death, aging, and sickness"
+        },
+        {
+          "surface": "नैवोपजायते",
+          "split": "न + एव + उपजायते",
+          "meaning": "never indeed arises"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 150,
+      "label": "U12",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "इमं स्तवमधीयानः श्रद्धाभक्तिसमन्वितः ।",
+        "युज्येतात्मसुखक्षान्तिश्रीधृतिस्मृतिकीर्तिभिः ॥"
+      ],
+      "iast": [
+        "imaṃ stavamadhīyānaḥ śraddhābhaktisamanvitaḥ |",
+        "yujyetātmasukhakṣāntiśrīdhṛtismṛtikīrtibhiḥ ||"
+      ],
+      "meaning": "Whoever studies and recites this hymn with faith and devotion becomes endowed with inner bliss, forbearance, grace, fortitude, clarity of memory, and noble renown.",
+      "words": [
+        {
+          "surface": "स्तवमधीयानः",
+          "split": "स्तवम् + अधीय्यानः",
+          "meaning": "one studying / reciting this hymn"
+        },
+        {
+          "surface": "श्रद्धाभक्तिसमन्वितः",
+          "split": "श्रद्धा + भक्ति + समन्वितः",
+          "meaning": "with steadfast faith and devotion"
+        },
+        {
+          "surface": "क्षान्तिश्रीधृतिस्मृतिकीर्तिभिः",
+          "split": "क्षान्ति + श्री + धृति + स्मृति + कीर्तिभिः",
+          "meaning": "with patience, prosperity, steadiness, memory, and fame"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 151,
+      "label": "U13",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "न क्रोधो न च मात्सर्यं न लोभो नाशुभा मतिः ।",
+        "भवन्ति कृतपुण्यानां भक्तानां पुरुषोत्तमे ॥"
+      ],
+      "iast": [
+        "na krodho na ca mātsaryaṃ na lobho nāśubhā matiḥ |",
+        "bhavanti kṛtapuṇyānāṃ bhaktānāṃ puruṣottame ||"
+      ],
+      "meaning": "Neither anger, nor envy, nor greed, nor impure thoughts arise in the meritorious devotees whose hearts rest in the Supreme Lord Puruṣottama.",
+      "words": [
+        {
+          "surface": "क्रोधो मात्सर्यं लोभो",
+          "split": "क्रोधः + मात्सर्यम् + लोभः",
+          "meaning": "anger, jealousy, and greed"
+        },
+        {
+          "surface": "नाशुभा मतिः",
+          "split": "न + अशुभा + मतिः",
+          "meaning": "nor an impure mindset"
+        },
+        {
+          "surface": "कृतपुण्यानां भक्तानां",
+          "split": "कृत + पुण्यानाम् + भक्तानाम्",
+          "meaning": "of righteous, devoted seekers"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 152,
+      "label": "U14",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "द्यौः सचन्द्रार्कनक्षत्रा खं दिशो भूर्महोदधिः ।",
+        "वासुदेवस्य वीर्येण विधृतानि महात्मनः ॥"
+      ],
+      "iast": [
+        "dyauḥ sacandrārkanakṣatrā khaṃ diśo bhūrmahodadhiḥ |",
+        "vāsudevasya vīryeṇa vidhṛtāni mahātmanaḥ ||"
+      ],
+      "meaning": "Heaven with its moon, sun, and stars, the sky, the quarters, the earth, and the mighty ocean—all are sustained solely by the power of the great-souled Vāsudeva.",
+      "words": [
+        {
+          "surface": "सचन्द्रार्कनक्षत्रा",
+          "split": "स + चन्द्र + अर्क + नक्षत्रा",
+          "meaning": "together with moon, sun, and stars"
+        },
+        {
+          "surface": "भूर्महोदधिः",
+          "split": "भूः + महा + उदधिः",
+          "meaning": "the earth and the vast ocean"
+        },
+        {
+          "surface": "वीर्येण विधृतानि",
+          "split": "वीर्येण + विधृतानि",
+          "meaning": "are upheld by His supreme might"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 153,
+      "label": "U15",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "ससुरासुरगन्धर्वं सयक्षोरगराक्षसम् ।",
+        "जगद्वशे वर्ततेदं कृष्णस्य सचराचरम् ॥"
+      ],
+      "iast": [
+        "sasurāsuragandharvaṃ sayakṣoragarākṣasam |",
+        "jagadvaśe vartatedaṃ kṛṣṇasya sacarācaram ||"
+      ],
+      "meaning": "This entire moving and unmoving universe—together with gods, asuras, gandharvas, yakṣas, serpents, and rākṣasas—abides under the sovereign sway of Lord Kṛṣṇa.",
+      "words": [
+        {
+          "surface": "ससुरासुरगन्धर्वं",
+          "split": "स + सुर + असुर + गन्धर्वम्",
+          "meaning": "including gods, titans, and celestial singers"
+        },
+        {
+          "surface": "जगद्वशे वर्ततेदं",
+          "split": "जगत् + वशे + वर्तते + इदम्",
+          "meaning": "this world abides under His control"
+        },
+        {
+          "surface": "सचराचरम्",
+          "split": "स + चर + अचरम्",
+          "meaning": "with all moving and stationary beings"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 154,
+      "label": "U16",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "इन्द्रियाणि मनो बुद्धिः सत्त्वं तेजो बलं धृतिः ।",
+        "वासुदेवात्मकान्याहुः क्षेत्रं क्षेत्रज्ञ एव च ॥"
+      ],
+      "iast": [
+        "indriyāṇi mano buddhiḥ sattvaṃ tejo balaṃ dhṛtiḥ |",
+        "vāsudevātmakānyāhuḥ kṣetraṃ kṣetrajña eva ca ||"
+      ],
+      "meaning": "The senses, mind, intellect, purity, brilliance, strength, fortitude, the body-field (kṣetra), and its inner knower (kṣetrajña)—sages declare all these to have Vāsudeva as their very essence.",
+      "words": [
+        {
+          "surface": "इन्द्रियाणि मनो बुद्धिः",
+          "split": "इन्द्रियाणि + मनः + बुद्धिः",
+          "meaning": "senses, mind, and intellect"
+        },
+        {
+          "surface": "वासुदेवात्मकान्याहुः",
+          "split": "वासुदेव + आत्मकानि + आहुः",
+          "meaning": "they declare to be of the nature of Vāsudeva"
+        },
+        {
+          "surface": "क्षेत्रं क्षेत्रज्ञः",
+          "split": "क्षेत्रम् + क्षेत्रज्ञः",
+          "meaning": "the field (body/cosmos) and the knower of the field (cf. BG Ch. 13)"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 155,
+      "label": "U17",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "सर्वागमानामाचारः प्रथमं परिकल्पते ।",
+        "आचारप्रभवो धर्मो धर्मस्य प्रभुरच्युतः ॥"
+      ],
+      "iast": [
+        "sarvāgamānāmācāraḥ prathamaṃ parikalpate |",
+        "ācāraprabhavo dharmo dharmasya prabhuracyutaḥ ||"
+      ],
+      "meaning": "Righteous conduct (ācāra) is honored as the foremost teaching of all scriptures; from righteous conduct arises dharma, and the Lord of dharma is the imperishable Acyuta.",
+      "words": [
+        {
+          "surface": "सर्वागमानां",
+          "split": "सर्व + आगमानाम्",
+          "meaning": "of all sacred scriptures"
+        },
+        {
+          "surface": "आचारप्रभवो धर्मो",
+          "split": "आचार + प्रभवः + धर्मः",
+          "meaning": "dharma springs from righteous conduct"
+        },
+        {
+          "surface": "धर्मस्य प्रभुरच्युतः",
+          "split": "धर्मस्य + प्रभुः + अच्युतः",
+          "meaning": "Acyuta is the Supreme Lord of Dharma"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 156,
+      "label": "U18",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "ऋषयः पितरो देवा महाभूतानि धातवः ।",
+        "जङ्गमाजङ्गमं चेदं जगन्नारायणोद्भवम् ॥"
+      ],
+      "iast": [
+        "ṛṣayaḥ pitaro devā mahābhūtāni dhātavaḥ |",
+        "jaṅgamājaṅgamaṃ cedaṃ jagannārāyaṇodbhavam ||"
+      ],
+      "meaning": "The seers, ancestors, deities, great elements, subtle principles, and this entire moving and unmoving universe—all have their origin in Nārāyaṇa.",
+      "words": [
+        {
+          "surface": "महाभूतानि धातवः",
+          "split": "महाभूतानि + धातवः",
+          "meaning": "the five great elements and essential constituents"
+        },
+        {
+          "surface": "जङ्गमाजङ्गमं",
+          "split": "जङ्गम + अजङ्गमम्",
+          "meaning": "both moving and immobile creation"
+        },
+        {
+          "surface": "जगन्नारायणोद्भवम्",
+          "split": "जगत् + नारायण + उद्भवम्",
+          "meaning": "the universe arises from Nārāyaṇa"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 157,
+      "label": "U19",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "योगो ज्ञानं तथा साङ्ख्यं विद्याः शिल्पादि कर्म च ।",
+        "वेदाः शास्त्राणि विज्ञानमेतत्सर्वं जनार्दनात् ॥"
+      ],
+      "iast": [
+        "yogo jñānaṃ tathā sāṅkhyaṃ vidyāḥ śilpādi karma ca |",
+        "vedāḥ śāstrāṇi vijñānametatsarvaṃ janārdanāt ||"
+      ],
+      "meaning": "Yoga, wisdom, Sāṅkhya philosophy, all branches of learning, arts and crafts, action, the Vedas, treatises, and direct realization—all these flow from Janārdana.",
+      "words": [
+        {
+          "surface": "शिल्पादि कर्म",
+          "split": "शिल्प + आदि + कर्म",
+          "meaning": "fine arts, crafts, and skillful work"
+        },
+        {
+          "surface": "वेदाः शास्त्राणि विज्ञानं",
+          "split": "वेदाः + शास्त्राणि + विज्ञानम्",
+          "meaning": "the Vedas, sacred sciences, and realized wisdom"
+        },
+        {
+          "surface": "एतत्सर्वं जनार्दनात्",
+          "split": "एतत् + सर्वम् + जनार्दनात्",
+          "meaning": "all of this springs from Janārdana"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 158,
+      "label": "U20",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "एको विष्णुर्महद्भूतं पृथग्भूतान्यनेकशः ।",
+        "त्रीन्लोकान्व्याप्य भूतात्मा भुङ्क्ते विश्वभुगव्ययः ॥"
+      ],
+      "iast": [
+        "eko viṣṇurmahadbhūtaṃ pṛthagbhūtānyanekaśaḥ |",
+        "trīnlokānvyāpya bhūtātmā bhuṅkte viśvabhugavyayaḥ ||"
+      ],
+      "meaning": "The one all-pervading Viṣṇu, the Great Being—present distinctly within countless beings and pervading all three worlds as the inner Self—sustains and enjoys the entire universe imperishably.",
+      "words": [
+        {
+          "surface": "महद्भूतं",
+          "split": "महत् + भूतम्",
+          "meaning": "the vast, infinite Being"
+        },
+        {
+          "surface": "पृथग्भूतान्यनेकशः",
+          "split": "पृथक् + भूतानि + अनेकशः",
+          "meaning": "manifold distinct beings"
+        },
+        {
+          "surface": "विश्वभुगव्ययः",
+          "split": "विश्वभुक् + अव्ययः",
+          "meaning": "the imperishable protector/enjoyer of the universe"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 159,
+      "label": "U21",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "इमं स्तवं भगवतो विष्णोर्व्यासेन कीर्तितम् ।",
+        "पठेद्य इच्छेत्पुरुषः श्रेयः प्राप्तुं सुखानि च ॥"
+      ],
+      "iast": [
+        "imaṃ stavaṃ bhagavato viṣṇorvyāsena kīrtitam |",
+        "paṭhedya icchetpuruṣaḥ śreyaḥ prāptuṃ sukhāni ca ||"
+      ],
+      "meaning": "Whoever desires to attain the highest spiritual good (śreyas) as well as lasting happiness should recite this hymn to Lord Viṣṇu proclaimed by sage Vyāsa.",
+      "words": [
+        {
+          "surface": "व्यासेन कीर्तितम्",
+          "split": "व्यासेन + कीर्तितम्",
+          "meaning": "composed/proclaimed by Sage Vedavyāsa"
+        },
+        {
+          "surface": "इच्छेत्पुरुषः",
+          "split": "इच्छेत् + पुरुषः",
+          "meaning": "a seeker who aspires"
+        },
+        {
+          "surface": "श्रेयः सुखानि च",
+          "split": "श्रेयः + सुखानि + च",
+          "meaning": "ultimate spiritual welfare and happiness"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 160,
+      "label": "U22",
+      "section": "u1",
+      "speaker": "",
+      "lines": [
+        "विश्वेश्वरमजं देवं जगतः प्रभुमव्ययम् ।",
+        "भजन्ति ये पुष्कराक्षं न ते यान्ति पराभवम् ॥"
+      ],
+      "iast": [
+        "viśveśvaramajaṃ devaṃ jagataḥ prabhumavyayam |",
+        "bhajanti ye puṣkarākṣaṃ na te yānti parābhavam ||"
+      ],
+      "meaning": "Those who worship the lotus-eyed Lord—the unborn Sovereign of the universe, imperishable Master of all worlds—never suffer defeat or downfall. (Closing: oṃ nama iti.)",
+      "words": [
+        {
+          "surface": "विश्वेश्वरमजं",
+          "split": "विश्व + ईश्वरम् + अजम्",
+          "meaning": "unborn Lord of the universe"
+        },
+        {
+          "surface": "पुष्कराक्षं",
+          "split": "पुष्कर + अक्षम्",
+          "meaning": "lotus-eyed Lord"
+        },
+        {
+          "surface": "न ते यान्ति पराभवम्",
+          "split": "न + ते + यान्ति + पराभवम्",
+          "meaning": "they never meet defeat"
+        }
+      ],
+      "note": "Traditionally concludes with “oṃ nama iti”, marking the close of the Mahābhārata Phalaśruti."
+    },
+    {
+      "num": 161,
+      "label": "U23",
+      "section": "u2",
+      "speaker": "Arjuna Uvāca · अर्जुन उवाच",
+      "lines": [
+        "पद्मपत्रविशालाक्ष पद्मनाभ सुरोत्तम ।",
+        "भक्तानामनुरक्तानां त्राता भव जनार्दन ॥"
+      ],
+      "iast": [
+        "padmapatraviśālākṣa padmanābha surottama |",
+        "bhaktānāmanuraktānāṃ trātā bhava janārdana ||"
+      ],
+      "meaning": "Arjuna prayed: O lotus-petal-eyed Lord, O Padmanābha, foremost among celestials, O Janārdana—be ever the protector and saviour of Your devoted lovers!",
+      "words": [
+        {
+          "surface": "पद्मपत्रविशालाक्ष",
+          "split": "पद्मपत्र + विशाल + अक्ष",
+          "meaning": "with eyes wide as lotus petals"
+        },
+        {
+          "surface": "भक्तानामनुरक्तानां",
+          "split": "भक्तानाम् + अनुरक्तानाम्",
+          "meaning": "of devotees deeply attached in love"
+        },
+        {
+          "surface": "त्राता भव",
+          "split": "त्राता + भव",
+          "meaning": "be the protector / saviour"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "num": 162,
+      "label": "U24",
+      "section": "u2",
+      "speaker": "Śrī Bhagavān Uvāca · श्रीभगवानुवाच",
+      "lines": [
+        "यो मां नामसहस्रेण स्तोतुमिच्छति पाण्डव ।",
+        "सोऽहमेकेन श्लोकेन स्तुत एव न संशयः ॥"
+      ],
+      "iast": [
+        "yo māṃ nāmasahasreṇa stotumicchati pāṇḍava |",
+        "so’hamekena ślokena stuta eva na saṃśayaḥ ||"
+      ],
+      "meaning": "The Blessed Lord replied: O Pāṇḍava (Arjuna), whoever wishes to praise Me with the thousand names is assured beyond doubt—I am praised completely by even a single sincere verse!",
+      "words": [
+        {
+          "surface": "स्तोतुमिच्छति",
+          "split": "स्तोतुम् + इच्छति",
+          "meaning": "desires to praise"
+        },
+        {
+          "surface": "सोऽहमेकेन श्लोकेन",
+          "split": "सः + अहम् + एकेन + श्लोकेन",
+          "meaning": "I am indeed praised by one single verse"
+        },
+        {
+          "surface": "स्तुत एव न संशयः",
+          "split": "स्तुतः + एव + न + संशयः",
+          "meaning": "praised indeed, there is no doubt"
+        }
+      ],
+      "note": "Followed traditionally by the refrain “stuta eva na saṃśaya oṃ nama iti”."
+    },
+    {
+      "num": 163,
+      "label": "U25",
+      "section": "u2",
+      "speaker": "Vyāsa Uvāca · व्यास उवाच",
+      "lines": [
+        "वासनाद्वासुदेवस्य वासितं भुवनत्रयम् ।",
+        "सर्वभूतनिवासोऽसि वासुदेव नमोऽस्तु ते ॥"
+      ],
+      "iast": [
+        "vāsanādvāsudevasya vāsitaṃ bhuvanatrayam |",
+        "sarvabhūtanivāso’si vāsudeva namo’stu te ||"
+      ],
+      "meaning": "Sage Vyāsa declared: By the indwelling presence (vāsana) of Vāsudeva, all three worlds are pervaded and fragrant with life. You are the abode of every being—salutations unto You, O Vāsudeva!",
+      "words": [
+        {
+          "surface": "वासनाद्वासुदेवस्य",
+          "split": "वासनात् + वासुदेवस्य",
+          "meaning": "by the indwelling presence of Vāsudeva"
+        },
+        {
+          "surface": "वासितं भुवनत्रयम्",
+          "split": "वासितम् + भुवनत्रयम्",
+          "meaning": "the three worlds are pervaded"
+        },
+        {
+          "surface": "सर्वभूतनिवासोऽसि",
+          "split": "सर्वभूत + निवासः + असि",
+          "meaning": "You are the home of all beings"
+        }
+      ],
+      "note": "Poetic wordplay on √vas (to dwell / pervade) illuminating the etymology of Vāsudeva."
+    },
+    {
+      "num": 164,
+      "label": "U26",
+      "section": "u2",
+      "speaker": "Pārvatī Uvāca · पार्वत्युवाच",
+      "lines": [
+        "केनोपायेन लघुना विष्णोर्नामसहस्रकम् ।",
+        "पठ्यते पण्डितैर्नित्यं श्रोतुमिच्छाम्यहं प्रभो ॥"
+      ],
+      "iast": [
+        "kenopāyena laghunā viṣṇornāmasahasrakam |",
+        "paṭhyate paṇḍitairnityaṃ śrotumicchāmyahaṃ prabho ||"
+      ],
+      "meaning": "Goddess Pārvatī asked: O Lord, by what simple and effortless means do the wise daily fulfill the recitation of Viṣṇu’s thousand names? I long to hear this from You.",
+      "words": [
+        {
+          "surface": "केनोपायेन लघुना",
+          "split": "केन + उपायेन + लघुना",
+          "meaning": "by what easy / concise means"
+        },
+        {
+          "surface": "पठ्यते पण्डितैः",
+          "split": "पठ्यते + पण्डितैः",
+          "meaning": "is recited by the wise (passive)"
+        },
+        {
+          "surface": "श्रोतुमिच्छाम्यहं",
+          "split": "श्रोतुम् + इच्छामि + अहम्",
+          "meaning": "I wish to hear"
+        }
+      ],
+      "note": "Introduces the celebrated Rāma-nāma verse from the Padma Purāṇa."
+    },
+    {
+      "num": 165,
+      "label": "U27",
+      "section": "u2",
+      "speaker": "Īśvara Uvāca · ईश्वर उवाच",
+      "lines": [
+        "श्रीराम राम रामेति रमे रामे मनोरमे ।",
+        "सहस्रनाम तत्तुल्यं रामनाम वरानने ॥"
+      ],
+      "iast": [
+        "śrīrāma rāma rāmeti rame rāme manorame |",
+        "sahasranāma tattulyaṃ rāmanāma varānane ||"
+      ],
+      "meaning": "Lord Śiva answered: O fair-faced one (Pārvatī), chanting “Śrī Rāma, Rāma, Rāma,” I delight forever in Rāma, the enchanter of the mind; the name of Rāma is fully equal to all thousand names of Viṣṇu!",
+      "words": [
+        {
+          "surface": "रमे रामे मनोरमे",
+          "split": "रमे + रामे + मनोरमे",
+          "meaning": "I delight in Rāma, who charms the mind"
+        },
+        {
+          "surface": "सहस्रनाम तत्तुल्यं",
+          "split": "सहस्रनाम + तत् + तुल्यम्",
+          "meaning": "equal in potency to the Thousand Names"
+        },
+        {
+          "surface": "वरानने",
+          "split": "वर + आनने",
+          "meaning": "O gracious-faced Goddess"
+        }
+      ],
+      "note": "Traditionally chanted three times in M. S. Subbulakshmi’s recording, concluding with “rāmanāma varānana oṃ nama iti”."
+    },
+    {
+      "num": 166,
+      "label": "U28",
+      "section": "u2",
+      "speaker": "Brahmā Uvāca · ब्रह्मोवाच",
+      "lines": [
+        "नमोऽस्त्वनन्ताय सहस्रमूर्तये",
+        "सहस्रपादाक्षिशिरोरुबाहवे ।",
+        "सहस्रनाम्ने पुरुषाय शाश्वते",
+        "सहस्रकोटियुगधारिणे नमः ॥"
+      ],
+      "iast": [
+        "namo’stvanantāya sahasramūrtaye",
+        "sahasrapādākṣiśirorubāhave |",
+        "sahasranāmne puruṣāya śāśvate",
+        "sahasrakoṭiyugadhāriṇe namaḥ ||"
+      ],
+      "meaning": "Lord Brahmā bowed: Salutations to the Infinite One of a thousand forms, a thousand feet, eyes, heads, thighs, and arms; salutations to the eternal Supreme Being of a thousand names, who upholds thousands of crores of cosmic ages!",
+      "words": [
+        {
+          "surface": "सहस्रमूर्तये",
+          "split": "सहस्र + मूर्तये",
+          "meaning": "to the One of a thousand cosmic forms"
+        },
+        {
+          "surface": "सहस्रपादाक्षिशिरोरुबाहवे",
+          "split": "सहस्र + पाद + अक्षि + शिरः + ऊरु + बाहवे",
+          "meaning": "with countless feet, eyes, heads, thighs, and arms"
+        },
+        {
+          "surface": "सहस्रकोटियुगधारिणे",
+          "split": "सहस्र + कोटि + युग + धारिणे",
+          "meaning": "sustainer of billions of ages (yugas)"
+        }
+      ],
+      "note": "Vamśastha meter — majestic hymn of adoration echoing the Vedic Puruṣa Sūkta."
+    },
+    {
+      "num": 167,
+      "label": "U29",
+      "section": "u2",
+      "speaker": "Sañjaya Uvāca · सञ्जय उवाच",
+      "lines": [
+        "यत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः ।",
+        "तत्र श्रीर्विजयो भूतिर्ध्रुवा नीतिर्मतिर्मम ॥"
+      ],
+      "iast": [
+        "yatra yogeśvaraḥ kṛṣṇo yatra pārtho dhanurdharaḥ |",
+        "tatra śrīrvijayo bhūtirdhruvā nītirmatirmama ||"
+      ],
+      "meaning": "Sañjaya declared: Wherever is Kṛṣṇa, the Lord of Yoga, and wherever is Arjuna, the archer, there surely abide prosperity, victory, thriving abundance, and unshakable morality—such is my firm conviction.",
+      "words": [
+        {
+          "surface": "योगेश्वरः कृष्णो",
+          "split": "योग + ईश्वरः + कृष्णः",
+          "meaning": "Kṛṣṇa, supreme Master of Yoga"
+        },
+        {
+          "surface": "पार्थो धनुर्धरः",
+          "split": "पार्थः + धनुर्धरः",
+          "meaning": "Arjuna, the bow-wielding hero"
+        },
+        {
+          "surface": "श्रीर्विजयो भूतिः",
+          "split": "श्रीः + विजयः + भूतिः",
+          "meaning": "grace, victory, and well-being"
+        },
+        {
+          "surface": "ध्रुवा नीतिर्मतिर्मम",
+          "split": "ध्रुवा + नीतिः + मतिः + मम",
+          "meaning": "steadfast righteousness — this is my conviction"
+        }
+      ],
+      "note": "Final verse of the Bhagavad Gītā (18.78), chanted traditionally at the close of Viṣṇu Sahasranāmam."
+    },
+    {
+      "num": 168,
+      "label": "U30",
+      "section": "u2",
+      "speaker": "Śrī Bhagavān Uvāca · श्रीभगवानुवाच",
+      "lines": [
+        "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते ।",
+        "तेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम् ॥"
+      ],
+      "iast": [
+        "ananyāścintayanto māṃ ye janāḥ paryupāsate |",
+        "teṣāṃ nityābhiyuktānāṃ yogakṣemaṃ vahāmyaham ||"
+      ],
+      "meaning": "Lord Kṛṣṇa promised: For those who worship Me with undivided devotion, meditating upon Me without thought of another, I Myself bear the full responsibility of providing what they need and safeguarding what they have.",
+      "words": [
+        {
+          "surface": "अनन्याश्चिन्तयन्तः",
+          "split": "अनन्याः + चिन्तयन्तः",
+          "meaning": "contemplating with undivided focus"
+        },
+        {
+          "surface": "नित्याभियुक्तानां",
+          "split": "नित्य + अभियुक्तानाम्",
+          "meaning": "of those ever steadfast in union"
+        },
+        {
+          "surface": "योगक्षेमं वहाम्यहम्",
+          "split": "योग + क्षेमम् + वहामि + अहम्",
+          "meaning": "I carry both their acquisition (yoga) and preservation (kṣema)"
+        }
+      ],
+      "note": "Bhagavad Gītā 9.22 — the Lord’s beloved promise of Yogakṣema."
+    },
+    {
+      "num": 169,
+      "label": "U31",
+      "section": "u2",
+      "speaker": "Śrī Bhagavān Uvāca · श्रीभगवानुवाच",
+      "lines": [
+        "परित्राणाय साधूनां विनाशाय च दुष्कृताम् ।",
+        "धर्मसंस्थापनार्थाय सम्भवामि युगे युगे ॥"
+      ],
+      "iast": [
+        "paritrāṇāya sādhūnāṃ vināśāya ca duṣkṛtām |",
+        "dharmasaṃsthāpanārthāya sambhavāmi yuge yuge ||"
+      ],
+      "meaning": "For the protection of the virtuous, for the destruction of evildoers, and for firmly re-establishing dharma, I manifest Myself age after age.",
+      "words": [
+        {
+          "surface": "परित्राणाय साधूनां",
+          "split": "परित्राणाय + साधूनाम्",
+          "meaning": "for the protection of the righteous"
+        },
+        {
+          "surface": "विनाशाय दुष्कृताम्",
+          "split": "विनाशाय + दुष्कृताम्",
+          "meaning": "for the eradication of wrongdoers"
+        },
+        {
+          "surface": "धर्मसंस्थापनार्थाय",
+          "split": "धर्म + संस्थापन + अर्थाय",
+          "meaning": "for firmly establishing Dharma"
+        },
+        {
+          "surface": "सम्भवामि युगे युगे",
+          "split": "सम्भवामि + युगे + युगे",
+          "meaning": "I incarnate age after age"
+        }
+      ],
+      "note": "Bhagavad Gītā 4.8 — included in the traditional M. S. Subbulakshmi concluding recitation."
+    },
+    {
+      "num": 170,
+      "label": "U32",
+      "section": "u2",
+      "speaker": "",
+      "lines": [
+        "आर्ता विषण्णाः शिथिलाश्च भीता",
+        "घोरेषु च व्याधिषु वर्तमानाः ।",
+        "सङ्कीर्त्य नारायणशब्दमात्रं",
+        "विमुक्तदुःखाः सुखिनो भवन्तु ॥"
+      ],
+      "iast": [
+        "ārtā viṣaṇṇāḥ śithilāśca bhītā",
+        "ghoreṣu ca vyādhiṣu vartamānāḥ |",
+        "saṅkīrtya nārāyaṇaśabdamātraṃ",
+        "vimuktaduḥkhāḥ sukhino bhavantu ||"
+      ],
+      "meaning": "May all who are distressed, sorrowful, weary, fearful, or suffering from grave afflictions be freed from misery and attain lasting happiness simply by chanting the sacred name Nārāyaṇa!",
+      "words": [
+        {
+          "surface": "आर्ता विषण्णाः",
+          "split": "आर्ताः + विषण्णाः",
+          "meaning": "the afflicted and despondent"
+        },
+        {
+          "surface": "सङ्कीर्त्य",
+          "split": "सम् + कीर्त्य",
+          "meaning": "having fervently sung / chanted"
+        },
+        {
+          "surface": "नारायणशब्दमात्रं",
+          "split": "नारायण + शब्द + मात्रम्",
+          "meaning": "even the mere syllable-name “Nārāyaṇa”"
+        },
+        {
+          "surface": "विमुक्तदुःखाः सुखिनो भवन्तु",
+          "split": "विमुक्त + दुःखाः + सुखिनः + भवन्तु",
+          "meaning": "may they be liberated from sorrow and dwell in peace"
+        }
+      ],
+      "note": "Upajāti meter — universal prayer of healing and compassion."
+    },
+    {
+      "num": 171,
+      "label": "U33",
+      "section": "u2",
+      "speaker": "Samarpaṇam · समर्पणम्",
+      "lines": [
+        "कायेन वाचा मनसेन्द्रियैर्वा",
+        "बुद्ध्यात्मना वा प्रकृतेः स्वभावात् ।",
+        "करोमि यद्यत्सकलं परस्मै",
+        "नारायणायेति समर्पयामि ॥"
+      ],
+      "iast": [
+        "kāyena vācā manasendriyairvā",
+        "buddhyātmanā vā prakṛteḥ svabhāvāt |",
+        "karomi yadyatsakalaṃ parasmai",
+        "nārāyaṇāyeti samarpayāmi ||"
+      ],
+      "meaning": "Whatever I perform by body, speech, mind, senses, intellect, or innate nature—all of it, in its entirety, I lovingly offer unto the Supreme Lord Nārāyaṇa!",
+      "words": [
+        {
+          "surface": "कायेन वाचा मनसेन्द्रियैर्वा",
+          "split": "कायेन + वाचा + मनसा + इन्द्रियैः + वा",
+          "meaning": "by body, speech, mind, or senses"
+        },
+        {
+          "surface": "बुद्ध्यात्मना वा",
+          "split": "बुद्ध्या + आत्मना + वा",
+          "meaning": "by intellect or the inner self"
+        },
+        {
+          "surface": "प्रकृतेः स्वभावात्",
+          "split": "प्रकृतेः + स्वभावात्",
+          "meaning": "from the natural impulse of Prakṛti"
+        },
+        {
+          "surface": "नारायणायेति समर्पयामि",
+          "split": "नारायणाय + इति + समर्पयामि",
+          "meaning": "“unto Nārāyaṇa” — thus I surrender/offer it"
+        }
+      ],
+      "note": "Traditional concluding Samarpaṇam (offering of all actions), completing the full 171-verse recitation."
     }
   ]
 };
 
-// Line-aware YouTube timing: chanted lines per verse (skipped P2 counts as 0) so Nyāsa (9 lines),
-// Dhyānam (4–5 lines), P6 (3 lines), and 2-line Anuṣṭubh verses all receive proportional windows.
+// Line-aware timing: chanted lines per verse (skipped P2 counts as 0) so Nyāsa (9 lines),
+// Sragdharā Dhyānam (4–5 lines), P6 (3 lines), and 2-line Anuṣṭubh verses all receive proportional windows.
 VISHNU_SAHASRANAMAM.youtubeMaster.lineCounts = VISHNU_SAHASRANAMAM.verses.map(v =>
   (VISHNU_SAHASRANAMAM.youtubeMaster.skipVerses || []).includes(v.num) ? 0 : Math.max(1, (v.lines || []).length)
 );
@@ -5474,52 +7029,103 @@ VISHNU_SAHASRANAMAM.localMaster = {
   subLabel: '29:59 · Ad-Free Local',
   durationSec: 1798,
   skipVerses: [2],
+  // Exact 10ms vocal-formant breath-valley cut points across all 170 chanted verses (verified by ear)
   verseEnds: {
-    1: 16.0,
-    6: 56.5,
-    9: 91.0,
-    23: 273.5,
-    24: 346.5,
-    25: 361.0,
-    26: 370.0,
-    27: 382.5,
-    28: 403.5,
-    135: 1384.0,
-    136: 1397.5
+    1: 15.86, 3: 25.19, 4: 34.68, 5: 43.58, 6: 56.78, 7: 69.00,
+    8: 81.38, 9: 91.15, 10: 101.96, 11: 111.22, 12: 120.76, 13: 130.33,
+    14: 140.22, 15: 148.47, 16: 158.66, 17: 167.55, 18: 176.86, 19: 185.91,
+    20: 195.79, 21: 204.82, 22: 214.12, 23: 273.03, 24: 299.66, 25: 322.92,
+    26: 346.45, 27: 360.71, 28: 370.38, 29: 381.47, 30: 401.98, 31: 422.84,
+    32: 432.57, 33: 441.55, 34: 450.54, 35: 459.61, 36: 468.59, 37: 477.18,
+    38: 487.14, 39: 496.57, 40: 505.14, 41: 513.85, 42: 522.70, 43: 532.75,
+    44: 542.25, 45: 551.96, 46: 560.76, 47: 569.83, 48: 578.88, 49: 587.97,
+    50: 597.32, 51: 605.76, 52: 615.42, 53: 624.47, 54: 635.17, 55: 643.85,
+    56: 653.24, 57: 662.61, 58: 671.04, 59: 679.64, 60: 689.39, 61: 697.91,
+    62: 706.93, 63: 715.43, 64: 724.72, 65: 733.10, 66: 741.87, 67: 750.84,
+    68: 759.87, 69: 768.53, 70: 777.66, 71: 786.69, 72: 796.08, 73: 805.68,
+    74: 814.91, 75: 823.87, 76: 833.14, 77: 842.51, 78: 851.60, 79: 860.52,
+    80: 869.71, 81: 878.22, 82: 887.25, 83: 896.53, 84: 905.48, 85: 914.37,
+    86: 923.72, 87: 932.38, 88: 941.44, 89: 951.27, 90: 960.31, 91: 968.74,
+    92: 977.76, 93: 987.07, 94: 996.36, 95: 1005.77, 96: 1015.42, 97: 1024.02,
+    98: 1032.81, 99: 1041.89, 100: 1051.34, 101: 1061.28, 102: 1069.92, 103: 1079.19,
+    104: 1087.23, 105: 1096.41, 106: 1105.55, 107: 1115.28, 108: 1124.09, 109: 1133.39,
+    110: 1142.49, 111: 1151.20, 112: 1160.42, 113: 1169.24, 114: 1177.87, 115: 1186.56,
+    116: 1195.36, 117: 1203.82, 118: 1212.89, 119: 1221.74, 120: 1230.84, 121: 1239.93,
+    122: 1248.38, 123: 1257.13, 124: 1265.08, 125: 1273.81, 126: 1281.91, 127: 1290.55,
+    128: 1299.30, 129: 1308.28, 130: 1317.31, 131: 1326.27, 132: 1335.14, 133: 1343.96,
+    134: 1353.06, 135: 1361.85, 136: 1371.28, 137: 1382.88, 138: 1413.68, 139: 1422.59,
+    140: 1432.96, 141: 1443.20, 142: 1454.10, 143: 1463.79, 144: 1473.06, 145: 1482.27,
+    146: 1492.17, 147: 1500.54, 148: 1509.48, 149: 1518.61, 150: 1526.99, 151: 1536.82,
+    152: 1546.20, 153: 1554.50, 154: 1564.81, 155: 1573.90, 156: 1582.79, 157: 1594.28,
+    158: 1604.75, 159: 1614.19, 160: 1626.45, 161: 1638.81, 162: 1653.17, 163: 1667.67,
+    164: 1680.34, 165: 1713.08, 166: 1732.64, 167: 1745.58, 168: 1758.04, 169: 1768.07,
+    170: 1781.07, 171: 1794.19
+  },
+  verseMidpoints: {
+    1: 11.45, 3: 20.64, 4: 30.07, 5: 39.08, 7: 64.80, 8: 76.48,
+    9: 86.29, 10: 97.72, 11: 106.28, 12: 115.31, 13: 126.13, 14: 135.30,
+    15: 144.67, 16: 153.86, 17: 162.93, 18: 172.38, 19: 181.75, 20: 190.74,
+    21: 200.55, 22: 209.87, 28: 366.23, 31: 418.17, 32: 427.84, 33: 437.11,
+    34: 446.40, 35: 455.57, 36: 464.08, 37: 473.62, 38: 483.12, 39: 492.07,
+    40: 500.95, 41: 509.78, 42: 518.47, 43: 527.72, 44: 537.55, 45: 547.59,
+    46: 556.81, 47: 565.41, 48: 574.78, 49: 583.56, 50: 592.62, 51: 601.74,
+    52: 610.64, 53: 620.01, 54: 629.96, 55: 639.77, 56: 648.70, 57: 658.32,
+    58: 667.12, 59: 675.48, 60: 684.50, 61: 693.98, 62: 702.32, 63: 711.28,
+    64: 720.39, 65: 729.27, 66: 737.54, 67: 746.74, 68: 755.37, 69: 764.18,
+    70: 773.61, 71: 782.59, 72: 791.81, 73: 801.01, 74: 810.01, 75: 819.43,
+    76: 828.78, 77: 837.80, 78: 846.93, 79: 856.36, 80: 865.53, 81: 873.71,
+    82: 882.91, 83: 891.99, 84: 900.72, 85: 910.01, 86: 919.12, 87: 928.13,
+    88: 936.99, 89: 946.53, 90: 955.64, 91: 964.35, 92: 973.33, 93: 982.76,
+    94: 991.99, 95: 1001.18, 96: 1010.79, 97: 1019.86, 98: 1029.07, 99: 1037.46,
+    100: 1046.83, 101: 1056.39, 102: 1065.84, 103: 1074.91, 104: 1083.49, 105: 1091.96,
+    106: 1101.21, 107: 1111.24, 108: 1119.94, 109: 1128.91, 110: 1138.36, 111: 1146.86,
+    112: 1155.58, 113: 1164.87, 114: 1173.83, 115: 1182.37, 116: 1191.20, 117: 1199.93,
+    118: 1207.85, 119: 1217.60, 120: 1226.62, 121: 1235.64, 122: 1244.36, 123: 1253.06,
+    124: 1260.90, 125: 1269.26, 126: 1277.73, 127: 1286.65, 128: 1295.29, 129: 1304.04,
+    130: 1313.07, 131: 1322.17, 132: 1331.00, 133: 1339.66, 134: 1348.49, 135: 1357.63,
+    136: 1366.92, 137: 1376.19, 139: 1418.71, 140: 1428.20, 141: 1438.65, 142: 1449.22,
+    143: 1458.95, 144: 1468.67, 145: 1477.72, 146: 1487.83, 147: 1496.33, 148: 1505.04,
+    149: 1514.19, 150: 1522.87, 151: 1532.42, 152: 1541.65, 153: 1550.65, 154: 1559.31,
+    155: 1569.42, 156: 1578.46, 157: 1589.02, 158: 1599.41, 159: 1609.78, 160: 1618.70,
+    161: 1634.29, 162: 1645.83, 163: 1660.26, 164: 1675.57, 167: 1741.17, 168: 1753.07,
+    169: 1763.56
   },
   anchors: [
-    [1, 6.5],
-    [3, 16.5],
-    [4, 25.5],
-    [5, 35.0],
-    [6, 44.0],
-    [7, 58.0],
-    [10, 92.0],
-    [20, 186.0],
-    [21, 195.5],
-    [22, 205.0],
-    [23, 214.5],
-    [24, 323.0],
-    [25, 347.5],
-    [26, 361.5],
-    [27, 370.5],
-    [28, 383.0],
-    [29, 413.0],
-    [30, 423.0],
-    [31, 432.5],
-    [36, 478.0],
-    [37, 487.5],
-    [56, 663.0],
-    [57, 671.0],
-    [76, 843.0],
-    [77, 852.0],
-    [96, 1024.5],
-    [97, 1033.0],
-    [116, 1204.0],
-    [117, 1213.0],
-    [135, 1371.5],
-    [136, 1385.0],
-    [137, 1397.5]
+    [1, 7.07], [3, 16.03], [4, 25.36], [5, 34.76], [6, 43.69],
+    [7, 56.98], [8, 69.20], [9, 81.58], [10, 91.38], [11, 102.06],
+    [12, 111.30], [13, 120.94], [14, 130.58], [15, 140.34], [16, 148.83],
+    [17, 158.72], [18, 167.60], [19, 177.02], [20, 185.98], [21, 195.87],
+    [22, 205.01], [23, 214.55], [24, 276.30], [25, 299.94], [26, 323.31],
+    [27, 347.19], [28, 361.50], [29, 370.50], [30, 382.15], [31, 413.68],
+    [32, 423.02], [33, 432.75], [34, 441.70], [35, 450.67], [36, 459.74],
+    [37, 468.73], [38, 477.78], [39, 487.35], [40, 496.73], [41, 505.20],
+    [42, 513.93], [43, 522.89], [44, 532.89], [45, 542.43], [46, 552.14],
+    [47, 560.91], [48, 570.00], [49, 578.94], [50, 588.14], [51, 597.48],
+    [52, 605.88], [53, 615.61], [54, 624.57], [55, 635.35], [56, 644.00],
+    [57, 653.36], [58, 662.81], [59, 671.19], [60, 679.78], [61, 689.54],
+    [62, 698.08], [63, 707.07], [64, 715.63], [65, 724.83], [66, 733.29],
+    [67, 741.96], [68, 750.94], [69, 760.00], [70, 768.69], [71, 777.82],
+    [72, 786.84], [73, 796.20], [74, 805.86], [75, 815.07], [76, 824.09],
+    [77, 833.28], [78, 842.68], [79, 852.24], [80, 860.74], [81, 869.87],
+    [82, 878.40], [83, 887.46], [84, 896.74], [85, 905.76], [86, 914.47],
+    [87, 923.86], [88, 932.52], [89, 941.60], [90, 951.44], [91, 960.52],
+    [92, 968.86], [93, 978.47], [94, 987.17], [95, 996.58], [96, 1005.97],
+    [97, 1015.58], [98, 1024.15], [99, 1032.95], [100, 1042.08], [101, 1051.49],
+    [102, 1061.40], [103, 1070.14], [104, 1079.27], [105, 1087.41], [106, 1096.60],
+    [107, 1105.74], [108, 1115.41], [109, 1124.28], [110, 1133.54], [111, 1142.64],
+    [112, 1151.32], [113, 1160.57], [114, 1169.44], [115, 1177.99], [116, 1186.95],
+    [117, 1195.56], [118, 1203.97], [119, 1213.03], [120, 1221.89], [121, 1231.01],
+    [122, 1240.13], [123, 1248.53], [124, 1257.32], [125, 1265.19], [126, 1273.99],
+    [127, 1282.04], [128, 1290.64], [129, 1299.51], [130, 1308.42], [131, 1317.46],
+    [132, 1326.42], [133, 1335.31], [134, 1344.08], [135, 1353.19], [136, 1361.97],
+    [137, 1371.47], [138, 1384.68], [139, 1414.35], [140, 1423.58], [141, 1433.12],
+    [142, 1443.59], [143, 1454.38], [144, 1463.91], [145, 1473.50], [146, 1482.41],
+    [147, 1492.27], [148, 1500.71], [149, 1509.98], [150, 1518.78], [151, 1527.82],
+    [152, 1537.17], [153, 1546.39], [154, 1554.99], [155, 1565.01], [156, 1574.05],
+    [157, 1583.41], [158, 1594.64], [159, 1604.92], [160, 1614.44], [161, 1627.93],
+    [162, 1639.14], [163, 1654.10], [164, 1668.48], [165, 1680.83], [166, 1713.54],
+    [167, 1734.25], [168, 1745.79], [169, 1758.69], [170, 1768.44], [171, 1782.10],
+    [172, 1794.19]
   ]
 };
 VISHNU_SAHASRANAMAM.localMaster.lineCounts = VISHNU_SAHASRANAMAM.verses.map(v =>
