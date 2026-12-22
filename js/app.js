@@ -1513,6 +1513,25 @@ function renderApp({ animateNav = false } = {}) {
   syncUrlRoute();
 }
 
+let prefsSubnavOpen = false;
+
+function setPrefsSubnavOpen(open) {
+  prefsSubnavOpen = Boolean(open);
+  const collapse = document.getElementById('ts-prefs-collapse');
+  const toggleBtn = document.getElementById('ts-prefs-nav-btn');
+  if (collapse) {
+    collapse.classList.toggle('is-open', prefsSubnavOpen);
+    collapse.setAttribute('aria-hidden', String(!prefsSubnavOpen));
+    collapse.querySelectorAll('[data-nav-prefs]').forEach(el => {
+      if (prefsSubnavOpen) el.removeAttribute('tabindex');
+      else el.setAttribute('tabindex', '-1');
+    });
+  }
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-expanded', String(prefsSubnavOpen));
+  }
+}
+
 function syncPrefsSubnav() {
   const activeTab = getActivePrefsTab();
   document.querySelectorAll('[data-nav-prefs]').forEach(btn => {
@@ -1525,10 +1544,25 @@ function syncPrefsSubnav() {
 
 document.addEventListener('DOMContentLoaded', () => {
   restoreRouteFromHashOrStorage();
+  setPrefsSubnavOpen(currentView === 'preferences');
   initSegmentedBar(document.querySelector('.primary-nav'));
 
   document.querySelectorAll('[data-nav]').forEach(btn => {
     btn.addEventListener('click', () => {
+      if (btn.id === 'ts-prefs-nav-btn') {
+        const isCompactDesktop = window.innerWidth > 920 && document.documentElement.getAttribute('data-rail') === 'compact';
+        if (isCompactDesktop) {
+          setPrefsSubnavOpen(true);
+          actions.navigate('preferences');
+          return;
+        }
+        const nextOpen = !prefsSubnavOpen;
+        setPrefsSubnavOpen(nextOpen);
+        if (nextOpen && window.innerWidth > 920 && currentView !== 'preferences') {
+          actions.navigate('preferences');
+        }
+        return;
+      }
       toggleMobileRail(false);
       if (btn.classList.contains('brand') && state.settings.logoMotion === 'draw') {
         replayLogoDraw('.brand-emblem .om-svg');
@@ -1541,12 +1575,17 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const tabId = btn.dataset.navPrefs;
       toggleMobileRail(false);
-      setActivePrefsTab(tabId);
+      setPrefsSubnavOpen(true);
       if (currentView === 'preferences') {
         const tabBtn = document.querySelector(`#prefs-subtab-bar [data-prefs-tab="${tabId}"]`);
-        if (tabBtn) tabBtn.click();
-        else renderApp();
+        if (tabBtn) {
+          tabBtn.click();
+        } else {
+          setActivePrefsTab(tabId);
+          renderApp();
+        }
       } else {
+        setActivePrefsTab(tabId);
         actions.navigate('preferences');
       }
     });

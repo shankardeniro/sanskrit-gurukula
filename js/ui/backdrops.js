@@ -42,8 +42,13 @@ export const BACKDROP_OPTIONS = [
   { id: 'diya-sandhya-courtyard', label: 'Sandhyā Courtyard Diyas', collection: 'diya', file: 'bg-diya-sandhya-courtyard.jpg' },
   { id: 'diya-marble-alcove', label: 'Marble Alcove Ghee Diya', collection: 'diya', file: 'bg-diya-marble-alcove.jpg' },
 
-  // Antique Manuscript Collection (1)
-  { id: 'manuscript-bronze', label: 'Tāmrapatra Bronze Lotus', collection: 'manuscript', file: 'bg-manuscript-dark.jpg' },
+  // Antique Manuscript Collection (6)
+  { id: 'manuscript-bronze', label: 'Tāmrapatra Bronze Lotus', collection: 'manuscript', tone: 'dark', file: 'bg-manuscript-dark.jpg' },
+  { id: 'manuscript-talapatra', label: 'Tālapatra Palm-Leaf Desk', collection: 'manuscript', tone: 'light', file: 'bg-manuscript-talapatra.jpg', v: 2 },
+  { id: 'manuscript-bhojapatra', label: 'Bhojapatra Sage Desk', collection: 'manuscript', tone: 'light', file: 'bg-manuscript-bhojapatra.jpg', v: 2 },
+  { id: 'manuscript-saffron-folio', label: 'Kāśmīra Illuminated Folio', collection: 'manuscript', tone: 'light', file: 'bg-manuscript-saffron-folio.jpg', v: 2 },
+  { id: 'manuscript-indigo-gold', label: 'Nīlapatra Indigo & Gold', collection: 'manuscript', tone: 'dark', file: 'bg-manuscript-indigo-gold.jpg', v: 2 },
+  { id: 'manuscript-rudra-copper', label: 'Śivāgama Copper & Rudrākṣa', collection: 'manuscript', tone: 'dark', file: 'bg-manuscript-rudra-copper.jpg', v: 2 },
 
   // Plain Minimal Wash
   { id: 'none', label: 'Pure Stone Wash', collection: 'minimal', file: null }
@@ -63,12 +68,17 @@ export function applyBackdropPreference({
 
   if (opt.id === 'none' || !opt.file) {
     root.setAttribute('data-backdrop', 'none');
+    root.setAttribute('data-backdrop-collection', 'minimal');
+    root.setAttribute('data-backdrop-tone', 'light');
     root.style.setProperty('--ed-bg-image', 'none');
     root.style.setProperty('--ed-bg-image-mobile', 'none');
   } else {
     root.removeAttribute('data-backdrop');
-    const resolvedUrl = new URL(`../../assets/bg/${opt.file}`, import.meta.url).href;
-    const resolvedMobileUrl = new URL(`../../assets/bg/mobile/${opt.file}`, import.meta.url).href;
+    root.setAttribute('data-backdrop-collection', opt.collection || '');
+    root.setAttribute('data-backdrop-tone', opt.tone || 'light');
+    const ver = opt.v ? `?v=${opt.v}` : '';
+    const resolvedUrl = new URL(`../../assets/bg/${opt.file}${ver}`, import.meta.url).href;
+    const resolvedMobileUrl = new URL(`../../assets/bg/mobile/${opt.file}${ver}`, import.meta.url).href;
     root.style.setProperty('--ed-bg-image', `url("${resolvedUrl}")`);
     root.style.setProperty('--ed-bg-image-mobile', `url("${resolvedMobileUrl}")`);
     root.style.setProperty('--ed-bg-pos-mobile', opt.mobilePos || 'center center');

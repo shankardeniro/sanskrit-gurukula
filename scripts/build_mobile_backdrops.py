@@ -17,6 +17,11 @@ RIGHT_ANCHOR = {
     'bg-hampi-boulders.jpg',
     'bg-hampi-lotus-mahal.jpg',
     'bg-hampi-vittala.jpg',
+    'bg-manuscript-bhojapatra.jpg',
+    'bg-manuscript-indigo-gold.jpg',
+    'bg-manuscript-rudra-copper.jpg',
+    'bg-manuscript-saffron-folio.jpg',
+    'bg-manuscript-talapatra.jpg',
     'bg-marble-alabaster.jpg',
     'bg-marble-makrana.jpg',
     'bg-sandstone-jaali.jpg',
@@ -176,6 +181,102 @@ def build_standard_portrait(src_path, dst_path, anchor):
     cropped.save(dst_path, 'JPEG', quality=80, optimize=True, progressive=True)
 
 
+FRAMED_MANUSCRIPTS = set()
+
+
+def build_framed_manuscript_portrait(src_path, dst_path):
+    """Compose a seamless 540x1080 (1:2) portrait manuscript by keying only borders & corner filigree onto continuous texture."""
+    fn = os.path.basename(src_path)
+    is_dark = fn in {'bg-manuscript-indigo-gold.jpg', 'bg-manuscript-rudra-copper.jpg'}
+    im = Image.open(src_path).convert('RGB')
+    w, h = im.size  # 1344 x 756
+
+    # Continuous authentic interior texture resized cleanly to 540x1080 (zero seams!)
+    canvas = im.crop((180, 110, w - 180, h - 110)).resize((540, 1080), Image.Resampling.LANCZOS).convert('RGBA')
+    scaled = im.resize((960, 540), Image.Resampling.LANCZOS)
+
+    # Sample reference background luminance from the clean interior margin of the scaled source
+    ref_crop = scaled.crop((180, 120, 780, 420)).convert('L')
+    ref_hist = ref_crop.histogram()
+    # Compute median luminance as stable baseline
+    total_px = sum(ref_hist)
+    acc = 0
+    bg_lum = 128.0
+    for val, cnt in enumerate(ref_hist):
+        acc += cnt
+        if acc >= total_px * 0.5:
+            bg_lum = float(val)
+            break
+
+    def extract_art(src_rgb, fade_top=0, fade_bot=0, fade_left=0, fade_right=0, lo=10.0, hi=38.0):
+        """Extract only border rulings / corner filigree onto transparent alpha using color distance from baseline."""
+        bw, bh = src_rgb.size
+        src = src_rgb.convert('RGB')
+        # Compute per-pixel background luminance relative to baseline
+        spx = src.load()
+        alpha = Image.new('L', (bw, bh), 0)
+        apx = alpha.load()
+        for yy in range(bh):
+            vf = 1.0
+            if fade_top > 0 and yy < fade_top:
+                t = yy / float(max(1, fade_top - 1))
+                vf = t * t * (3.0 - 2.0 * t)
+            elif fade_bot > 0 and yy >= bh - fade_bot:
+                t = (bh - 1 - yy) / float(max(1, fade_bot - 1))
+                vf = t * t * (3.0 - 2.0 * t)
+            for xx in range(bw):
+                hf = 1.0
+                if fade_left > 0 and xx < fade_left:
+                    t = xx / float(max(1, fade_left - 1))
+                    hf = t * t * (3.0 - 2.0 * t)
+                elif fade_right > 0 and xx >= bw - fade_right:
+                    t = (bw - 1 - xx) / float(max(1, fade_right - 1))
+                    hf = t * t * (3.0 - 2.0 * t)
+                r, g, b = spx[xx, yy]
+                lum = 0.299 * r + 0.587 * g + 0.114 * b
+                # Dark manuscripts: gold filigree/lines are brighter than dark base
+                # Light manuscripts: sepia/vermilion/gold rulings are darker than ivory base
+                diff = (lum - bg_lum) if is_dark else (bg_lum - lum)
+                # Also catch saturated vermilion/saffron strokes whose luminance is close to cream
+                sat = max(r, g, b) - min(r, g, b)
+                if not is_dark:
+                    diff = max(diff, (sat - 28.0) * 0.9)
+                a = max(0.0, min(1.0, (diff - lo) / max(1.0, hi - lo)))
+                apx[xx, yy] = int(round(a * vf * hf * 255))
+        rgba = src.convert('RGBA')
+        rgba.putalpha(alpha)
+        return rgba
+
+    # Assemble 540x540 square with left/right edges & corners bridged by dark-safe outer ruling band
+    left = scaled.crop((0, 0, 220, 540))
+    mid = scaled.crop((410, 0, 550, 540))
+    right = scaled.crop((740, 0, 960, 540))
+    sq = _blend_h(_blend_h(left, mid, 20), right, 20)
+
+    # Clean vertical side rulings tiled (y=120..960) — alpha-keyed so ZERO seam or brightness step
+    l_side_art = extract_art(sq.crop((0, 190, 42, 350)), fade_right=10, lo=12.0, hi=36.0)
+    r_side_art = extract_art(sq.crop((498, 190, 540, 350)), fade_left=10, lo=12.0, hi=36.0)
+    for y0 in range(118, 962, 160):
+        seg_h = min(160, 962 - y0)
+        canvas.alpha_composite(l_side_art.crop((0, 0, 42, seg_h)), (0, y0))
+        canvas.alpha_composite(r_side_art.crop((0, 0, 42, seg_h)), (498, y0))
+
+    # Top border + corners (y=0..140) and bottom border + corners (y=940..1080)
+    top_art = extract_art(sq.crop((0, 0, 540, 140)), fade_bot=28, lo=12.0, hi=36.0)
+    bot_art = extract_art(sq.crop((0, 400, 540, 540)), fade_top=28, lo=12.0, hi=36.0)
+    canvas.alpha_composite(top_art, (0, 0))
+    canvas.alpha_composite(bot_art, (0, 940))
+
+    # Preserve twin palm-leaf lotus binding rosettes cleanly at vertical midpoint for talapatra
+    if fn == 'bg-manuscript-talapatra.jpg':
+        l_med = extract_art(scaled.crop((32, 215, 118, 325)), fade_top=14, fade_bot=14, fade_left=6, fade_right=18, lo=14.0, hi=40.0)
+        r_med = extract_art(scaled.crop((842, 215, 928, 325)), fade_top=14, fade_bot=14, fade_left=18, fade_right=6, lo=14.0, hi=40.0)
+        canvas.alpha_composite(l_med, (32, 485))
+        canvas.alpha_composite(r_med, (540 - 118, 485))
+
+    canvas.convert('RGB').save(dst_path, 'JPEG', quality=82, optimize=True, progressive=True)
+
+
 def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     files = sorted(f for f in os.listdir(BG_DIR) if f.lower().endswith('.jpg'))
@@ -187,6 +288,9 @@ def main():
         if fn == 'bg-manuscript-dark.jpg':
             build_manuscript_portrait(src, dst)
             mode = 'manuscript-9:16'
+        elif fn in FRAMED_MANUSCRIPTS:
+            build_framed_manuscript_portrait(src, dst)
+            mode = 'manuscript-frame'
         else:
             anchor = 'right' if fn in RIGHT_ANCHOR else ('left' if fn in LEFT_ANCHOR else 'center')
             build_standard_portrait(src, dst, anchor)

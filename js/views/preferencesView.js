@@ -34,7 +34,7 @@ function renderBackdropGridHtml(activeId) {
       <button type="button" class="bg-thumb-card ${isAct ? 'active' : ''}" data-backdrop-id="${opt.id}" aria-pressed="${isAct}">
         <div class="bg-thumb-media">
           ${opt.file
-            ? `<img src="assets/bg/mobile/${opt.file}" alt="${opt.label}" loading="lazy" />`
+            ? `<img src="assets/bg/mobile/${opt.file}${opt.v ? `?v=${opt.v}` : ''}" alt="${opt.label}" loading="lazy" />`
             : `<div class="bg-thumb-wash"></div>`}
         </div>
         <div class="bg-thumb-foot">
