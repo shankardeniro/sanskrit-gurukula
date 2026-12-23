@@ -10,6 +10,7 @@
 
 import { VISHNU_SAHASRANAMAM } from './vishnuSahasranamam.js';
 import { SHIVA_SAHASRANAMAM } from './shivaSahasranamam.js';
+import { LALITA_SAHASRANAMAM } from './lalitaSahasranamam.js';
 import { BHAGAVAD_GITA } from './bhagavadGita.js';
 import { ADITYA_HRIDAYAM } from './adityaHridayam.js';
 import { NARASIMHA_KAVACHAM } from './narasimhaKavacham.js';
@@ -19,6 +20,7 @@ import { HANUMAN_CHALISA } from './hanumanChalisa.js';
 export const SHLOKAS = [
   VISHNU_SAHASRANAMAM,
   SHIVA_SAHASRANAMAM,
+  LALITA_SAHASRANAMAM,
   BHAGAVAD_GITA,
   ADITYA_HRIDAYAM,
   NARASIMHA_KAVACHAM,

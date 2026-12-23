@@ -934,7 +934,7 @@ function renderTopbarLibraryPicker() {
     const done = Boolean(state.masteredShlokas?.[s.id]);
     const shortTitle = s.title.split('—')[0].trim();
     const cleanSource = s.source.replace(/\s*·\s*All\s+\d+\s+Verses/i, '').replace(/\s*·\s*\d+\s+Verses/i, '');
-    const cleanTag = s.id === 'vishnu-sahasranamam' || s.id === 'shiva-sahasranamam'
+    const cleanTag = s.id === 'vishnu-sahasranamam' || s.id === 'shiva-sahasranamam' || s.id === 'lalita-sahasranamam'
       ? '1,000 Sacred Names'
       : s.id === 'bhagavad-gita'
         ? '18 Chapters · 700 Verses'
@@ -1325,21 +1325,23 @@ function getCommandItems(query = '') {
     }
   }
 
-  // Direct Vishnu / Shiva / Aditya / Narasimha / Narayana / Hanuman verse number jump
-  const stotraMatch = ql.match(/(vishnu|shiva|aditya|narasimha|narashima|nrisimha|nrsimha|narayana|narayan|kavacham|kavacam|hanuman|hanumaan|chalisa|calisa)\s+(d[1-3]|\d{1,3})/);
+  // Direct Vishnu / Shiva / Lalita / Aditya / Narasimha / Narayana / Hanuman verse number jump
+  const stotraMatch = ql.match(/(vishnu|shiva|lalita|lalitha|srilalita|aditya|narasimha|narashima|nrisimha|nrsimha|narayana|narayan|kavacham|kavacam|hanuman|hanumaan|chalisa|calisa)\s+(n1|p1|d[1-5]|\d{1,3})/);
   if (stotraMatch) {
     const key = stotraMatch[1];
     const id = key === 'vishnu'
       ? 'vishnu-sahasranamam'
       : key === 'shiva'
         ? 'shiva-sahasranamam'
-        : key === 'aditya'
-          ? 'aditya-hridayam'
-          : (key === 'narayana' || key === 'narayan')
-            ? 'narayana-kavacham'
-            : (key === 'hanuman' || key === 'hanumaan' || key === 'chalisa' || key === 'calisa')
-              ? 'hanuman-chalisa'
-              : 'narasimha-kavacham';
+        : (key === 'lalita' || key === 'lalitha' || key === 'srilalita')
+          ? 'lalita-sahasranamam'
+          : key === 'aditya'
+            ? 'aditya-hridayam'
+            : (key === 'narayana' || key === 'narayan')
+              ? 'narayana-kavacham'
+              : (key === 'hanuman' || key === 'hanumaan' || key === 'chalisa' || key === 'calisa')
+                ? 'hanuman-chalisa'
+                : 'narasimha-kavacham';
     const st = SHLOKAS.find(s => s.id === id);
     const vLbl = stotraMatch[2];
     const found = st?.verses?.find(v => v.label?.toUpperCase() === vLbl.toUpperCase())
@@ -1368,7 +1370,9 @@ function getCommandItems(query = '') {
         ? ' narayana narayan kavacham kavacam bhagavatam'
         : s.id === 'hanuman-chalisa'
           ? ' hanuman hanumaan chalisa calisa tulasidasa tulsi bajrangbali doha chaupai'
-          : '';
+          : s.id === 'lalita-sahasranamam'
+            ? ' lalita lalitha sahasranamam sahasranama tripurasundari devi amba srimata brahmanda srividya'
+            : '';
     return {
       group: 'Scriptures',
       title: s.title.split('—')[0].trim(),
