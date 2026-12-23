@@ -17,7 +17,7 @@ export function formatMasterTime(sec) {
 export function getMasterVerseWindow(config, verseNum) {
   const rawAnchors = Array.isArray(config?.anchors) ? config.anchors : [];
   const maxSec = Number(config?.durationSec) || 391;
-  if (!rawAnchors.length) return { startSec: 0, endSec: Math.min(maxSec, 10), midSec: null };
+  if (!rawAnchors.length) return { startSec: 0, endSec: Math.min(maxSec, 10), midSec: null, lineTimes: null, speakerWindow: null };
 
   // Line-aware position axis: verse v (may be fractional, e.g. 51.5 = second half-line of v51)
   // maps to cumulative chanted lines, so 1-line, 3-line, 4-line, and 9-line verses scale proportionally.
@@ -72,7 +72,25 @@ export function getMasterVerseWindow(config, verseNum) {
     const rawMid = interpolate(toPos(n + 0.5));
     if (rawMid > startSec + 1.0 && rawMid < endSec - 1.0) midSec = rawMid;
   }
-  return { startSec, endSec, midSec };
+
+  const rawLines = config?.verseLineTimes?.[String(n)] ?? config?.verseLineTimes?.[n];
+  let lineTimes = null;
+  if (Array.isArray(rawLines) && rawLines.length > 0) {
+    const parsed = rawLines
+      .map(pair => (Array.isArray(pair) && pair.length >= 2 ? [Number(pair[0]), Number(pair[1])] : null))
+      .filter(pair => pair && Number.isFinite(pair[0]) && Number.isFinite(pair[1]) && pair[1] > pair[0]);
+    if (parsed.length === rawLines.length) lineTimes = parsed;
+  }
+
+  const rawSpk = config?.verseSpeakerTimes?.[String(n)] ?? config?.verseSpeakerTimes?.[n];
+  let speakerWindow = null;
+  if (Array.isArray(rawSpk) && rawSpk.length >= 2) {
+    const s0 = Number(rawSpk[0]);
+    const s1 = Number(rawSpk[1]);
+    if (Number.isFinite(s0) && Number.isFinite(s1) && s1 > s0) speakerWindow = [s0, s1];
+  }
+
+  return { startSec, endSec, midSec, lineTimes, speakerWindow };
 }
 
 function getOrCreateSharedAudio(src, preloadMode = 'metadata') {
@@ -171,7 +189,7 @@ class LocalMasterVersePlayer {
       if (this._ended || this._paused || !this.audio) return;
       const cur = Number(this.audio.currentTime) || 0;
       try { this.onTimeTick?.(cur); } catch {}
-      const reachedEnd = this.audio.ended || cur >= this.endSec - 0.08;
+      const reachedEnd = this.audio.ended || cur >= this.endSec - 0.04;
       if (!reachedEnd) return;
 
       if (this.continuous && typeof this.onVerseBoundary === 'function' && !this.audio.ended) {
@@ -191,7 +209,7 @@ class LocalMasterVersePlayer {
       try { this.audio.pause(); } catch {}
       this._ended = true;
       try { this.onEnded?.(); } catch {}
-    }, 50);
+    }, 25);
   }
 
   _waitForSeekable(timeoutMs = 5000) {

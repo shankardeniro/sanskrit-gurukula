@@ -20,15 +20,15 @@ export const NARAYANA_KAVACHAM = {
     subLabel: 'Ad-Free Local Audio',
     durationSec: 637,
     omitLeadingOmVerses: [12],
-    // Exact 10ms vocal-formant breath-valley cut points across all 42 verses (verified by ear)
+    // Exact 10ms vocal-formant breath-valley cut points across all 42 verses (ear-verified)
     verseEnds: {
-      1: 26.55, 2: 39.14, 3: 55.62, 4: 71.80, 5: 84.03, 6: 96.97,
-      7: 109.03, 8: 121.08, 9: 133.67, 10: 143.81, 11: 157.77, 12: 173.93,
-      13: 189.95, 14: 205.89, 15: 222.95, 16: 239.90, 17: 256.81, 18: 273.46,
-      19: 289.12, 20: 305.84, 21: 322.66, 22: 339.53, 23: 354.63, 24: 370.50,
-      25: 385.70, 26: 400.61, 27: 413.76, 28: 426.76, 29: 439.34, 30: 452.59,
-      31: 464.45, 32: 477.44, 33: 489.91, 34: 505.35, 35: 517.39, 36: 529.72,
-      37: 542.68, 38: 554.41, 39: 565.44, 40: 585.87, 41: 597.61, 42: 613.69
+      1: 26.59, 2: 39.18, 3: 55.66, 4: 71.84, 5: 84.07, 6: 97.01,
+      7: 109.07, 8: 121.12, 9: 133.71, 10: 143.85, 11: 157.81, 12: 173.97,
+      13: 189.99, 14: 205.93, 15: 222.99, 16: 239.94, 17: 256.85, 18: 273.50,
+      19: 289.16, 20: 305.88, 21: 322.70, 22: 339.57, 23: 354.67, 24: 370.54,
+      25: 385.74, 26: 400.65, 27: 413.80, 28: 426.80, 29: 439.38, 30: 452.63,
+      31: 464.49, 32: 477.48, 33: 489.95, 34: 505.39, 35: 517.43, 36: 529.76,
+      37: 542.72, 38: 554.45, 39: 565.48, 40: 585.91, 41: 597.65, 42: 613.73
     },
     verseMidpoints: {
       1: 20.93, 2: 33.61, 3: 49.67, 4: 65.26, 5: 78.03, 6: 91.12,
@@ -37,16 +37,66 @@ export const NARAYANA_KAVACHAM = {
       35: 512.17, 36: 523.54, 37: 536.37, 38: 549.17, 39: 560.26, 41: 591.97,
       42: 608.10
     },
+    // Speaker intro windows (chanted before Line 0 starts)
+    verseSpeakerTimes: {
+      1: [11.94, 14.19], 3: [39.52, 42.37],
+      4: [56.02, 59.06], 42: [598.17, 600.96]
+    },
+    // Per-line [startSec, endSec] windows for all 42 verses (25 x 2L, 16 x 4L Upajāti, 1 x 3L)
+    verseLineTimes: {
+      1: [[14.91, 20.41], [20.97, 26.35]],
+      2: [[26.87, 32.84], [33.62, 38.94]],
+      3: [[43.05, 49.04], [49.73, 55.42]],
+      4: [[59.55, 64.72], [65.33, 71.60]],
+      5: [[72.36, 77.57], [78.14, 83.83]],
+      6: [[84.58, 90.57], [91.19, 96.77]],
+      7: [[97.42, 103.31], [103.69, 108.83]],
+      8: [[109.47, 114.72], [115.30, 120.88]],
+      9: [[121.49, 127.24], [128.03, 133.47]],
+      10: [[134.26, 139.51], [140.21, 143.61]],
+      11: [[144.19, 150.71], [151.65, 157.57]],
+      12: [[158.16, 161.76], [161.76, 165.98], [166.57, 169.80], [169.80, 173.73]],
+      13: [[174.36, 177.82], [177.82, 181.95], [182.91, 186.07], [186.07, 189.75]],
+      14: [[190.55, 194.03], [194.03, 197.84], [198.45, 201.70], [201.70, 205.69]],
+      15: [[206.47, 209.94], [209.94, 213.88], [214.73, 218.45], [218.45, 222.75]],
+      16: [[223.70, 227.10], [227.10, 231.12], [231.90, 235.38], [235.38, 239.70]],
+      17: [[240.42, 243.59], [243.59, 247.60], [248.43, 252.38], [252.38, 256.61]],
+      18: [[257.34, 260.95], [260.95, 265.13], [265.78, 269.27], [269.27, 273.26]],
+      19: [[274.05, 277.33], [277.33, 281.16], [281.97, 285.17], [285.17, 288.92]],
+      20: [[289.83, 293.40], [293.40, 297.47], [298.38, 301.71], [301.71, 305.64]],
+      21: [[306.63, 310.16], [310.16, 314.29], [315.21, 318.59], [318.59, 322.46]],
+      22: [[323.43, 326.72], [326.72, 330.84], [331.70, 335.41], [335.41, 339.33]],
+      23: [[340.03, 343.07], [343.07, 346.79], [347.66, 350.70], [350.70, 354.43]],
+      24: [[355.25, 358.34], [358.34, 361.84], [362.45, 366.09], [366.09, 370.30]],
+      25: [[371.07, 374.13], [374.13, 377.44], [378.17, 381.63], [381.63, 385.50]],
+      26: [[386.37, 389.06], [389.06, 392.34], [393.13, 396.50], [396.50, 400.41]],
+      27: [[401.19, 406.60], [407.34, 413.56]],
+      28: [[414.26, 419.89], [420.88, 426.56]],
+      29: [[427.32, 432.74], [433.65, 439.14]],
+      30: [[440.19, 445.39], [446.12, 452.39]],
+      31: [[453.15, 457.61], [458.43, 464.25]],
+      32: [[465.00, 470.42], [471.35, 477.24]],
+      33: [[477.98, 482.92], [483.84, 489.71]],
+      34: [[490.37, 493.60], [493.60, 497.40], [498.00, 501.30], [501.30, 505.15]],
+      35: [[505.95, 511.35], [512.21, 517.19]],
+      36: [[517.93, 522.83], [523.62, 529.52]],
+      37: [[530.23, 535.62], [536.45, 542.48]],
+      38: [[543.19, 548.58], [549.42, 554.21]],
+      39: [[554.93, 559.35], [560.33, 565.24]],
+      40: [[565.84, 571.45], [572.55, 577.64], [578.36, 585.67]],
+      41: [[586.28, 591.42], [592.11, 597.41]],
+      42: [[601.80, 607.26], [608.12, 613.49]]
+    },
     anchors: [
-      [1, 11.80], [2, 26.79], [3, 39.39], [4, 55.90], [5, 72.28],
-      [6, 84.50], [7, 97.28], [8, 109.39], [9, 121.41], [10, 134.18],
-      [11, 144.04], [12, 158.07], [13, 174.28], [14, 190.47], [15, 206.33],
-      [16, 223.62], [17, 240.34], [18, 257.26], [19, 273.97], [20, 289.75],
-      [21, 306.55], [22, 323.30], [23, 339.94], [24, 355.17], [25, 370.92],
-      [26, 386.25], [27, 401.11], [28, 414.18], [29, 427.24], [30, 440.11],
-      [31, 453.07], [32, 464.91], [33, 477.83], [34, 490.29], [35, 505.87],
-      [36, 517.83], [37, 530.15], [38, 543.04], [39, 554.78], [40, 565.76],
-      [41, 586.20], [42, 598.05], [43, 613.69]
+      [1, 11.82], [2, 26.75], [3, 39.40], [4, 55.90], [5, 72.24],
+      [6, 84.46], [7, 97.30], [8, 109.35], [9, 121.37], [10, 134.14],
+      [11, 144.07], [12, 158.04], [13, 174.24], [14, 190.43], [15, 206.35],
+      [16, 223.58], [17, 240.30], [18, 257.22], [19, 273.93], [20, 289.71],
+      [21, 306.51], [22, 323.31], [23, 339.91], [24, 355.13], [25, 370.95],
+      [26, 386.25], [27, 401.07], [28, 414.14], [29, 427.20], [30, 440.07],
+      [31, 453.03], [32, 464.88], [33, 477.86], [34, 490.25], [35, 505.83],
+      [36, 517.81], [37, 530.11], [38, 543.07], [39, 554.81], [40, 565.72],
+      [41, 586.16], [42, 598.05], [43, 613.73]
     ]
   },
   verseLines: [
@@ -72,18 +122,18 @@ export const NARAYANA_KAVACHAM = {
       section: 'intro',
       speaker: 'Śrī Rājovāca · श्रीराजोवाच',
       lines: [
-        'यया गुप्तः सहस्राक्षः सवाहान्रिपुसैनिकान् ।',
-        'क्रीडन्निव विनिर्जित्य त्रिलोक्या बुभुजे श्रियम् ॥'
+        'येन गुप्तः सहस्राक्षः सवाहानरिसैनिकान् ।',
+        'क्रीडन्निव विनिर्जित्य त्रैलोक्यं बुभुजे श्रियम् ॥'
       ],
       iast: [
-        'yayā guptaḥ sahasrākṣaḥ savāhānripusainikān |',
-        'krīḍanniva vinirjitya trilokyā bubhuje śriyam ||'
+        'yena guptaḥ sahasrākṣaḥ savāhānarisainikān |',
+        'krīḍanniva vinirjitya trailokyaṃ bubhuje śriyam ||'
       ],
       meaning: 'King Parīkṣit inquired: Protected by which sacred shield did the thousand-eyed Indra conquer the enemy armies along with their mounts as though merely at play, and enjoy the sovereignty and splendour of the three worlds?',
       words: [
-        { surface: 'यया गुप्तः', split: 'यया + गुप्तः', meaning: 'protected by which (feminine Instrumental, referring to vidyā/kavaca)' },
+        { surface: 'येन गुप्तः', split: 'येन + गुप्तः', meaning: 'protected by which (instrumental referring to kavaca/varma)' },
         { surface: 'सहस्राक्षः', split: 'सहस्र + अक्षः', meaning: 'the thousand-eyed Lord Indra' },
-        { surface: 'सवाहान्रिपुसैनिकान्', split: 'सवाहान् + रिपुसैनिकान्', meaning: 'enemy soldiers together with their steeds/chariots' },
+        { surface: 'सवाहानरिसैनिकान्', split: 'सवाहान् + अरि + सैनिकान्', meaning: 'enemy soldiers together with their steeds/chariots' },
         { surface: 'क्रीडन्निव विनिर्जित्य', split: 'क्रीडन् + इव + विनिर्जित्य', meaning: 'having utterly conquered as if playfully' },
         { surface: 'बुभुजे श्रियम्', split: 'बुभुजे + श्रियम्', meaning: 'enjoyed the royal glory (Perfect tense of √भुज्)' }
       ],
@@ -116,11 +166,11 @@ export const NARAYANA_KAVACHAM = {
       speaker: 'Śrī Śuka Uvāca · श्रीशुक उवाच',
       lines: [
         'वृतः पुरोहितस्त्वाष्ट्रो महेन्द्रायानुपृच्छते ।',
-        'नारायणाख्यं वर्माह तदिहैकमनाः शृणु ॥'
+        'नारायणाख्यं वर्माहं तदिहैकमनाः शृणु ॥'
       ],
       iast: [
         'vṛtaḥ purohitastvāṣṭro mahendrāyānupṛcchate |',
-        'nārāyaṇākhyaṃ varmāha tadihaikamanāḥ śṛṇu ||'
+        'nārāyaṇākhyaṃ varmāhaṃ tadihaikamanāḥ śṛṇu ||'
       ],
       meaning: 'Śrī Śuka spoke: Chosen as the royal priest of the gods, Viśvarūpa (son of Tvaṣṭṛ) taught this armor named Nārāyaṇa to Indra when he humbly inquired. Listen to it now with a focused, single-pointed mind.',
       words: [
@@ -158,11 +208,11 @@ export const NARAYANA_KAVACHAM = {
       section: 'nyasa',
       speaker: '',
       lines: [
-        'नारायणपरं वर्म सन्नह्येद् भय आगते ।',
+        'नारायणमयं वर्म सन्नह्येद् भय आगते ।',
         'पादयोर्जानुनोरूर्वोरुदरे हृद्यथोरसि ॥'
       ],
       iast: [
-        'nārāyaṇaparaṃ varma sannahyed bhaya āgate |',
+        'nārāyaṇamayaṃ varma sannahyed bhaya āgate |',
         'pādayorjānunorūrvorudare hṛdyathorasi ||'
       ],
       meaning: 'Whenever peril approaches, one should put on the supreme Nārāyaṇa armor by placing the syllables of the Aṣṭākṣara mantra successively on the feet, knees, thighs, abdomen, heart, and chest—',
@@ -222,18 +272,18 @@ export const NARAYANA_KAVACHAM = {
       speaker: '',
       lines: [
         'न्यसेद्धृदय ओङ्कारं विकारमनु मूर्धनि ।',
-        'षकारं तु भ्रुवोर्मध्ये णकारं शिखया दिशेत् ॥'
+        'षकारं तु भ्रुवोर्मध्ये णकारं शिखया न्यसेत् ॥'
       ],
       iast: [
         'nyaseddhṛdaya oṅkāraṃ vikāramanu mūrdhani |',
-        'ṣakāraṃ tu bhruvormadhye ṇakāraṃ śikhayā diśet ||'
+        'ṣakāraṃ tu bhruvormadhye ṇakāraṃ śikhayā nyaset ||'
       ],
       meaning: 'Then place Oṃ at the heart, the syllable “vi” upon the crown of the head, “ṣa” between the eyebrows, and “ṇa” at the tuft (śikhā) of the head—',
       words: [
         { surface: 'न्यसेद्धृदये', split: 'न्यसेत् + हृदये', meaning: 'should place upon the heart' },
         { surface: 'विकारमनु मूर्धनि', split: 'वि-कारम् + अनु + मूर्धनि', meaning: 'thereafter the syllable “vi” on the head' },
         { surface: 'भ्रुवोर्मध्ये', split: 'भ्रुवोः + मध्ये', meaning: 'in the center between the eyebrows' },
-        { surface: 'शिखया दिशेत्', split: 'शिखया + दिशेत्', meaning: 'should touch/direct at the crown tuft (śikhā)' }
+        { surface: 'शिखया न्यसेत्', split: 'शिखया + न्यसेत्', meaning: 'should place/direct at the crown tuft (śikhā)' }
       ],
       note: 'Verses 8–9 perform ṣaḍaṅga-nyāsa using the 6-syllable mantra “ॐ विष्णवे नमः” (ॐ · वि · ष् · ण · वे · न · मः).'
     },
@@ -264,35 +314,35 @@ export const NARAYANA_KAVACHAM = {
       speaker: '',
       lines: [
         'सविसर्गं फडन्तं तत् सर्वदिक्षु विनिर्दिशेत् ।',
-        'ॐ विष्णवे नम इति ॥'
+        'ॐ विष्णवे नमः ॥'
       ],
       iast: [
         'savisargaṃ phaḍantaṃ tat sarvadikṣu vinirdiśet |',
-        'oṃ viṣṇave nama iti ||'
+        'oṃ viṣṇave namaḥ ||'
       ],
       meaning: 'With the visarga added (“maḥ”) and ending in “phaṭ”, direct that weapon-mantra toward all directions (dig-bandhana), bowing with “oṃ viṣṇave namaḥ”.',
       words: [
         { surface: 'सविसर्गं फडन्तं', split: 'स + विसर्गम् + फट् + अन्तम्', meaning: 'accompanied by visarga (ḥ) and ending with the seed “phaṭ”' },
         { surface: 'सर्वदिक्षु विनिर्दिशेत्', split: 'सर्व + दिक्षु + विनिर्दिशेत्', meaning: 'should project/point toward all directions' },
-        { surface: 'ॐ विष्णवे नम इति', split: 'ॐ + विष्णवे + नमः + इति', 'meaning': 'salutations unto Lord Viṣṇu (Dative)' }
+        { surface: 'ॐ विष्णवे नमः', split: 'ॐ + विष्णवे + नमः', meaning: 'salutations unto Lord Viṣṇu (Dative)' }
       ],
-      note: 'Line 2 contains the concise concluding seal formula “oṃ viṣṇave namaḥ” (4th case Dative with नमः).'
+      note: 'Line 2 contains the concise concluding seal formula “oṃ viṣṇave namaḥ” (4th case Dative with नमः). Note: Some recitations (including this studio recording) pronounce the variant “ṣaḍantaṃ” and attach “iti” to the opening of verse 11 (ityātmānaṃ).'
     },
     {
       num: 11,
       section: 'nyasa',
       speaker: '',
       lines: [
-        'आत्मानं परमं ध्यायेद्ध्येयं षट्शक्तिभिर्युतम् ।',
+        'इत्यात्मानं परं ध्यायेद्ध्येयं षट्शक्तिभिर्युतम् ।',
         'विद्यातेजस्तपोमूर्तिमिमं मन्त्रमुदाहरेत् ॥'
       ],
       iast: [
-        'ātmānaṃ paramaṃ dhyāyeddhyeyaṃ ṣaṭśaktibhiryutam |',
+        'ityātmānaṃ paraṃ dhyāyeddhyeyaṃ ṣaṭśaktibhiryutam |',
         'vidyātejastapomūrtimimaṃ mantramudāharet ||'
       ],
-      meaning: 'Meditating upon the Supreme Self—the sole worthy object of contemplation, endowed with the six divine opulences and embodying knowledge, radiance, and austerity—one should now chant this sacred shield-mantra:',
+      meaning: 'Thus meditating upon the Supreme Self—the sole worthy object of contemplation, endowed with the six divine opulences and embodying knowledge, radiance, and austerity—one should now chant this sacred shield-mantra:',
       words: [
-        { surface: 'आत्मानं परमं ध्यायेत्', split: 'आत्मानम् + परमम् + ध्यायेत्', meaning: 'should meditate upon the Supreme Self' },
+        { surface: 'इत्यात्मानं परं ध्यायेत्', split: 'इति + आत्मानम् + परम् + ध्यायेत्', meaning: 'thus should meditate upon the Supreme Self' },
         { surface: 'षट्शक्तिभिर्युतम्', split: 'षट् + शक्तिभिः + युतम्', meaning: 'endowed with the six divine powers (aiśvarya, vīrya, yaśas, śrī, jñāna, vairāgya)' },
         { surface: 'विद्यातेजस्तपोमूर्तिम्', split: 'विद्या + तेजः + तपः + मूर्तिम्', meaning: 'embodiment of wisdom, splendour, and spiritual austerity' },
         { surface: 'मन्त्रमुदाहरेत्', split: 'मन्त्रम् + उदाहरेत्', meaning: 'should utter/recite this mantra' }
@@ -333,20 +383,20 @@ export const NARAYANA_KAVACHAM = {
         'जलेषु मां रक्षतु मत्स्यमूर्ति-',
         'र्यादोगणेभ्यो वरुणस्य पाशात् ।',
         'स्थलेषु मायावटुवामनोऽव्यात्',
-        'त्रिविक्रमः खेऽवतु विश्वरूपः ॥'
+        'त्रिविक्रमः सोऽवतु विश्वरूपः ॥'
       ],
       iast: [
         'jaleṣu māṃ rakṣatu matsyamūrti-',
         'ryādogaṇebhyo varuṇasya pāśāt |',
         'sthaleṣu māyāvaṭuvāmano’vyāt',
-        'trivikramaḥ khe’vatu viśvarūpaḥ ||'
+        'trivikramaḥ so’vatu viśvarūpaḥ ||'
       ],
-      meaning: 'In the waters, may Lord Matsya guard me from fierce aquatic creatures and Varuṇa’s noose; on land, may Lord Vāmana (in His enchanting young celibate form) protect me; and in the sky, may the cosmic Trivikrama shield me!',
+      meaning: 'In the waters, may Lord Matsya guard me from fierce aquatic creatures and Varuṇa’s noose; on land, may Lord Vāmana (in His enchanting young celibate form) protect me; and in the sky, may that cosmic Trivikrama shield me!',
       words: [
         { surface: 'मत्स्यमूर्तिः', split: 'मत्स्य + मूर्तिः', meaning: 'Lord Viṣṇu in the Matsya (Fish) incarnation' },
         { surface: 'यादोगणेभ्यो', split: 'यादस् + गणेभ्यः', meaning: 'from sea monsters / aquatic creatures (Ablative)' },
         { surface: 'मायावटुवामनोऽव्यात्', split: 'माया + वटु + वामनः + अव्यात्', meaning: 'may the wondrous young celibate Vāmana protect' },
-        { surface: 'त्रिविक्रमः खेऽवतु', split: 'त्रिविक्रमः + खे + अवतु', meaning: 'may Trivikrama guard me in the sky (खे)' }
+        { surface: 'त्रिविक्रमः सोऽवतु', split: 'त्रिविक्रमः + सः + अवतु', meaning: 'may that Trivikrama guard me (also read as खेऽवतु, “in the sky”)' }
       ],
       note: 'Upajāti meter — notice three synonyms for “may He protect” across the kavaca: रक्षतु (rakṣatu), अव्यात् (avyāt), and अवतु (avatu).'
     },
@@ -380,25 +430,25 @@ export const NARAYANA_KAVACHAM = {
       section: 'avatar-shield',
       speaker: '',
       lines: [
-        'रक्षत्वसौ माध्वनि यज्ञकल्पः',
+        'रक्षत्वसौ मेऽध्वनि यज्ञकल्पः',
         'स्वदंष्ट्रयोन्नीतधरो वराहः ।',
         'रामोऽद्रिकूटेष्वथ विप्रवासे',
-        'सलक्ष्मणोऽव्याद्भरताग्रजोऽस्मान् ॥'
+        'सलक्ष्मणोऽव्याद्भरताग्रजो माम् ॥'
       ],
       iast: [
-        'rakṣatvasau mādhvani yajñakalpaḥ',
+        'rakṣatvasau me’dhvani yajñakalpaḥ',
         'svadaṃṣṭrayonītadharo varāhaḥ |',
         'rāmo’drikūṭeṣvatha vipravāse',
-        'salakṣmaṇo’vyādbharatāgrajo’smān ||'
+        'salakṣmaṇo’vyādbharatāgrajo mām ||'
       ],
-      meaning: 'On the road, may Lord Varāha—the very embodiment of Yajña who lifted the Earth on His tusks—protect me. On mountain peaks, may Paraśurāma guard me; and during exile or travel in distant lands, may Śrī Rāma (elder brother of Bharata), accompanied by Lakṣmaṇa, shelter us!',
+      meaning: 'On the road, may Lord Varāha—the very embodiment of Yajña who lifted the Earth on His tusks—protect me. On mountain peaks, may Paraśurāma guard me; and during exile or travel in distant lands, may Śrī Rāma (elder brother of Bharata), accompanied by Lakṣmaṇa, shelter me!',
       words: [
-        { surface: 'माध्वनि', split: 'मा + अध्वनि', meaning: 'me (मा) on the road / journey (अध्वनि)' },
+        { surface: 'मेऽध्वनि', split: 'मे + अध्वनि', meaning: 'for me (मे) on the road / journey (अध्वनि)' },
         { surface: 'स्वदंष्ट्रयोन्नीतधरो', split: 'स्वदंष्ट्रया + उन्नीत + धरः', meaning: 'who raised up the Earth upon His own tusk' },
         { surface: 'अद्रिकूटेषु', split: 'अद्रि + कूटेषु', meaning: 'upon mountain summits (Locative Pl.)' },
-        { surface: 'सलक्ष्मणोऽव्याद्भरताग्रजः', split: 'स + लक्ष्मणः + अव्यात् + भरत + अग्रजः', meaning: 'may Rāma, Bharata’s elder brother with Lakṣmaṇa, protect' }
+        { surface: 'सलक्ष्मणोऽव्याद्भरताग्रजो माम्', split: 'स + लक्ष्मणः + अव्यात् + भरत + अग्रजः + माम्', meaning: 'may Rāma, Bharata’s elder brother with Lakṣmaṇa, protect me' }
       ],
-      note: 'Notice the poetic Sandhi मा + अध्वनि = माध्वनि (not to be confused with the name Mādhava!).'
+      note: 'Notice the Sandhi मे + अध्वनि = मेऽध्वनि (variant reading: मा + अध्वनि = माध्वनि).'
     },
     {
       num: 16,
@@ -605,20 +655,20 @@ export const NARAYANA_KAVACHAM = {
       section: 'weapons',
       speaker: '',
       lines: [
-        'गदेऽशनिस्पर्शनविस्फुलिङ्गे',
+        'गदेऽशनिस्पर्शविनिस्फुलिङ्गे',
         'निष्पिण्ढि निष्पिण्ढ्यजितप्रियासि ।',
-        'कुष्माण्डवैनायकयक्षरक्षो-',
+        'कूष्माण्डवैनायकयक्षरक्षो-',
         'भूतग्रहांश्चूर्णय चूर्णयारीन् ॥'
       ],
       iast: [
-        'gade’śanisparśanavisphuliṅge',
+        'gade’śanisparśavinisphuliṅge',
         'niṣpiṇḍhi niṣpiṇḍhyajitapriyāsi |',
-        'kuṣmāṇḍavaināyakayakṣarakṣo-',
+        'kūṣmāṇḍavaināyakayakṣarakṣo-',
         'bhūtagrahāṃścūrṇaya cūrṇayārīn ||'
       ],
       meaning: 'O Kaumodakī Mace, beloved of the invincible Lord, scattering sparks at the touch of thunderbolts—crush, crush thoroughly and pulverize, pulverize all hostile forces: Kuṣmāṇḍas, Vaināyakas, Yakṣas, Rākṣasas, Bhūtas, and malevolent Grahas!',
       words: [
-        { surface: 'अशनिस्पर्शनविस्फुलिङ्गे', split: 'अशनि + स्पर्शन + विस्फुलिङ्गे', meaning: 'whose thunderbolt touch showers blazing sparks' },
+        { surface: 'अशनिस्पर्शविनिस्फुलिङ्गे', split: 'अशनि + स्पर्श + विनिस्फुलिङ्गे', meaning: 'whose thunderbolt touch showers blazing sparks' },
         { surface: 'निष्पिण्ढि', split: 'निस् + पिण्ढि (√पिष्)', meaning: 'grind / crush to powder (Imperative)' },
         { surface: 'अजितप्रियासि', split: 'अजित + प्रिया + असि', meaning: 'You are dear to Ajita (the unconquerable Lord)' },
         { surface: 'चूर्णय चूर्णयारीन्', split: 'चूर्णय + चूर्णय + अरीन्', meaning: 'pulverize, pulverize all enemies' }
@@ -681,18 +731,18 @@ export const NARAYANA_KAVACHAM = {
       speaker: '',
       lines: [
         'यन्नो भयं ग्रहेभ्योऽभूत् केतुभ्यो नृभ्य एव च ।',
-        'सरीसृपेभ्यो दंष्ट्रिभ्यो भूतेभ्योऽंहोभ्य एव च ॥'
+        'सरीसृपेभ्यो दंष्ट्रिभ्यो भूतेभ्योऽघेभ्य एव च ॥'
       ],
       iast: [
         'yanno bhayaṃ grahebhyo’bhūt ketubhyo nṛbhya eva ca |',
-        'sarīsṛpebhyo daṃṣṭribhyo bhūtebhyo’ṃhobhya eva ca ||'
+        'sarīsṛpebhyo daṃṣṭribhyo bhūtebhyo’ghebhya eva ca ||'
       ],
       meaning: 'Whatever fear may arise for us from unfavorable planets, omens and meteors, hostile people, venomous reptiles, fanged beasts, restless spirits, or our own past misdeeds—',
       words: [
         { surface: 'ग्रहेभ्योऽभूत्', split: 'ग्रहेभ्यः + अभूत्', meaning: 'has arisen from planets (Ablative Pl.)' },
         { surface: 'सरीसृपेभ्यः', split: 'सरीसृपेभ्यः', meaning: 'from creeping creatures / serpents' },
         { surface: 'दंष्ट्रिभ्यः', split: 'दंष्ट्रिभ्यः', meaning: 'from fierce fanged animals' },
-        { surface: 'अंहोभ्यः', split: 'अंहोभ्यः', meaning: 'from past sins / karmic burdens' }
+        { surface: 'अघेभ्यः', split: 'अघेभ्यः', meaning: 'from sins / karmic burdens' }
       ],
       note: 'Transitions back into flowing Anuṣṭubh meter; forms one sentence with v. 28.'
     },
@@ -701,16 +751,16 @@ export const NARAYANA_KAVACHAM = {
       section: 'weapons',
       speaker: '',
       lines: [
-        'सर्वाण्येतानि भगवन्नामरूपानुकीर्तनात् ।',
-        'प्रयान्तु सङ्क्षयं सद्यो ये नः श्रेयःप्रतीपकाः ॥'
+        'सर्वाण्येतानि भगवन्नामरूपास्त्रकीर्तनात् ।',
+        'प्रयान्तु सङ्क्षयं सद्यो ये मे श्रेयःप्रतीपकाः ॥'
       ],
       iast: [
-        'sarvāṇyetāni bhagavannāmarūpānukīrtanāt |',
-        'prayāntu saṅkṣayaṃ sadyo ye naḥ śreyaḥpratīpakāḥ ||'
+        'sarvāṇyetāni bhagavannāmarūpāstrakīrtanāt |',
+        'prayāntu saṅkṣayaṃ sadyo ye me śreyaḥpratīpakāḥ ||'
       ],
-      meaning: '—may all of them, and whatever else obstructs our highest spiritual welfare, instantly dissolve and vanish through the glorification of the Supreme Lord’s holy names and forms!',
+      meaning: '—may all of them, and whatever else obstructs my highest spiritual welfare, instantly dissolve and vanish through the glorification of the Supreme Lord’s holy names, forms, and weapons!',
       words: [
-        { surface: 'नामरूपानुकीर्तनात्', split: 'नाम + रूप + अनुकीर्तनात्', meaning: 'through singing/chanting His Name and Form' },
+        { surface: 'नामरूपास्त्रकीर्तनात्', split: 'नाम + रूप + अस्त्र + कीर्तनात्', meaning: 'through chanting His Name, Form, and divine weapons' },
         { surface: 'प्रयान्तु सङ्क्षयं सद्यः', split: 'प्रयान्तु + सङ्क्षयम् + सद्यः', meaning: 'may they vanish immediately into dissolution' },
         { surface: 'श्रेयःप्रतीपकाः', split: 'श्रेयः + प्रतीपकाः', meaning: 'adversaries obstructing our true highest good' }
       ],
@@ -722,17 +772,17 @@ export const NARAYANA_KAVACHAM = {
       speaker: '',
       lines: [
         'गरुडो भगवान् स्तोत्रस्तोभश्छन्दोमयः प्रभुः ।',
-        'रक्षत्वशेषकृच्छ्रेभ्यो विष्वक्सेनः स्वनामभिः ॥'
+        'रक्षत्वशेषकृच्छ्रेभ्यो विष्वक्सेनस्य वाहनम् ॥'
       ],
       iast: [
         'garuḍo bhagavān stotrastobhaśchandomayaḥ prabhuḥ |',
-        'rakṣatvaśeṣakṛcchrebhyo viṣvaksenaḥ svanāmabhiḥ ||'
+        'rakṣatvaśeṣakṛcchrebhyo viṣvaksenasya vāhanam ||'
       ],
-      meaning: 'May the glorious Garuḍa—whose very wings resound with Vedic hymns and meters—and Lord Viṣvaksena, commander of Viṣṇu’s hosts, protect us by their sacred names from every lingering hardship!',
+      meaning: 'May the glorious Garuḍa—whose very wings resound with Vedic hymns and meters—and Lord Viṣvaksena’s divine host-chariot protect us from every lingering hardship!',
       words: [
         { surface: 'स्तोत्रस्तोभश्छन्दोमयः', split: 'स्तोत्र + स्तोभः + छन्दोमयः', meaning: 'resounding with Sāma chants and embodied in Vedic meters' },
         { surface: 'अशेषकृच्छ्रेभ्यः', split: 'अशेष + कृच्छ्रेभ्यः', meaning: 'from all hardships without exception' },
-        { surface: 'विष्वक्सेनः स्वनामभिः', split: 'विष्वक्सेनः + स्वनामभिः', meaning: 'Viṣvaksena through his own holy names' }
+        { surface: 'विष्वक्सेनस्य वाहनम्', split: 'विष्वक्सेनस्य + वाहनम्', meaning: 'the carrier/vehicle of Viṣvaksena (variant: विष्वक्सेनः स्वनामभिः)' }
       ],
       note: 'Garuḍa is revered in the Vedas as Suparṇa, the living embodiment of Sāmaveda hymns.'
     },
@@ -741,11 +791,11 @@ export const NARAYANA_KAVACHAM = {
       section: 'weapons',
       speaker: '',
       lines: [
-        'सर्वापद्भ्यो हरेर्नामरूपयानायुधानि नः ।',
+        'सर्वापद्भ्यो हरेर्नामरूपयानायुधानि वः ।',
         'बुद्धीन्द्रियमनःप्राणान् पान्तु पार्षदभूषणाः ॥'
       ],
       iast: [
-        'sarvāpadbhyo harernāmarūpayānāyudhāni naḥ |',
+        'sarvāpadbhyo harernāmarūpayānāyudhāni vaḥ |',
         'buddhīndriyamanaḥprāṇān pāntu pārṣadabhūṣaṇāḥ ||'
       ],
       meaning: 'May Lord Hari’s holy Names, divine Forms, carrier (Garuḍa), weapons, attendants, and ornaments guard our intellect, senses, mind, and vital breaths from every calamity!',
@@ -950,19 +1000,19 @@ export const NARAYANA_KAVACHAM = {
       lines: [
         'गगनान्न्यपतत्सद्यः सविमानो ह्यवाक्शिराः ।',
         'स बालखिल्यवचनादस्थीन्यादाय विस्मितः ।',
-        'प्रास्य प्राचीसरस्वत्यां स्नात्वा धाम स्वमन्वगात् ॥'
+        'प्राप्य प्राच्यां सरस्वत्यां स्नात्वा धाम स्वमन्वगात् ॥'
       ],
       iast: [
         'gaganānnyapatatsadyaḥ savimāno hyavākśirāḥ |',
         'sa bālakhilyavacanādasthīnyādāya vismitaḥ |',
-        'prāsya prācīsarasvatyāṃ snātvā dhāma svamanvagāt ||'
+        'prāpya prācyāṃ sarasvatyāṃ snātvā dhāma svamanvagāt ||'
       ],
-      meaning: 'Instantly he plunged headfirst from the sky along with his chariot! Astonished, guided by the Vālakhilya sages, he reverently gathered the sage’s bones, placed them in the east-flowing Sarasvatī river, bathed there, and returned safely to his heavenly abode.',
+      meaning: 'Instantly he plunged headfirst from the sky along with his chariot! Astonished, guided by the Vālakhilya sages, he reverently gathered the sage’s bones, brought them to the east-flowing Sarasvatī river, bathed there, and returned safely to his heavenly abode.',
       words: [
         { surface: 'गगनान्न्यपतत्सद्यः', split: 'गगनात् + न्यपतत् + सद्यः', meaning: 'fell suddenly from the sky' },
         { surface: 'अवाक्शिराः', split: 'अवाक् + शिराः', meaning: 'head downward' },
         { surface: 'बालखिल्यवचनात्', split: 'बालखिल्य + वचनात्', meaning: 'on the counsel of the Vālakhilya sages' },
-        { surface: 'प्राचीसरस्वत्यां स्नात्वा', split: 'प्राची + सरस्वत्याम् + स्नात्वा', meaning: 'having bathed in the east-flowing Sarasvatī' }
+        { surface: 'प्राच्यां सरस्वत्यां स्नात्वा', split: 'प्राच्याम् + सरस्वत्याम् + स्नात्वा', meaning: 'having bathed in the east-flowing Sarasvatī' }
       ],
       note: 'A rare 3-line (6-pāda) Anuṣṭubh verse in the Śrīmad Bhāgavatam.'
     },

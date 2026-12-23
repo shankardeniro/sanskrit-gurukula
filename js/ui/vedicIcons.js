@@ -3,6 +3,7 @@
 
 export const ICONS = {
   // Core 6 Verticals + Nāda + Agni (Set 2 · Yantra Geometric)
+  home: `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M6 9.5V19.5h12V9.5"/><circle cx="12" cy="14" r="2"/></svg>`,
   trail: `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><polygon points="12 6.2 17.8 12 12 17.8 6.2 12"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>`,
   script: `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M8.5 9h7"/><path d="M12 9v7"/><path d="M8.5 13.5c1.2 1.8 5.8 1.8 7 0"/></svg>`,
   words: `<svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3.5 20.5 12 12 20.5 3.5 12"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg>`,
@@ -32,6 +33,7 @@ export const ICONS = {
 };
 
 export const ICON_CATALOG = [
+  { key: 'home', label: 'Home', sanskrit: 'आलयः', role: 'Sanctuary Quick Links' },
   { key: 'trail', label: 'Journey', sanskrit: 'प्रस्थानम्', role: 'Primary Route Yantra' },
   { key: 'script', label: 'Script Lab', sanskrit: 'वर्णमाला', role: 'Square Akṣara Matrix' },
   { key: 'words', label: 'Words', sanskrit: 'शब्दकोशः', role: 'Diamond Bindu Seal' },

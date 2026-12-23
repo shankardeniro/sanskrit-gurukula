@@ -47,8 +47,11 @@ const NUKTA_EASY = {
   'क': 'q', 'ख': 'kh', 'ग': 'g', 'ज': 'z', 'ड': 'r', 'ढ': 'rh', 'फ': 'f'
 };
 
+const VEDIC_SVARA_RE = /[\u0951-\u0954\u1CD0-\u1CFF\uA8E0-\uA8FF]/g;
+
 export function devToIast(text) {
   if (!text) return '';
+  text = text.replace(VEDIC_SVARA_RE, '');
   let out = '';
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
@@ -93,6 +96,7 @@ export function devToIast(text) {
 
 export function devToEasyEnglish(text) {
   if (!text) return '';
+  text = text.replace(VEDIC_SVARA_RE, '').replace(/ग्ं/g, 'गुं');
   let out = '';
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];

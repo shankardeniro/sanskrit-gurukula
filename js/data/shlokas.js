@@ -16,6 +16,7 @@ import { ADITYA_HRIDAYAM } from './adityaHridayam.js';
 import { NARASIMHA_KAVACHAM } from './narasimhaKavacham.js';
 import { NARAYANA_KAVACHAM } from './narayanaKavacham.js';
 import { HANUMAN_CHALISA } from './hanumanChalisa.js';
+import { SRI_RUDRAM } from './sriRudram.js';
 
 export const SHLOKAS = [
   VISHNU_SAHASRANAMAM,
@@ -26,6 +27,7 @@ export const SHLOKAS = [
   NARASIMHA_KAVACHAM,
   NARAYANA_KAVACHAM,
   HANUMAN_CHALISA,
+  SRI_RUDRAM,
   {
     id: 'guru-vandana',
     title: 'Gurur Brahmā — Invocation to the Teacher',

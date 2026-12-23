@@ -30,7 +30,11 @@ import {
 } from '../ui/components.js';
 import { devToIast, formatPronunciation } from '../transliterate.js';
 
+const MULTI_VERSE_SHLOKAS = SHLOKAS.filter(s => s.isMultiVerse);
+const SINGLE_SHLOKAS = SHLOKAS.filter(s => !s.isMultiVerse);
+
 const SHLOKA_POS_KEY = 'sanskrit_gurukula_shloka_pos_v1';
+const SINGLE_POS_KEY = 'sanskrit_gurukula_single_shloka_pos_v1';
 
 function loadSavedShlokaPos() {
   try {
@@ -39,10 +43,11 @@ function loadSavedShlokaPos() {
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return null;
-    const validId = SHLOKAS.some(s => s.id === parsed.shlokaId) ? parsed.shlokaId : SHLOKAS[0].id;
+    const validId = MULTI_VERSE_SHLOKAS.some(s => s.id === parsed.shlokaId)
+      ? parsed.shlokaId
+      : MULTI_VERSE_SHLOKAS[0]?.id;
     return {
       shlokaId: validId,
-      viewMode: ['verse', 'split', 'anvaya'].includes(parsed.viewMode) ? parsed.viewMode : 'verse',
       stotraViewMode: ['study', 'all', 'recite'].includes(parsed.mode) ? parsed.mode : 'study',
       stotraVerseNum: Math.max(1, Number(parsed.verseNum) || 1)
     };
@@ -51,9 +56,30 @@ function loadSavedShlokaPos() {
   }
 }
 
+function loadSavedSinglePos() {
+  try {
+    if (typeof localStorage === 'undefined') return null;
+    const raw = localStorage.getItem(SINGLE_POS_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return null;
+    const validId = SINGLE_SHLOKAS.some(s => s.id === parsed.shlokaId)
+      ? parsed.shlokaId
+      : SINGLE_SHLOKAS[0]?.id;
+    return {
+      shlokaId: validId,
+      viewMode: ['verse', 'split', 'anvaya'].includes(parsed.viewMode) ? parsed.viewMode : 'verse'
+    };
+  } catch {
+    return null;
+  }
+}
+
 const savedPos = loadSavedShlokaPos();
-let selectedShlokaId = savedPos?.shlokaId || SHLOKAS[0].id;
-let viewMode = savedPos?.viewMode || 'verse'; // Single shloka: 'verse' | 'split' | 'anvaya'
+const savedSinglePos = loadSavedSinglePos();
+let selectedStotraId = savedPos?.shlokaId || MULTI_VERSE_SHLOKAS[0]?.id || SHLOKAS[0].id;
+let selectedSingleId = savedSinglePos?.shlokaId || SINGLE_SHLOKAS[0]?.id || SHLOKAS[0].id;
+let viewMode = savedSinglePos?.viewMode || 'verse'; // Single shloka: 'verse' | 'split' | 'anvaya'
 let selectedWordIdx = 0;
 
 // Multi-verse Stotra state (e.g., Āditya Hṛdayam, Viṣṇu & Śiva Sahasranāmam)
@@ -106,9 +132,22 @@ function saveShlokaPosition({ silent = false } = {}) {
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(SHLOKA_POS_KEY, JSON.stringify({
-        shlokaId: selectedShlokaId,
+        shlokaId: selectedStotraId,
         verseNum: stotraVerseNum,
-        mode: stotraViewMode,
+        mode: stotraViewMode
+      }));
+    }
+    if (!silent && typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('gurukula:route-sync'));
+    }
+  } catch {}
+}
+
+function saveSingleShlokaPosition({ silent = false } = {}) {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(SINGLE_POS_KEY, JSON.stringify({
+        shlokaId: selectedSingleId,
         viewMode
       }));
     }
@@ -118,9 +157,21 @@ function saveShlokaPosition({ silent = false } = {}) {
   } catch {}
 }
 
-export function getShlokaRouteState() {
+export function getViewForShlokaId(shlokaId) {
+  const match = SHLOKAS.find(s => s.id === shlokaId);
+  return match && !match.isMultiVerse ? 'verses' : 'shlokas';
+}
+
+export function getShlokaRouteState(view = 'shlokas') {
+  if (view === 'verses') {
+    return {
+      shlokaId: selectedSingleId,
+      verseNum: 1,
+      mode: viewMode
+    };
+  }
   return {
-    shlokaId: selectedShlokaId,
+    shlokaId: selectedStotraId,
     verseNum: stotraVerseNum,
     mode: stotraViewMode
   };
@@ -223,6 +274,7 @@ function isDevMatra(c) {
   return (c >= '\u093E' && c <= '\u094C') || c === '\u0962' || c === '\u0963';
 }
 function sanskritWordMetrics(word) {
+  word = (word || '').replace(/[\u0951-\u0954\u1CD0-\u1CFF\uA8E0-\uA8FF]/g, '');
   const syl = [];
   let consRun = 0;
   let i = 0;
@@ -357,13 +409,11 @@ function renderSyncedVerseHtml(lines, pronStyle, showIast, isCompact = false) {
     : `<div class="verse-lines">${devRows.map(r => r.replace('<div>', '<div class="verse-line">')).join('')}</div>`;
 }
 
-export function renderShlokaView(container, state, actions) {
-  const shloka = SHLOKAS.find(s => s.id === selectedShlokaId) || SHLOKAS[0];
+function renderShlokaShelfView(container, list, shloka, state, actions, { ariaLabel = 'Scripture Library', navLabel = 'Quick switch scripture' } = {}) {
   const isMastered = Boolean(state.masteredShlokas[shloka.id]);
   const showIast = state.settings.showIast;
   const pronStyle = state.settings.pronStyle || 'easy';
   const chantStyle = state.settings.chantStyle || 'anushtubh';
-  const masteredCount = Object.keys(state.masteredShlokas).length;
 
   const shortNavLabel = (s) => s.title
     .split('—')[0]
@@ -373,9 +423,9 @@ export function renderShlokaView(container, state, actions) {
 
   container.innerHTML = `
     <div class="shloka-layout">
-      <div class="shloka-top-shelf" aria-label="Scripture Library">
-        <nav class="shloka-shelf-tabs" role="tablist" aria-label="Quick switch scripture">
-          ${SHLOKAS.map(s => {
+      <div class="shloka-top-shelf" aria-label="${ariaLabel}">
+        <nav class="shloka-shelf-tabs" role="tablist" aria-label="${navLabel}">
+          ${list.map(s => {
             const done = Boolean(state.masteredShlokas[s.id]);
             const label = shortNavLabel(s);
             return `
@@ -397,23 +447,53 @@ export function renderShlokaView(container, state, actions) {
   `;
 
   bindShlokaEvents(container, shloka, isMastered, state, actions);
-  saveShlokaPosition({ silent: true });
+  if (shloka.isMultiVerse) saveShlokaPosition({ silent: true });
+  else saveSingleShlokaPosition({ silent: true });
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new CustomEvent('shloka-reader-change'));
     window.dispatchEvent(new CustomEvent('gurukula:route-sync'));
   }
 }
 
+export function renderShlokaView(container, state, actions) {
+  const shloka = MULTI_VERSE_SHLOKAS.find(s => s.id === selectedStotraId) || MULTI_VERSE_SHLOKAS[0] || SHLOKAS[0];
+  renderShlokaShelfView(container, MULTI_VERSE_SHLOKAS, shloka, state, actions, {
+    ariaLabel: 'Scripture Library',
+    navLabel: 'Quick switch scripture'
+  });
+}
+
+export function renderStudyShlokasView(container, state, actions) {
+  const shloka = SINGLE_SHLOKAS.find(s => s.id === selectedSingleId) || SINGLE_SHLOKAS[0] || SHLOKAS[0];
+  renderShlokaShelfView(container, SINGLE_SHLOKAS, shloka, state, actions, {
+    ariaLabel: 'Study Shlokas Library',
+    navLabel: 'Quick switch study shloka'
+  });
+}
+
 export function openShlokaTarget(shlokaId, verseNum = 1, mode = 'study', { silent = false } = {}) {
-  if (shlokaId && SHLOKAS.some(s => s.id === shlokaId)) selectedShlokaId = shlokaId;
+  const target = shlokaId ? SHLOKAS.find(s => s.id === shlokaId) : null;
   selectedWordIdx = 0;
+  if (target && !target.isMultiVerse) {
+    selectedSingleId = target.id;
+    saveSingleShlokaPosition({ silent });
+    return;
+  }
+  if (target && target.isMultiVerse) {
+    selectedStotraId = target.id;
+  }
   stotraViewMode = ['study', 'all', 'recite'].includes(mode) ? mode : 'study';
   stotraVerseNum = Math.max(1, Number(verseNum) || 1);
   saveShlokaPosition({ silent });
 }
 
-export function getSelectedShlokaInfo() {
-  const shloka = SHLOKAS.find(s => s.id === selectedShlokaId) || SHLOKAS[0];
+export function getSelectedShlokaInfo(view = 'shlokas') {
+  if (view === 'verses') {
+    const shloka = SINGLE_SHLOKAS.find(s => s.id === selectedSingleId) || SINGLE_SHLOKAS[0] || SHLOKAS[0];
+    const shortTitle = shloka.title.split('—')[0].trim();
+    return { id: shloka.id, title: shortTitle, subtitle: '' };
+  }
+  const shloka = MULTI_VERSE_SHLOKAS.find(s => s.id === selectedStotraId) || MULTI_VERSE_SHLOKAS[0] || SHLOKAS[0];
   const shortTitle = shloka.title.split('—')[0].trim();
   if (shloka.isMultiVerse) {
     const v = shloka.verses[Math.max(0, Math.min(shloka.verses.length - 1, stotraVerseNum - 1))];
@@ -1469,6 +1549,12 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
           if (!nextNum) return null;
           const nextWin = getMasterVerseWindow(master, nextNum);
           const midOffset = Number.isFinite(nextWin.midSec) ? nextWin.midSec - nextWin.startSec : null;
+          const lineWindows = Array.isArray(nextWin.lineTimes)
+            ? nextWin.lineTimes.map(([s, e]) => [Math.max(0, s - nextWin.startSec), Math.max(0, e - nextWin.startSec)])
+            : null;
+          const speakerWindow = Array.isArray(nextWin.speakerWindow)
+            ? [Math.max(0, nextWin.speakerWindow[0] - nextWin.startSec), Math.max(0, nextWin.speakerWindow[1] - nextWin.startSec)]
+            : null;
           const omitLeadingOm = Array.isArray(master.omitLeadingOmVerses)
             && master.omitLeadingOmVerses.includes(Number(nextNum));
           updateReciteStageInPlace(nextNum);
@@ -1477,8 +1563,10 @@ function bindMultiVersePanelEvents(panel, container, shloka, state, actions) {
             startPad: 0,
             endPad: 0,
             omitLeadingOm,
-            visualLead: slow ? 0.06 : 0.09,
-            midOffset
+            visualLead: lineWindows ? (slow ? 0.03 : 0.04) : (slow ? 0.06 : 0.09),
+            midOffset,
+            lineWindows,
+            speakerWindow
           });
           return { startSec: nextWin.startSec, endSec: nextWin.endSec };
         },
@@ -1695,7 +1783,7 @@ function bindSingleWordEvents(readerMain, container, shloka, state, actions) {
       selectedWordIdx = Number(btn.dataset.wordIdx);
       const w = shloka.words[selectedWordIdx];
       speakSanskrit(w.surface, state.settings.sound);
-      renderShlokaView(container, state, actions);
+      renderStudyShlokasView(container, state, actions);
     });
   });
 
@@ -1880,7 +1968,7 @@ function bindShlokaReaderEvents(readerMain, container, shloka, isMastered, state
           selectedWordIdx = Number(btn.dataset.wordIdx);
           const w = shloka.words[selectedWordIdx];
           speakSanskrit(w.surface, state.settings.sound);
-          renderShlokaView(container, state, actions);
+          renderStudyShlokasView(container, state, actions);
         });
       });
     };
@@ -1893,7 +1981,7 @@ function bindShlokaReaderEvents(readerMain, container, shloka, isMastered, state
         if (nextMode === viewMode) return;
         const dir = singleOrder.indexOf(nextMode) >= singleOrder.indexOf(viewMode) ? 1 : -1;
         viewMode = nextMode;
-        saveShlokaPosition();
+        saveSingleShlokaPosition();
         playChime('tap', state.settings.sound);
 
         // Smoothly glide sliding tab pill without rebuilding the tab bar
@@ -1930,14 +2018,20 @@ function bindShlokaEvents(container, shloka, isMastered, state, actions) {
 
   container.querySelectorAll('[data-shloka-id]').forEach(btn => {
     btn.addEventListener('click', () => {
+      const nextId = btn.dataset.shlokaId;
       captureCurrentAllListScroll(readerMain, shloka.id);
       cancelContinuousRecite();
       stopSanskritAudio();
-      selectedShlokaId = btn.dataset.shlokaId;
       selectedWordIdx = 0;
-      stotraVerseNum = 1;
       playChime('tap', state.settings.sound);
-      renderShlokaView(container, state, actions);
+      if (getViewForShlokaId(nextId) === 'verses') {
+        selectedSingleId = nextId;
+        renderStudyShlokasView(container, state, actions);
+      } else {
+        selectedStotraId = nextId;
+        stotraVerseNum = 1;
+        renderShlokaView(container, state, actions);
+      }
     });
   });
 
