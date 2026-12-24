@@ -4606,6 +4606,9 @@ html[data-ui="editorial"] #active-verse-display.recite-verse-card.is-advancing {
 }
 
 .home-continue-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -4616,6 +4619,10 @@ html[data-ui="editorial"] #active-verse-display.recite-verse-card.is-advancing {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--ed-shadow-sm);
+}
+.home-continue-card > *:not(.hsc-relief) {
+  position: relative;
+  z-index: 1;
 }
 
 .hcc-eyebrow {
@@ -4760,6 +4767,9 @@ html[data-ui="editorial"] #active-verse-display.recite-verse-card.is-advancing {
 }
 
 .home-stotra-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -4773,6 +4783,74 @@ html[data-ui="editorial"] #active-verse-display.recite-verse-card.is-advancing {
   cursor: pointer;
   text-align: left;
   transition: transform 150ms ease, border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+.home-stotra-card > *:not(.hsc-relief) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Theme-adaptive embossed Chola bronze deity bas-relief watermark */
+.hsc-relief {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: right -10px center;
+  background-size: 168px 168px;
+  -webkit-mask-image: linear-gradient(102deg, transparent 22%, rgba(0, 0, 0, 0.38) 54%, rgba(0, 0, 0, 0.94) 86%, rgba(0, 0, 0, 0.72) 100%);
+  mask-image: linear-gradient(102deg, transparent 22%, rgba(0, 0, 0, 0.38) 54%, rgba(0, 0, 0, 0.94) 86%, rgba(0, 0, 0, 0.72) 100%);
+  filter: invert(0.92) sepia(0.42) saturate(0.72) contrast(1.08);
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+  transform-origin: right center;
+  transition: opacity 220ms ease, transform 280ms ease;
+}
+.hsc-relief.hsc-relief-hero {
+  background-position: right -6px center;
+  background-size: 204px 204px;
+  -webkit-mask-image: linear-gradient(102deg, transparent 32%, rgba(0, 0, 0, 0.34) 60%, rgba(0, 0, 0, 0.92) 88%, rgba(0, 0, 0, 0.74) 100%);
+  mask-image: linear-gradient(102deg, transparent 32%, rgba(0, 0, 0, 0.34) 60%, rgba(0, 0, 0, 0.92) 88%, rgba(0, 0, 0, 0.74) 100%);
+  opacity: 0.20;
+}
+.home-stotra-card:hover .hsc-relief {
+  opacity: 0.34;
+  transform: scale(1.035);
+}
+.home-continue-card:hover .hsc-relief {
+  opacity: 0.28;
+  transform: scale(1.025);
+}
+
+html[data-theme="tamrapatra"] .hsc-relief,
+html[data-theme="akasa-dark"] .hsc-relief,
+html[data-theme="dark"] .hsc-relief,
+html[data-theme="indigo"] .hsc-relief,
+html[data-backdrop-tone="dark"]:not([data-theme="akasa-dark"]):not([data-theme="dark"]):not([data-theme="indigo"]):not([data-theme="tamrapatra"]) .hsc-relief {
+  filter: sepia(0.18) contrast(1.12) brightness(1.04);
+  mix-blend-mode: screen;
+  opacity: 0.36;
+}
+html[data-theme="tamrapatra"] .hsc-relief.hsc-relief-hero,
+html[data-theme="akasa-dark"] .hsc-relief.hsc-relief-hero,
+html[data-theme="dark"] .hsc-relief.hsc-relief-hero,
+html[data-theme="indigo"] .hsc-relief.hsc-relief-hero,
+html[data-backdrop-tone="dark"]:not([data-theme="akasa-dark"]):not([data-theme="dark"]):not([data-theme="indigo"]):not([data-theme="tamrapatra"]) .hsc-relief.hsc-relief-hero {
+  opacity: 0.28;
+}
+html[data-theme="tamrapatra"] .home-stotra-card:hover .hsc-relief,
+html[data-theme="akasa-dark"] .home-stotra-card:hover .hsc-relief,
+html[data-theme="dark"] .home-stotra-card:hover .hsc-relief,
+html[data-theme="indigo"] .home-stotra-card:hover .hsc-relief,
+html[data-backdrop-tone="dark"]:not([data-theme="akasa-dark"]):not([data-theme="dark"]):not([data-theme="indigo"]):not([data-theme="tamrapatra"]) .home-stotra-card:hover .hsc-relief {
+  opacity: 0.50;
+}
+html[data-theme="tamrapatra"] .home-continue-card:hover .hsc-relief,
+html[data-theme="akasa-dark"] .home-continue-card:hover .hsc-relief,
+html[data-theme="dark"] .home-continue-card:hover .hsc-relief,
+html[data-theme="indigo"] .home-continue-card:hover .hsc-relief,
+html[data-backdrop-tone="dark"]:not([data-theme="akasa-dark"]):not([data-theme="dark"]):not([data-theme="indigo"]):not([data-theme="tamrapatra"]) .home-continue-card:hover .hsc-relief {
+  opacity: 0.40;
 }
 .home-stotra-card:hover {
   transform: translateY(-2px);
@@ -4810,29 +4888,6 @@ html[data-ui="editorial"] #active-verse-display.recite-verse-card.is-advancing {
   align-items: center;
   gap: 5px;
   flex-shrink: 0;
-}
-
-.hsc-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  border: 1px solid var(--border);
-  background: var(--bg-soft);
-  color: var(--text-muted);
-}
-.hsc-pill.is-audio {
-  border-color: color-mix(in srgb, var(--sage) 42%, var(--border));
-  background: var(--sage-soft);
-  color: var(--sage);
-}
-.hsc-pill .ui-ico {
-  width: 12px;
-  height: 12px;
 }
 
 .hsc-done {

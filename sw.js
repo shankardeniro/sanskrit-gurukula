@@ -1,15 +1,15 @@
 // Sanskrit Gurukula Service Worker (Offline App Shell + Audio Asset Cache)
-const CACHE_NAME = 'sanskrit-gurukula-v52';
+const CACHE_NAME = 'sanskrit-gurukula-v53';
 const AUDIO_CACHE = 'sanskrit-gurukula-audio-v1';
 
 const APP_SHELL_URLS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/tokens.css?v=143',
-  './css/styles.css?v=143',
-  './css/components.css?v=143',
-  './css/editorial-spatial.css?v=143',
+  './css/tokens.css?v=144',
+  './css/styles.css?v=144',
+  './css/components.css?v=144',
+  './css/editorial-spatial.css?v=144',
   './js/app.js',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png'
@@ -44,7 +44,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return;
 
-  const isMediaAsset = url.pathname.includes('/audio/') || url.pathname.includes('/assets/bg/');
+  const isMediaAsset = url.pathname.includes('/audio/') || url.pathname.includes('/assets/bg/') || url.pathname.includes('/assets/deities/');
   if (isMediaAsset) {
     event.respondWith(
       caches.open(AUDIO_CACHE).then(async (cache) => {

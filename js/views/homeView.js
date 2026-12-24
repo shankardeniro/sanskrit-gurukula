@@ -21,6 +21,18 @@ const HYMN_IDS = new Set([
   'sri-rudram'
 ]);
 
+const DEITY_RELIEF_MAP = {
+  'vishnu-sahasranamam': 'assets/deities/deity-vishnu.jpg',
+  'shiva-sahasranamam': 'assets/deities/deity-shiva.jpg',
+  'lalita-sahasranamam': 'assets/deities/deity-lalita.jpg',
+  'bhagavad-gita': 'assets/deities/deity-krishna.jpg',
+  'aditya-hridayam': 'assets/deities/deity-surya.jpg',
+  'narasimha-kavacham': 'assets/deities/deity-narasimha.jpg',
+  'narayana-kavacham': 'assets/deities/deity-narayana.jpg',
+  'hanuman-chalisa': 'assets/deities/deity-hanuman.jpg',
+  'sri-rudram': 'assets/deities/deity-rudra.jpg'
+};
+
 function getGreeting() {
   const hour = new Date().getHours();
   if (hour < 12) return { sanskrit: 'सुप्रभातम्', label: 'Morning Sādhanā' };
@@ -93,21 +105,17 @@ export function renderHomeView(container, state, actions) {
     const list = filterStotras(stotras, filterKey);
     return list.map(s => {
       const done = Boolean(state.masteredShlokas?.[s.id]);
-      const hasAudio = Boolean(s.localMaster);
       const isCurrent = s.id === activeStotra.id;
       const targetVerse = isCurrent ? resumeVerseNum : 1;
       const shortTitle = getShortTitle(s);
       const metaSub = getCardSubtitle(s);
+      const reliefUrl = DEITY_RELIEF_MAP[s.id] || '';
       return `
         <div class="home-stotra-card${isCurrent ? ' is-current' : ''}" role="button" tabindex="0" data-open-stotra="${s.id}" data-target-verse="${targetVerse}" aria-label="Open ${shortTitle}, ${metaSub}">
+          ${reliefUrl ? `<div class="hsc-relief" aria-hidden="true" style="background-image:url('${reliefUrl}')"></div>` : ''}
           <div class="hsc-top">
             <span class="hsc-sanskrit devanagari-inline">${s.sanskritTitle || ''}</span>
-            <div class="hsc-badges">
-              ${hasAudio
-                ? `<span class="hsc-pill is-audio" title="Ad-free local audio">${ICONS.volume}<span>Audio</span></span>`
-                : `<span class="hsc-pill is-tts" title="Text and neural recitation"><span>Text</span></span>`}
-              ${done ? `<span class="hsc-done" title="Mastered">${ICONS.check}</span>` : ''}
-            </div>
+            ${done ? `<div class="hsc-badges"><span class="hsc-done" title="Mastered">${ICONS.check}</span></div>` : ''}
           </div>
           <div class="hsc-body">
             <h3 class="hsc-title">${shortTitle}</h3>
@@ -140,6 +148,7 @@ export function renderHomeView(container, state, actions) {
         </div>
 
         <div class="home-continue-card">
+          ${DEITY_RELIEF_MAP[activeStotra.id] ? `<div class="hsc-relief hsc-relief-hero" aria-hidden="true" style="background-image:url('${DEITY_RELIEF_MAP[activeStotra.id]}')"></div>` : ''}
           <div class="hcc-eyebrow">
             <span>Continue Reciting</span>
             <span class="hcc-verse-tag">Verse ${resumeLabel} · ${resumeVerseNum}/${activeStotra.verses.length}</span>
